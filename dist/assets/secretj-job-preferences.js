@@ -1,7 +1,4 @@
-/* One catalog of occupational categories for account settings, feed and mail.
- * Patterns classify TITLE only; an incidental keyword in descriptions must not
- * turn an HR vacancy into software engineering.
- */
+/* Shared job-family matcher. Core taxonomy and titles live in secretj-job-family-dictionary.js. */
 (function(root,factory){
  const api=factory();
  if(typeof module==='object'&&module.exports)module.exports=api;
@@ -10,92 +7,58 @@
  'use strict';
  const eligibilityCore=typeof require==='function'?require('./secretj-eligibility-core'):typeof window!=='undefined'?window.SecretJEligibilityCore:null;
  const careerLevel=typeof require==='function'?require('./secretj-career-level'):typeof window!=='undefined'?window.SecretJCareerLevel:null;
- const categories=[
- ['software','Software Engineering',/software (?:engineer|developer|development)|application (?:developer|engineer)|\bprogrammer\b|\bswe\b|\bsde\b/i],
- ['backend','Backend Development',/back[ -]?end|server[ -]?side|(?:python|java|node\.?js|golang|go|php|ruby|\.net) developer/i],
- ['frontend','Frontend Development',/front[ -]?end|front[ -]?end|\breact developer\b|\bangular developer\b|\bvue developer\b/i],
- ['fullstack','Full-stack Development',/full[ -]?stack/i],
- ['mobile','Mobile Development',/mobile (?:developer|engineer)|android|ios developer|flutter|react native/i],
- ['web','Web Development',/web (?:developer|engineer|development)|wordpress|shopify developer/i],
- ['ai_ml','AI & Machine Learning',/\bai\b|artificial intelligence|machine learning|\bml\b|deep learning|generative ai|genai|\bllm\b|\bnlp\b/i],
- ['cv','Computer Vision',/computer vision|image processing|video analytics|perception engineer/i],
- ['mlops','MLOps & AI Platform',/\bmlops\b|ml platform|machine learning operations|model deployment|ai infrastructure/i],
- ['data_science','Data Science',/data scien(?:ce|tist)|statistical model|quantitative (?:analyst|scientist)/i],
- ['data_analytics','Data Analytics & BI',/data analyst|business intelligence|\bbi analyst\b|power bi|tableau|analytics specialist/i],
- ['data_engineering','Data Engineering',/data engineer|etl engineer|data pipeline|analytics engineer/i],
- ['cybersecurity','Cybersecurity',/cyber.?security|information security|security analyst|soc analyst|penetration test|pentest|incident response|threat intelligence/i],
- ['cloud','Cloud Engineering',/cloud engineer|cloud architect|cloud infrastructure|aws engineer|azure engineer/i],
- ['devops','DevOps & SRE',/devops|site reliability|\bsre\b|platform engineer|infrastructure engineer/i],
- ['qa','QA & Software Testing',/quality assurance|\bqa\b|software test|test automation|testing engineer|\bsdet\b/i],
- ['it_support','IT & Technical Support',/it support|technical support|help.?desk|service desk|desktop support|it specialist|support engineer/i],
- ['network','Network Engineering',/network engineer|network administrator|network specialist|telecom(?:munications)? engineer/i],
- ['systems','Systems Administration',/system(?:s)? administrator|sysadmin|linux administrator|windows administrator|it operations/i],
- ['database','Database Administration',/database administrator|\bdba\b|database engineer|sql developer/i],
- ['product','Product Management',/product manager|product owner|product analyst|associate product/i],
- ['project','Project & Program Management',/project manager|program manager|technical project|scrum master|agile coach/i],
- ['ux_ui','UI/UX & Product Design',/\bui\b|\bux\b|product designer|interaction designer|user experience|user interface/i],
- ['graphic','Graphic & Digital Design',/graphic design|visual design|motion design|creative design|digital designer/i],
- ['business_analysis','Business & Systems Analysis',/business analyst|systems analyst|business systems|requirements analyst/i],
- ['erp','ERP & Enterprise Systems',/\berp\b|\bsap\b|salesforce|oracle functional|dynamics 365|servicenow/i],
- ['embedded','Embedded Systems',/embedded|firmware|\biot\b|internet of things|microcontroller/i],
- ['robotics','Robotics & Automation',/robotic|automation engineer|control systems|plc engineer|mechatronics/i],
- ['game','Game Development',/game developer|game engineer|unity developer|unreal engine/i],
- ['blockchain','Blockchain & Web3',/blockchain|web3|smart contract|solidity/i],
- ['research','Technology Research & R&D',/research engineer|research scientist|research assistant|research and development|\br&d\b/i],
- ['solutions','Solutions & Sales Engineering',/solutions? architect|solutions? engineer|sales engineer|presales|pre-sales|technical consultant/i],
- ['technical_writing','Technical Writing',/technical writer|documentation engineer|developer advocate|technical content/i],
- ['talent_acquisition','Talent Acquisition & Tech Recruitment',/talent acquisition|recruiter|recruitment|recruiting specialist|sourcer|talent partner/i],
- ['hr','Human Resources & People Ops',/human resources|\bhr\b|people operations|hr generalist|hr business partner|personnel/i],
- ['marketing','Digital & Growth Marketing',/(?:digital |growth |performance |content )?marketing (?:specialist|manager|associate|analyst|coordinator|intern|executive)|digital marketing|growth marketing|seo specialist|performance marketing|content marketing/i],
- ['finance','Finance & Accounting',/finance analyst|financial analyst|accountant|accounting|audit associate|tax associate/i],
- ['operations','Operations & Supply Chain',/operations analyst|operations specialist|supply chain|procurement|logistics coordinator/i],
- ['customer_success','Customer Success & Service',/customer success|customer service|customer experience|client support|account manager/i],
- ['sales','Sales & Business Development',/sales representative|business development|sales executive|sales specialist|account executive/i],
- ['other','Other jobs',null]
- ];
+ const dictionary=typeof require==='function'?require('./secretj-job-family-dictionary'):typeof window!=='undefined'?window.SecretJJobFamilyDictionary:null;
+ if(!dictionary)throw Error('Core job family dictionary not loaded');
+ const categories=dictionary.categories;
+ const compile=p=>p?new RegExp(p.pattern,p.flags):null;
+ const legacyCategories=categories.filter(c=>c.title_pattern).map(c=>[c.key,compile(c.title_pattern)]);
+ const legacyAliases=dictionary.title_aliases.map(c=>[c.family,compile(c)]);
+ const legacySoftware=compile(dictionary.software_title_pattern);
+ const normalizeTitle=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+ const titleIndex=new Map();
+ for(const c of categories)for(const title of c.job_titles){
+  const key=normalizeTitle(title);
+  if(titleIndex.has(key))throw Error('Duplicate core job family title: '+key);
+  titleIndex.set(key,c.key);
+ }
+ const addSoftware=values=>{if(dictionary.software_parent_families.some(k=>values.has(k)))values.add('software');return values;};
+ // Exact normalized occupation titles first; ignore seniority, not the role.
+ function dictionaryFamilies(title){
+  const normalized=normalizeTitle(title);
+  const stripped=normalized.replace(/^(?:(?:senior|sr|junior|jr|associate|lead|principal|staff|graduate|entry level|intern|internship|trainee)\s+)+/,'').replace(/\s+(?:intern|internship|trainee|graduate|junior|senior|i|ii|iii|iv)$/,'');
+  const key=titleIndex.get(normalized)||titleIndex.get(stripped);
+  return key?[...addSoftware(new Set([key]))]:[];
+ }
+ function compatibilityFamilies(title){
+  const values=new Set(legacyCategories.filter(([,re])=>re.test(title)).map(([key])=>key));
+  for(const [key,re] of legacyAliases)if(re.test(title))values.add(key);
+  addSoftware(values);
+  if(legacySoftware.test(title))values.add('software');
+  return [...values];
+ }
  const egypt=/egypt|cairo|giza|alexandria|mansoura|tanta|suez|ismailia|october|sheikh zayed|maadi|helwan|nasr city|aswan|luxor|damietta|sohag|port said|hurghada|sharm el sheikh|assiut|new capital|qalyubia|\begy\b/i;
  const internships=/\b(?:intern(?:ship)?s?|trainee|traineeship|apprentice(?:ship)?|graduate\s+program(?:me)?|work experience)\b/i;
  // Known employer naming variants. Generic "engineer" and "analyst"
  // need corroborating details rather than inheriting an unrelated discipline.
- const titleAliases=[
-  ['software',/application (?:development|engineer)|(?:software|platform|product) development|associate developer|programming (?:specialist|associate)|technology development/i],
-  ['backend',/api (?:engineer|developer)|server (?:engineer|developer)|microservice(?:s)? (?:engineer|developer)/i],
-  ['frontend',/web interface|ui engineer|client[ -]?side developer/i],
-  ['fullstack',/full[ -]?stack|end[ -]?to[ -]?end developer/i],
-  ['cybersecurity',/security operations|blue team|red team|security engineer|information assurance|vulnerability analyst/i],
-  ['data_analytics',/reporting analyst|insights analyst|decision scientist|analytics consultant/i],
-  ['data_engineering',/etl developer|data platform engineer|big data developer/i],
-  ['talent_acquisition',/talent sourc(?:er|ing)|recruitment coordinator|hiring specialist|people sourcer/i],
-  ['qa',/test engineer|test specialist|verification engineer|validation engineer/i],
-  ['it_support',/technical assistance|end user support|service desk|customer technical engineer/i],
-  ['ai_ml',/applied (?:scientist|researcher|machine learning)|intelligent systems|language model engineer|deep learning engineer|nlp engineer|llm engineer|generative ai engineer|ai researcher|artificial intelligence engineer/i],
-  ['devops',/release engineer|build engineer|continuous delivery engineer/i],
-  ['cloud',/cloud operations|cloud platform|cloud services engineer/i]
- ];
- const genericTitle=/^(?:(?:junior|senior|associate|graduate|entry[ -]?level)\\s+)?(?:technology|technical|it|digital|engineering|application|solutions?|platform|systems?|product|research|development|associate|graduate|intern|trainee|specialist|analyst|engineer|consultant)(?:[ \\/-]+(?:engineer|developer|analyst|intern|trainee|associate|specialist|consultant|graduate|technology|technical|solutions?|systems?|research|engineering|development|platform|program))*(?:\\s*[-–].*)?$/i;
- const descriptorSignals=[
-  ['software',/develop(?:ment|ing)? (?:software|applications)|software engineering|coding and programming|design(?:ing)? and build(?:ing)? applications/i],
-  ['backend',/backend|back[ -]?end|rest(?:ful)? apis?|microservices|server[ -]?side/i],
-  ['frontend',/front[ -]?end|user interfaces|react\\.js|angular|vue\\.js/i],
-  ['cybersecurity',/cyber.?security|security monitoring|siem|incident response|penetration testing/i],
-  ['ai_ml',/machine learning|deep learning|generative ai|natural language processing|large language models/i],
-  ['cv',/computer vision|object detection|image processing/i],
-  ['data_engineering',/data pipeline|etl process|data warehouse engineering/i],
-  ['talent_acquisition',/talent acquisition|candidate sourcing|recruitment lifecycle|interview coordination/i],
-  ['qa',/test automation|quality assurance|test plans|functional testing/i],
-  ['cloud',/cloud infrastructure|aws cloud|azure cloud|cloud computing/i]
- ];
+ // Precompute exact dictionary title results once. Existing category sets
+ // remain compatible (including intentional multi-family matches). Common
+ // literal titles now use a lookup rather than running classification regex.
+ const exactTitles=new Map();
+ for(const c of categories)for(const title of c.job_titles){
+  const legacy=compatibilityFamilies(title);
+  exactTitles.set(title.toLowerCase(),Object.freeze(legacy.length?legacy:dictionaryFamilies(title)));
+ }
  function classify(job){
   const title=String(job?.title||job?.position||job?.job_title||'').trim();
-  const values=new Set(categories.slice(0,-1).filter(([, ,re])=>re.test(title)).map(([key])=>key));
-  for(const [key,re] of titleAliases)if(re.test(title))values.add(key);
-  // Selected Software Engineering includes explicit software specializations,
-  // but not unrelated jobs merely mentioning programming in descriptions.
-  if(values.size&&['backend','frontend','fullstack','mobile','web'].some(k=>values.has(k)))
-    values.add('software');
-  if(/\bsoftware\s+(?:engineering|development|intern|internship|trainee|graduate|associate)\b/i.test(title))
-    values.add('software');
-  return values.size?[...values]:['other'];
+  // Exact ASCII case-folding preserves the old non-Unicode /i regex semantics.
+  const exact=/^[\x00-\x7f]*$/.test(title)?exactTitles.get(title.toLowerCase()):null;
+  if(exact)return [...exact];
+  const canonical=dictionaryFamilies(title);
+  const legacy=compatibilityFamilies(title);
+  // For unlisted variants preserve previous category sets; only extend
+  // formerly unknown titles with explicit normalized dictionary entries.
+  if(legacy.length)return legacy;
+  return canonical.length?canonical:[dictionary.fallback];
  }
  function hasFilters(p){
   return !!p&&(Array.isArray(p.role_families)&&p.role_families.length>0||
@@ -246,9 +209,6 @@
  function isMatch(job,p){return assess(job,p).match;}
  function explain(job,p){return assess(job,p);}
 
- function exportDictionary(){
-  const pattern=re=>re?{pattern:re.source,flags:re.flags}:null;
-  return {categories:categories.map(([key,label,re])=>({key,label,title_pattern:pattern(re)})),title_aliases:titleAliases.map(([family,re])=>({family,...pattern(re)})),software_parent_families:['backend','frontend','fullstack','mobile','web'],software_title_pattern:pattern(/\bsoftware\s+(?:engineering|development|intern|internship|trainee|graduate|associate)\b/i),fallback:'other',matching_basis:'title only'};
- }
- return {exportDictionary,categories:categories.map(([key,label])=>({key,label})),careerLevels:careerLevel?.levels||[],classify,hasFilters,isMatch,yearsRequired,explain,assess,prepare,assessPrepared};
+ function exportDictionary(){return JSON.parse(JSON.stringify(dictionary));}
+ return {exportDictionary,categories:categories.map(({key,label})=>({key,label})),dictionaryFamilies,compatibilityFamilies,careerLevels:careerLevel?.levels||[],classify,hasFilters,isMatch,yearsRequired,explain,assess,prepare,assessPrepared};
 });

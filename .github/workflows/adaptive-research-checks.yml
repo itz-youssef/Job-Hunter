@@ -4,6 +4,9 @@ on:
     paths:
       - 'research/**'
       - 'tests/test_adaptive_research.cjs'
+      - 'tests/test_core_job_family_dictionary.cjs'
+      - 'dist/assets/secretj-job-family-dictionary.js'
+      - 'dist/assets/secretj-job-preferences.js'
       - 'tests/fixtures/shadow-*.json'
       - '.github/workflows/adaptive-dictionary-research.yml'
       - '.github/workflows/adaptive-research-checks.yml'
@@ -19,4 +22,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --check research/shadow-engine.cjs && node --check research/semantic-review.cjs && node --check research/research-agent.cjs
-      - run: node --test tests/test_adaptive_research.cjs
+      - run: node --test tests/test_adaptive_research.cjs tests/test_core_job_family_dictionary.cjs tests/test_dictionary_preference_matching.cjs tests/test_dictionary_catalog.cjs tests/test_preference_matching_cache.cjs
