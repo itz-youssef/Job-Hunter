@@ -127,35 +127,161 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "candidate"
+    },
+    {
+      "key": "3c921e331c7b68e67b00707ecca38f1c527f974e7bbf1116387eee5d2ee5b823",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "BO Telco Cloud Lead",
+      "job_fingerprint": "8c8b4bc0464684e4c3c08c67139c1f04db81bfbd476362ed9dabce1baf630f8f",
+      "family": "cloud",
+      "evidence": {
+        "url": "https://jobs.ericsson.com/careers/job/563121777588627",
+        "quote": "Review HLD/LLD, Acceptance Test Plans (ATP), and test cases for alignment with cloud infrastructure requirements.",
+        "corroboration": "Serve as a subject matter expert across OpenStack, SDN, NFVi, storage, compute, networking, and virtualization technologies.",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "d4d92c8daa145cf15612ccb2416fc2403065d20be716e27cb208a6f9d98f1167",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Lead Application Consultant",
+      "job_fingerprint": "3ab31c993424bf162348f4cff22b4f80caaea4c6d17d5a7ea517f28a78abe4e1",
+      "family": "erp",
+      "evidence": {
+        "url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456757633/",
+        "quote": "Lead end-to-end SAP SD implementations, upgrades, enhancements, and support activities.Manage SAP S/4HANA transformation projects and global deployment initiatives.",
+        "corroboration": "Ensure successful design and configuration of SAP SD modules and related integrations.Oversee system testing, user acceptance testing (UAT), deployment, and post-go-live support.",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "4295618d63a05657ddc0f1da5ee722810c38aafcb198e598302b1d17205a1504",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Windows/Virtualization/ADFS – Associate Manager",
+      "job_fingerprint": "2372e98981cef850cefd0acd55d84b1e8e624206eda87803eed24c7b1cb07091",
+      "family": "systems",
+      "evidence": {
+        "url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+        "quote": "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
+        "corroboration": "· Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions.",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "25cc2aaa10dd90c37980f7aa07e77ce0d840fa6afa728d89d7173fe4cdb891e1",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Network Lead",
+      "job_fingerprint": "deda60796fe5b626e872528ddef3dff06929579fdf1837bf2d010ff67d2a8437",
+      "family": "network",
+      "evidence": {
+        "url": "https://careers.dxc.com/job/23896151/network-lead-cairo-eg/",
+        "quote": "Lead the design and evolution of enterprise network and security architecture aligned with business and compliance requirements.",
+        "corroboration": "Own and resolve high-severity incidents by diving deep into Layer 1–7 issues spanning",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "fd8b8d2adc577b71e5ee830651645ef73d882d7b41c5f855d02e05ec577147de",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Transmission Senior Engineer.Projects & Infrastructure Development",
+      "job_fingerprint": "11c691a2b19b299b667c46f61b3d16f6c833a5285524e2e9598afa27da76a135",
+      "family": "network",
+      "evidence": {
+        "url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=220001LK&lang=en",
+        "quote": "Plan and Follow up the implementation of all Transmission implementation activities necessary to build, expand and maintain Etisalat EGYPT GSM network according to high quality standard installations.",
+        "corroboration": "Leading, coaching and guiding installation teams to build , expand and maintain Etisalat Egypt GSM network.",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "5b2053f8b994d55731217c3fcff89f82a80c1dc8bd051adc6b72f712c7d6ae8c",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl",
+      "job_fingerprint": "f36550547b0e577086906c692c1503e2878a9f538c1a4c388067e34026c7bed8",
+      "family": "network",
+      "evidence": {
+        "url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=2300018G&lang=en",
+        "quote": "Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy.",
+        "corroboration": "Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE).",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a1129dcfd826672bf379fed3b2ebd70e0eef668b48477fa300f86112231a3833",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Settlement Specialist",
+      "job_fingerprint": "cbe370b1ce152f7f525583550b4ad0b5f4c382f50ed7e8ae245fb1b9ac9ca37f",
+      "family": "finance",
+      "evidence": {
+        "url": "https://app.recruitera.ai/careers/paymob/settlement-specialist-paymob---5200",
+        "quote": "Department: Finance",
+        "corroboration": "Official department: Finance",
+        "checked_at": "2026-11-28"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ],
   "usage": {
     "month": "2026-11",
-    "search": 46,
+    "search": 56,
     "day": "2026-11-28",
-    "model": 18,
-    "search_day": 10,
+    "model": 34,
+    "search_day": 20,
     "model_usage": {
       "gemini-4-hydrogen": {
         "day": "2026-11-28",
         "provider_day": "2026-11-28",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1795853779608
+        "day_count": 9,
+        "provider_count": 9,
+        "last_at": 1795889968670
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
         "day": "2026-11-28",
         "provider_day": "2026-11-28",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1795853910168
+        "day_count": 16,
+        "provider_count": 16,
+        "last_at": 1795889983712
       },
       "gemini-3.5-flash-lite": {
         "day": "2026-11-28",
         "provider_day": "2026-11-28",
-        "day_count": 15,
-        "provider_count": 15,
-        "last_at": 1795853872158
+        "day_count": 30,
+        "provider_count": 30,
+        "last_at": 1795889968177
       },
       "gemini-3.8-flash": {
         "day": "2026-11-28",
@@ -186,7 +312,7 @@
         "last_at": 0
       }
     },
-    "preprocess": 15,
+    "preprocess": 30,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -262,6 +388,15 @@
       "status": "partial",
       "model_requests": 18,
       "validated": 0,
+      "changed_family": 0,
+      "changed_level": 0
+    },
+    {
+      "day": "2026-11-28",
+      "run_type": "force-daily",
+      "status": "partial",
+      "model_requests": 16,
+      "validated": 7,
       "changed_family": 0,
       "changed_level": 0
     }
@@ -785,6 +920,241 @@
       "original_quote": "Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy.",
       "original_corroboration": "Plan & control Equipment planning, engineering & Control activities for Huawei",
       "source": "Title: BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl Department: Duties: Job Description BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl - (2300018G) Description Job Purpose •Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy. • Plan & control Equipment planning, engineering & Control activities for Huawei •Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE). Report To Position Name :  Plan sites design & responsible for BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "8f6d33cd837587f63c0a8770b964d904665aa5ef08a8c1afe24aee5312501f79",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Distribution Manager",
+      "source_url": "https://app.recruitera.ai/careers/paymob/distribution-manager-paymob-cairo-egypt-7400",
+      "job_url": "https://app.recruitera.ai/careers/paymob/distribution-manager-paymob-cairo-egypt-7400",
+      "proposed": "sales",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Department: Commercial Sales",
+      "original_corroboration": "",
+      "source": "Title: Distribution Manager Department: Commercial Sales Duties: About Paymob Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive by...",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Only department 'Commercial Sales' and title provided; no duties or programme evidence to confirm sales work.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Commercial Sales"
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "fail"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-28"
+    },
+    {
+      "id": "25168df7fd062c148eac42f9e9de8708033cd34d057e36099bd2209d6929b3d1",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=2300018G&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=2300018G&lang=en",
+      "proposed": "network",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy.",
+      "original_corroboration": "Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE).",
+      "source": "Title: BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl Department: Duties: Job Description BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl - (2300018G) Description Job Purpose •Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy. • Plan & control Equipment planning, engineering & Control activities for Huawei •Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE). Report To Position Name :  Plan sites design & responsible for BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Duties explicitly describe planning BSS sites and network modernization for 2G/3G/LTE with Huawei/Ericsson/ZTE equipment.",
+      "alternative": "",
+      "verified_quotes": [
+        "Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy.",
+        "Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE)."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-28"
+    },
+    {
+      "id": "a9412d1b11c122a59b8c7bda1841823495634ef71b5c3452bc32f7411ed76b55",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "BO Telco Cloud Lead",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777588627",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777588627",
+      "proposed": "cloud",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Review HLD/LLD, Acceptance Test Plans (ATP), and test cases for alignment with cloud infrastructure requirements.",
+      "original_corroboration": "Serve as a subject matter expert across OpenStack, SDN, NFVi, storage, compute, networking, and virtualization technologies.",
+      "source": "Title: BO Telco Cloud Lead Department: Duties: figuration issues. * Take technical ownership during critical incidents and outages, driving rapid service recovery. * Collaborate with customer support, project teams, and IMS/Core domain experts to manage CSRs end-to-end. * Review HLD/LLD, Acceptance Test Plans (ATP), and test cases for alignment with cloud infrastructure requirements. * Perform migration and service onboarding activities while ensuring service continuity and operational integrity. * Serve as a subject matter expert across OpenStack, SDN, NFVi, storage, compute, networking, and virtualization technologies. * Drive automation and operational improvements to enhance efficiency and service quality. What you will bring: * BSc",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "fc89acd9717e9c7e51eba2a5ff7911b53930c49c2c5b135adcf9c68d1754dbd4",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Lead Application Consultant",
+      "source_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456757633/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456757633/",
+      "proposed": "erp",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Lead end-to-end SAP SD implementations, upgrades, enhancements, and support activities.Manage SAP S/4HANA transformation projects and global deployment initiatives.",
+      "original_corroboration": "Ensure successful design and configuration of SAP SD modules and related integrations.Oversee system testing, user acceptance testing (UAT), deployment, and post-go-live support.",
+      "source": "Title: Lead Application Consultant Department: Duties: ping, and Customer Service processes.Act as a trusted advisor to business stakeholders and senior leadership. SAP Solution Delivery Lead end-to-end SAP SD implementations, upgrades, enhancements, and support activities.Manage SAP S/4HANA transformation projects and global deployment initiatives.Ensure successful design and configuration of SAP SD modules and related integrations.Oversee system testing, user acceptance testing (UAT), deployment, and post-go-live support. Business Process Excellence Drive optimization of Order-to-Cash processes.Analyze business requirements and translate them into scalable SAP solutions.Identify opportunities for automation and process standardization.Ensure c",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "5dd8447eff4862cb53289c726bc5393caef8ff14c80b622c4b795604576a79d1",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Windows/Virtualization/ADFS – Associate Manager",
+      "source_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "proposed": "systems",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
+      "original_corroboration": "Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA).",
+      "source": "Title: Windows/Virtualization/ADFS – Associate Manager Department: Duties: Job Description: Essential Job Functions: · Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments. · Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA). · Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions. · Implement security baselines (e.g., CIS), manage vulnerability remediations, and ensure system lifecycle compliance with standards like NDMO and NCA. · L",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "2b27c69b7a7c33b440889eb0a06dab78508ccaa855e57297f4895d195b995bb7",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Network Lead",
+      "source_url": "https://careers.dxc.com/job/23896151/network-lead-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23896151/network-lead-cairo-eg/",
+      "proposed": "network",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Lead the design and evolution of enterprise network and security architecture aligned with business and compliance requirements.",
+      "original_corroboration": "Own and resolve high-severity incidents by diving deep into Layer 1–7 issues spanning",
+      "source": "Title: Network Lead Department: Duties: , a hands-on ability to troubleshoot high-impact issues, and the capability to lead cross-functional teams in delivering secure and resilient infrastructure for a regulated financial environment. Key Responsibilities & Duties: · Architecture & Design Leadership: · Lead the design and evolution of enterprise network and security architecture aligned with business and compliance requirements. · Ensure integration of network security principles in all architectural decisions. · Collaborate with the design & architect team for the new project or new initiative · Advanced Troubleshooting & Problem Resolution: · Own and resolve high-severity incidents by diving deep into Layer 1–7 issues spanning",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "a7c8dd80ba8b6f870423e72b12baa079939ca66a7f0f57b9a0ce6565775e5a7d",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Transmission Senior Engineer.Projects & Infrastructure Development",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=220001LK&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=220001LK&lang=en",
+      "proposed": "network",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Plan and Follow up the implementation of all Transmission implementation activities necessary to build, expand and maintain Etisalat EGYPT GSM network according to high quality standard installations.",
+      "original_corroboration": "Leading, coaching and guiding installation teams to build , expand and maintain Etisalat Egypt GSM network.",
+      "source": "Title: Transmission Senior Engineer.Projects & Infrastructure Development Department: Duties: ransmission Senior Engineer.Projects & Infrastructure Development - (220001LK) Description Job Purpose Plan and Follow up the implementation of all Transmission implementation activities necessary to build, expand and maintain Etisalat EGYPT GSM network according to high quality standard installations. Key Accountabilities - Leading, coaching and guiding installation teams to build , expand and maintain Etisalat Egypt GSM network. - Communicate with other departments to set service level agreements, update it with the new changes for the benefit of Etisalat Egypt. - Managing Vendors and Contractors to perform required tasks according to pre-set schedule and time frames - Take the responsibil",
+      "day": "2026-11-28",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "review-sampling-or-budget-cap",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "321d761c7cfa9584eeb82a5501e080a934d8532ef92ac37cfbd04e3ce1fca01f",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Settlement Specialist",
+      "source_url": "https://app.recruitera.ai/careers/paymob/settlement-specialist-paymob---5200",
+      "job_url": "https://app.recruitera.ai/careers/paymob/settlement-specialist-paymob---5200",
+      "proposed": "finance",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Finance",
+      "original_corroboration": "",
+      "source": "Title: Settlement Specialist Department: Finance Duties: About Paymob : Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive...",
       "day": "2026-11-28",
       "review_version": "semantic-process-v2",
       "verdict": "unavailable",
