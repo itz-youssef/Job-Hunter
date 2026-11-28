@@ -8,11 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Daily research, model benchmark, or isolated validation test'
+        description: 'Daily research, manual force-daily rerun, benchmark, or isolated validation test'
         type: choice
         options:
           - benchmark
           - daily
+          - force-daily
           - validation-test
         default: benchmark
 
