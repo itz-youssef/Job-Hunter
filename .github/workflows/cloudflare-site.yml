@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "cloudflare/site/**"
+      - "scripts/generate-worker-matcher.cjs"
+      - "wrangler.toml"
       - "api/secretj-*.js"
       - "lib/secretj/**"
       - "dist/**"
@@ -16,6 +18,8 @@ on:
     branches: [main]
     paths:
       - "cloudflare/site/**"
+      - "scripts/generate-worker-matcher.cjs"
+      - "wrangler.toml"
       - "api/secretj-*.js"
       - "lib/secretj/**"
       - "dist/**"
@@ -44,11 +48,14 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run Cloudflare site security and asset tests
         run: |
+          node scripts/generate-worker-matcher.cjs
           node --check cloudflare/site/worker.mjs
           node --check dist/assets/botfolio.js
           node --check dist/assets/botfolio-chat.js
           node --test tests/test_botfolio.cjs
           node --test tests/test_cloudflare_site.cjs tests/test_secretj_theme_session.cjs
+          node --test tests/test_dictionary_catalog.cjs
+          node --test --test-name-pattern='stale shared catalog' tests/test_personalized_monitored_feed.cjs
           node --test tests/test_secretj_accounts.cjs tests/test_secretj_health.cjs tests/test_neon_schema_contract.cjs tests/test_secretj_member_features.cjs
       - name: Bundle complete Cloudflare website and verify routes
         run: npx --yes wrangler@4 deploy --dry-run --config cloudflare/site/wrangler.toml --outdir /tmp/secretj-site-worker-dry-run
@@ -122,6 +129,11 @@ jobs:
           else
             echo "::warning::Neon is not ready yet; see the sanitized database reason above."
           fi
+      - name: Verify deployed dictionary reader against actual isolated catalog
+        run: |
+          SITE="https://jobhunter-youssef.yoyoyasso19.workers.dev"
+          curl -fsS --max-time 20 --retry 3 --retry-delay 5 "$SITE/api/secretj-catalog-health" | tee /tmp/sj-catalog-health.json
+          node -e 'const d=require("/tmp/sj-catalog-health.json"); if(!d.ok||!d.canonical_build||d.catalog!=="ready")process.exit(1)'
       - name: Verify deployed revision
         run: |
           SITE="https://jobhunter-youssef.yoyoyasso19.workers.dev"
