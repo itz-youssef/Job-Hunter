@@ -521,9 +521,9 @@ test('semantic reviews use bounded normal calls after research and preserve quot
   assert.equal(model,A.NEMOTRON);assert.equal(opts.emergency,false);assert.ok(payload.cases.length<=3);calls++;
   A.recordCall(state,model,new Date());return {reviews:payload.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Verified primary duties.',quote:proposal.quote,corroboration:proposal.corroboration}))};
  });
- assert.equal(calls,2);assert.equal(result.requests,2);assert.equal(result.recovered.length,6);assert.equal(result.reviews.length,20);assert.equal(result.reviews.filter(x=>x.verdict==='unavailable').length,14);
- assert.equal(s.usage.model,2);
- for(let i=2;i<A.MODEL_LIMITS[A.NEMOTRON]-A.NIGHTLY_RESERVE[A.NEMOTRON];i++)A.recordCall(s,A.NEMOTRON,new Date());
+ assert.equal(calls,7);assert.equal(result.requests,7);assert.equal(result.recovered.length,20);assert.equal(result.reviews.length,20);assert.equal(result.reviews.filter(x=>x.verdict==='unavailable').length,0);
+ assert.equal(s.usage.model,7);
+ for(let i=7;i<A.MODEL_LIMITS[A.NEMOTRON]-A.NIGHTLY_RESERVE[A.NEMOTRON];i++)A.recordCall(s,A.NEMOTRON,new Date());
  const blocked=await A.reviewSemantics(cases,s,{},h,A.localDate(now),Date.now(),async()=>{throw Error('must not call');});
  assert.equal(blocked.requests,0);assert.equal(blocked.reviews.length,20);
 });
@@ -572,7 +572,7 @@ test('manual validation replay uses historical fixtures only and isolates the da
  assert.ok(replay.cases.some(c=>c.publicCase.initial_status==='candidate'));
  const J=require('../research/semantic-review.cjs');
  const selected=J.selectCases(replay.cases);
- assert.equal(selected.length,3);assert.ok(selected.every(c=>c.publicCase.origin_slot===A.HYDROGEN));
+ assert.equal(selected.length,replay.cases.length);assert.ok(selected.every(c=>c.publicCase.origin_slot===A.HYDROGEN));
  const fs=require('node:fs'),source=fs.readFileSync('research/research-agent.cjs','utf8'),workflow=fs.readFileSync('.github/workflows/adaptive-dictionary-research.yml','utf8');
  const body=source.slice(source.indexOf('async function runValidationReplay'),source.indexOf('async function run(){'));
  assert.match(body,/state\.last_attempt===day&&state\.last_validation_test!==day/);
@@ -599,11 +599,11 @@ test('partial employer coverage does not block completed grounded research cases
  assert.equal(out.core_complete,false);assert.equal(out.review_allowed,true);assert.equal(out.requests,1);
  assert.equal(out.recovered.length,1);assert.deepEqual(out.recovered[0].rule.models,[A.HYDROGEN]);assert.equal(out.recovered[0].rule.status,'candidate');
 });
-test('judge batches prioritize rejected cases, preserve independence and never exceed two calls',()=>{
+test('judge batches cover all eligible cases and preserve independence',()=>{
  const J=require('../research/semantic-review.cjs');
  const row=(id,origin_slot,initial_status='rejected',initial_reason='missing-job-family-anchor')=>({publicCase:{id,origin_slot,initial_status,initial_reason}});
  const mixed=[...Array.from({length:4},(_,i)=>row('n'+i,A.NEMOTRON)),...Array.from({length:3},(_,i)=>row('g'+i,A.HYDROGEN)),row('audit',A.HYDROGEN,'candidate')];
- const plan=J.planBatches(mixed,A.MODELS);assert.equal(plan.length,2);assert.equal(plan.flatMap(b=>b.cases).length,6);
+ const plan=J.planBatches(mixed,A.MODELS);assert.equal(plan.length,4);assert.equal(plan.flatMap(b=>b.cases).length,8);
  assert.ok(plan.every(b=>b.cases.length<=3&&b.cases.every(c=>c.publicCase.origin_slot!==b.slot)));
  const one=J.planBatches(mixed,[A.NEMOTRON]);assert.equal(one.length,2);assert.ok(one.every(b=>b.slot===A.NEMOTRON&&b.cases.every(c=>c.publicCase.origin_slot===A.HYDROGEN)));
  const prioritised=J.planBatches([row('weak',A.NEMOTRON,'rejected','quote-not-supported-by-duties'),...Array.from({length:3},(_,i)=>row('strong'+i,A.NEMOTRON))],[A.HYDROGEN]);
@@ -634,9 +634,9 @@ test('Nov 27 saved research regression: all five eligible rejected proposals can
   // not a real model's correctness or permission to publish.
   return {reviews:payload.cases.map(c=>({id:c.id,checks:['unknown','unknown','unknown','unknown'],explanation:'Offline routing regression; not a semantic verdict.',alternative:'',quote:'',corroboration:''}))};
  },Date.now,false,A.semanticReviewReady('daily',stats,tasks,[]));
- assert.equal(out.review_allowed,true);assert.equal(out.core_complete,false);assert.equal(out.requests,2);
+ assert.equal(out.review_allowed,true);assert.equal(out.core_complete,false);assert.equal(out.requests,Math.ceil(cases.filter(c=>c.publicCase.origin_slot!==A.HYDROGEN).length/3));
  assert.ok(visited.some(t=>/Staff Engineer/.test(t)));assert.ok(visited.some(t=>/Product GTM Activation Manager/.test(t)));
- assert.equal(visited.length,6);assert.equal(out.recovered.length,0);assert.equal(out.reviews.length,cases.length);
+ assert.equal(visited.length,cases.filter(c=>c.publicCase.origin_slot!==A.HYDROGEN).length);assert.equal(out.recovered.length,0);assert.equal(out.reviews.length,cases.length);
 });
 
 
@@ -697,4 +697,13 @@ test('manual force-daily bypasses the duplicate daily guard but cannot run witho
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'report.json'))).status,'awaiting-keys');
   assert.deepEqual(JSON.parse(fs.readFileSync(file)),s);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('all eight proposals from the force-daily pattern are audited, not sampled',async()=>{
+ const J=require('../research/semantic-review.cjs'),s=A.newState(),day=A.localDate(new Date());A.ledger(s,day);
+ const cases=Array.from({length:8},(_,i)=>{const c=J.buildCase(proposal,new Map([[doc.id,doc]]),new Map([[id,job]]),{model:A.HYDROGEN,slot:A.HYDROGEN,day},i===0?{rule:null,reason:'missing-job-family-anchor'}:{rule:check(proposal),reason:null});c.publicCase.id=E.hash('all-eight'+i);return c;});
+ const h={nemotronEnabled:true,failedFirst:new Set(),disabledModels:new Set(),cooldowns:new Map(),attempts:[]};
+ const seen=[];const out=await A.reviewSemantics(cases,s,{},h,day,Date.now(),async(model,sys,payload,state,keys,opts)=>{assert.equal(model,A.NEMOTRON);assert.equal(opts.emergency,false);A.recordCall(state,model,new Date());seen.push(...payload.cases.map(c=>c.id));return {reviews:payload.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Grounded primary duties.',quote:proposal.quote,corroboration:proposal.corroboration}))};});
+ assert.equal(out.selected,8);assert.equal(out.requests,3);assert.equal(new Set(seen).size,8);assert.equal(out.reviews.filter(r=>r.decision==='audit-supported').length,7);assert.equal(out.recovered.length,1);
 });
