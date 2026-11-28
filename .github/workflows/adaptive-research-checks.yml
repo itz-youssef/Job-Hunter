@@ -1,0 +1,22 @@
+name: Adaptive Research Checks
+on:
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'tests/test_adaptive_research.cjs'
+      - 'tests/fixtures/shadow-*.json'
+      - '.github/workflows/adaptive-dictionary-research.yml'
+      - '.github/workflows/adaptive-research-checks.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check research/shadow-engine.cjs && node --check research/semantic-review.cjs && node --check research/research-agent.cjs
+      - run: node --test tests/test_adaptive_research.cjs
