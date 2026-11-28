@@ -41,7 +41,7 @@ const anchors={
  devops:/\b(?:devops|site reliability|ci\/cd|deployment pipelines|infrastructure automation)\b/i,
  qa:/\b(?:software testing|quality assurance|test automation|test cases|regression testing)\b/i,
  it_support:/\b(?:it support|technical support|help desk|service desk|desktop support|software asset management|software access|(?:approved |user )?pc rights|software approval and packaging|end.user support|user access (?:requests|management)|user requests relating to software)\b/i,
- network:/\b(?:network engineering|network administration|network infrastructure|routing and switching|enterprise network(?: and security)? architecture|GSM network|network modernization|BSS solution 2G/3G/LTE|Layer 1[–-]7 issues)\b/i,
+ network:/\b(?:network engineering|network administration|network infrastructure|routing and switching|enterprise network(?: and security)? architecture|GSM network|network modernization|BSS solution 2G\/3G\/LTE|Layer 1[–-]7 issues)\b/i,
  systems:/\b(?:systems administration|system administration|linux administration|windows server|Windows domain|virtual workloads|VMware ESXi|Hyper-V)\b/i,
  database:/\b(?:database administration|database engineering|database performance|database administrator)\b/i,
  product:/\b(?:product management|product roadmap|product strategy|product backlog)\b/i,
