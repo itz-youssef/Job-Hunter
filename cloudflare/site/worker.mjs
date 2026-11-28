@@ -16,6 +16,18 @@ import memberAlerts from '../../lib/secretj/member-alerts.js';
 import nativeMonitor from '../../lib/secretj/native-preference-monitor.js';
 import isolatedRouting from '../../lib/secretj/isolated-read-routing.js';
 import nativeScan from '../../api/secretj-native-scan.js';
+import dictionaryCatalog from '../../lib/secretj/dictionary-catalog.js';
+import matchCache from '../../lib/secretj/preference-cache.js';
+import jobPreferences from '../../dist/assets/secretj-job-preferences.js';
+import matcherBuild from './matcher-build.cjs';
+
+// Compare the bundled runtime with the canonical pre-bundle Node version.
+// Both the reader and scheduled publisher must use the same build stamp.
+const bundledFingerprintDiffers=Boolean(matcherBuild.catalog&&dictionaryCatalog.version!==matcherBuild.catalog);
+if(matcherBuild.catalog&&matcherBuild.qualification){
+  matchCache.useBuildFingerprint(matcherBuild.qualification);
+  dictionaryCatalog.useBuildVersion(matcherBuild.catalog);
+}
 
 const handlers = new Map([
   ['/api/secretj-auth',authHandler],
@@ -80,6 +92,18 @@ export async function runNodeHandler(handler,request,workerEnv,ctx){
 export async function handleRequest(request,env,ctx){
   const url=new URL(request.url);
   const pathname=url.pathname.replace(/\/+$/,'');
+  // Public, fixed synthetic preference probe; no user or private data.
+  // It exercises the actual isolated DB and matcher used by the feed.
+  if(pathname==='/api/secretj-catalog-health'){
+    if(request.method!=='GET')return json(405,{ok:false});
+    const p={role_families:['ai_ml'],career_levels:['junior'],egypt_only:true};
+    const shared=await dictionaryCatalog.read(env,p,{allowStale:true});
+    const matches=shared?shared.jobs.filter(j=>jobPreferences.assessPrepared(j,p,shared.factsByJob.get(j)).match).length:0;
+    const ready=Boolean(matcherBuild.catalog&&shared);
+    return json(ready?200:503,{ok:ready,catalog:shared?'ready':'unavailable',
+      canonical_build:Boolean(matcherBuild.catalog),bundled_fingerprint_differs:bundledFingerprintDiffers,
+      sample_matches:matches});
+  }
   if(pathname==='/api/secretj-native-scan')
     return runNodeHandler(nativeScan.createImmediateHandler(env,ctx),request);
   if(pathname==='/api/secretj-native-status')

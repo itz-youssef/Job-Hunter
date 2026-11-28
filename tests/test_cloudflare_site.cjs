@@ -115,3 +115,26 @@ test('Cloudflare Git-integrated root Wrangler config resolves the same site Work
   assert.ok(fs.existsSync(path.resolve('cloudflare/site/worker.mjs')));
   assert.ok(fs.existsSync(path.resolve('dist/index.html')));
 });
+
+test('Worker catalog probe exercises the isolated catalog and exact matcher',async()=>{
+ const catalog=require('../lib/secretj/dictionary-catalog');
+ const isolated=require('../lib/secretj/isolated-read-routing');
+ const prefs=require('../dist/assets/secretj-job-preferences');
+ const build=require('../cloudflare/site/matcher-build.cjs');
+ const job={title:'Junior AI Engineer',url:'https://example.com/ai',location:'Cairo, Egypt'};
+ isolated.setQueryForTests(async(service,sql,args)=>{
+  assert.equal(service,'jobHunter');assert.equal(args[0],catalog.version);
+  assert.equal(args[4],true);
+  if(build.catalog)assert.equal(args[0],build.catalog);
+  return [{job_count:1,job_key:job.url,job,facts:prefs.prepare(job),catalog_current:true,snapshot_fresh:true}];
+ });
+ try{
+  const response=await worker.handleRequest(new Request(base+'/api/secretj-catalog-health'),{
+    JOB_HUNTER_DATABASE_URL:'postgresql://test:test@ep-soft-cloud-bgoaznc6.c-9.eu-central-1.aws.neon.tech/neondb'
+  });
+  const result=await response.json();
+  assert.equal(result.catalog,'ready');assert.equal(result.sample_matches,1);
+  assert.equal(result.canonical_build,Boolean(build.catalog));
+  assert.equal(response.status,build.catalog?200:503);
+ }finally{isolated.setQueryForTests(null);}
+});

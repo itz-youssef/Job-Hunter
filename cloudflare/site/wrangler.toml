@@ -11,6 +11,9 @@ workers_dev = true
 # Current GitHub main dist/ becomes the active Cloudflare UI.
 # Keep this Worker DISTINCT from cloudflare/scheduler/wrangler.toml
 # which deploys job-hunter-scheduler and preserves its Cron triggers.
+[build]
+command = "node scripts/generate-worker-matcher.cjs"
+
 [assets]
 directory = "../../dist"
 binding = "ASSETS"
