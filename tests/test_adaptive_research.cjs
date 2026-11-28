@@ -662,3 +662,39 @@ test('judge format failure gets one bounded retry without spending shared endpoi
  const out=await A.reviewSemantics([c],s,{},h,day,Date.now(),async(model,sys,payload,state)=>{assert.equal(model,A.NEMOTRON);A.recordCall(state,model,new Date());if(++n===1)throw Object.assign(Error('multiple-json-objects'),{code:'multiple-json-objects'});return {reviews:payload.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Grounded primary duties.',quote:proposal.quote,corroboration:proposal.corroboration}))};});
  assert.equal(out.requests,2);assert.equal(out.recovered.length,1);assert.equal(h.failedFirst.has(A.NEMOTRON),false);
 });
+
+
+test('force-daily is manual only, shares the normal daily budgets and never resets same-day usage',()=>{
+ assert.deepEqual(A.researchRunMode('force-daily','workflow_dispatch'),{mode:'daily',forced:true,runType:'force-daily'});
+ assert.throws(()=>A.researchRunMode('force-daily','schedule'),/force-daily-manual-only/);
+ assert.throws(()=>A.researchRunMode('force-daily',''),/force-daily-manual-only/);
+ assert.throws(()=>A.researchRunMode('unexpected','workflow_dispatch'),/invalid-research-mode/);
+ assert.deepEqual(A.researchRunMode('daily','schedule'),{mode:'daily',forced:false,runType:'daily'});
+ const now=new Date(),day=A.localDate(now),s=A.newState();A.ledger(s,day);s.runMode='daily';
+ A.recordCall(s,A.NEMOTRON,now);s.usage.search_day=10;s.usage.search=46;s.last_attempt=day;
+ const before=JSON.stringify(s.usage);A.ledger(s,day);assert.equal(JSON.stringify(s.usage),before);
+ assert.equal(A.modelRequestsUsed(s,A.NEMOTRON,now),1);
+ const workflow=fs.readFileSync('.github/workflows/adaptive-dictionary-research.yml','utf8');
+ assert.match(workflow,/- force-daily/);assert.match(workflow,/inputs\.mode \|\| 'daily'/);
+ const source=fs.readFileSync('research/research-agent.cjs','utf8');
+ assert.match(source,/mode==='daily'&&!forced&&state\.last_attempt===day/);
+ assert.match(source,/if\(mode==='daily'&&!forced\)\{[\s\S]*?state\.last_attempt=day/);
+ assert.match(source,/if\(!forced&&oldCohort/);
+ assert.match(source,/run_type:runType/);
+});
+
+test('manual force-daily bypasses the duplicate daily guard but cannot run without credentials',()=>{
+ const path=require('node:path'),os=require('node:os'),cp=require('node:child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'adaptive-force-'));
+ try{
+  const s=A.newState(),day=A.localDate(new Date());A.ledger(s,day);s.last_attempt=day;s.last_completed=day;s.usage.model=18;s.usage.search_day=10;
+  const file=path.join(dir,'state.json');fs.writeFileSync(file,JSON.stringify(s));
+  const env={...process.env,RESEARCH_STATE_DIR:dir,GITHUB_EVENT_NAME:'workflow_dispatch',OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',TAVILY_API_KEY:''};
+  const run=mode=>cp.spawnSync(process.execPath,['research/research-agent.cjs'],{env:{...env,RESEARCH_MODE:mode},encoding:'utf8'});
+  assert.match(run('daily').stdout,/Daily attempt already recorded/);
+  assert.equal(fs.existsSync(path.join(dir,'report.json')),false);
+  const forced=run('force-daily');assert.equal(forced.status,0,forced.stderr);assert.match(forced.stdout,/Missing required Actions secrets/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'report.json'))).status,'awaiting-keys');
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)),s);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
