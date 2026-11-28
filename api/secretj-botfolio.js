@@ -39,9 +39,10 @@ module.exports=async function(req,res){
    const ip=String(req.headers?.['x-forwarded-for']||'unknown').slice(0,100);
    phase='reserve-chat';
    const adminOwned=bot.owner_role==='admin';
-   const viewer=adminOwned?await core.userForRequest(req):null;
-   const adminOwner=adminOwned&&viewer?.role==='admin'&&viewer.id===bot.user_id;
-   if(!adminOwner)await B.consume('ip:'+core.hash(ip),1,B.MAX_IP_CHATS);
+   // The exemption belongs to the published portfolio's verified owner,
+   // not the visitor's session. An admin-owned public link has no personal
+   // daily IP/owner cap; global inference and embedding budgets still apply.
+   if(!adminOwned)await B.consume('ip:'+core.hash(ip),1,B.MAX_IP_CHATS);
    await B.consumeOwnerChat(bot.user_id,adminOwned);
    phase='answer';
    const answer=await B.answer(req.env,bot,message,body.history,direct);

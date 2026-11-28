@@ -234,16 +234,25 @@ test('owner chat quota is independent of bot id and admin exemption does not cha
   assert.equal(B.GROQ_ROLLING_TOKEN_CAP,120000);assert.equal(B.GROQ_ROLLING_REQUEST_CAP,900);assert.equal(B.DAILY_NEURONS,1800);
  }finally{core.setQueryForTests(null);}
 });
-test('public guest chat stays available and only authenticated admin owner bypasses IP cap',async()=>{
+test('admin-owned public links exempt every visitor from personal caps, regular bots retain both limits',async()=>{
  const originalAnswer=B.answer,originalConsume=B.consume,originalOwner=B.consumeOwnerChat;
- let role='member',viewerRole='admin',ipCalls=0,ownerCalls=[];B.answer=async()=> 'Answer';B.consume=async()=>{ipCalls++;};B.consumeOwnerChat=async(...a)=>ownerCalls.push(a);
- core.setQueryForTests(async(sql)=>{if(sql.includes('sj_sessions'))return [{id:UID,role:viewerRole}];if(sql.includes('JOIN public.sj_users'))return [{id:ID,user_id:UID,owner_role:role,embedding_model:B.EMBED_MODEL}];throw Error('Unexpected query');});
+ let role='member',ipCalls=0,ownerCalls=[],ownerAttempts=0,answerCalls=0;
+ B.answer=async()=>{answerCalls++;return 'Answer';};
+ B.consume=async(bucket,amount,cap)=>{assert.match(bucket,/^ip:/);assert.equal(amount,1);assert.equal(cap,20);if(++ipCalls>20)throw core.fail(429,'IP limit');};
+ B.consumeOwnerChat=async(owner,admin)=>{assert.equal(owner,UID);ownerCalls.push([owner,admin]);if(!admin&&++ownerAttempts>20)throw core.fail(429,'Owner limit');};
+ core.setQueryForTests(async(sql)=>{if(sql.includes('sj_sessions'))throw Error('Public chat must not need a viewer session');if(sql.includes('JOIN public.sj_users'))return [{id:ID,user_id:UID,owner_role:role,embedding_model:B.EMBED_MODEL}];throw Error('Unexpected query');});
  try{
   const send=auth=>call(req('POST','chat',{id:ID,message:'Experience?'},ID,auth));
-  assert.equal((await send(false)).status,200);assert.equal(ipCalls,1);assert.deepEqual(ownerCalls.pop(),[UID,false]);
-  role='admin';assert.equal((await send(false)).status,200);assert.equal(ipCalls,2);assert.deepEqual(ownerCalls.pop(),[UID,true]);
-  assert.equal((await send(true)).status,200);assert.equal(ipCalls,2);assert.deepEqual(ownerCalls.pop(),[UID,true]);
-  viewerRole='member';assert.equal((await send(true)).status,200);assert.equal(ipCalls,3);
+  for(let i=0;i<20;i++)assert.equal((await send(false)).status,200);
+  assert.equal((await send(false)).status,429);assert.equal(ipCalls,21);assert.equal(answerCalls,20);
+  role='admin';
+  for(let i=0;i<45;i++)assert.equal((await send(i%2===0)).status,200);
+  assert.equal(ipCalls,21);assert.equal(answerCalls,65);assert.equal(ownerCalls.filter(a=>a[1]===true).length,45);
+  role='member';assert.equal((await send(true)).status,429);assert.equal(ipCalls,22);
+  // Exempting admin-owned public links cannot exempt member-owned links
+  // or bypass global provider/embedding enforcement in the answer path.
+  role='admin';B.answer=async()=>{throw core.fail(429,'Global provider budget reached');};
+  const global=await send(false);assert.equal(global.status,429);assert.match(global.data.error,/Global provider budget/);
  }finally{B.answer=originalAnswer;B.consume=originalConsume;B.consumeOwnerChat=originalOwner;core.setQueryForTests(null);}
 });
 
