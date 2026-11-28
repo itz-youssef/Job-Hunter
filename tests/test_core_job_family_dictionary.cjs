@@ -8,7 +8,7 @@ test('single stable taxonomy with unique keys and normalized manually curated jo
  const titles=d.categories.flatMap(c=>c.job_titles.map(t=>t.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()));
  assert.equal(new Set(titles).size,titles.length);assert.ok(titles.length>=400);
  assert.ok(d.categories.filter(c=>c.key!=='other').every(c=>c.job_titles.length>=6));
- for(const c of d.categories)for(const t of c.job_titles)assert.ok(p.dictionaryFamilies(t).includes(c.key),t);
+ for(const c of d.categories)for(const t of c.job_titles){assert.ok(p.dictionaryFamilies(t).includes(c.key),t);const before=old.classify({title:t});if(!before.includes('other'))assert.deepEqual(p.classify({title:t.toUpperCase()}),before,t);}
  assert.deepEqual(p.exportDictionary(),JSON.parse(JSON.stringify(d)));
 });
 test('all currently classified catalog titles retain exact existing family sets and order',()=>{

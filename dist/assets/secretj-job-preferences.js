@@ -40,12 +40,23 @@
  const internships=/\b(?:intern(?:ship)?s?|trainee|traineeship|apprentice(?:ship)?|graduate\s+program(?:me)?|work experience)\b/i;
  // Known employer naming variants. Generic "engineer" and "analyst"
  // need corroborating details rather than inheriting an unrelated discipline.
+ // Precompute exact dictionary title results once. Existing category sets
+ // remain compatible (including intentional multi-family matches). Common
+ // literal titles now use a lookup rather than running classification regex.
+ const exactTitles=new Map();
+ for(const c of categories)for(const title of c.job_titles){
+  const legacy=compatibilityFamilies(title);
+  exactTitles.set(title.toLowerCase(),Object.freeze(legacy.length?legacy:dictionaryFamilies(title)));
+ }
  function classify(job){
   const title=String(job?.title||job?.position||job?.job_title||'').trim();
+  // Exact ASCII case-folding preserves the old non-Unicode /i regex semantics.
+  const exact=/^[\x00-\x7f]*$/.test(title)?exactTitles.get(title.toLowerCase()):null;
+  if(exact)return [...exact];
   const canonical=dictionaryFamilies(title);
   const legacy=compatibilityFamilies(title);
-  // Preserve every previously classified title's category set and ordering.
-  // Only extend coverage for previously unknown titles with explicit entries.
+  // For unlisted variants preserve previous category sets; only extend
+  // formerly unknown titles with explicit normalized dictionary entries.
   if(legacy.length)return legacy;
   return canonical.length?canonical:[dictionary.fallback];
  }
