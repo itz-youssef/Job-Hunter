@@ -638,3 +638,27 @@ test('Nov 27 saved research regression: all five eligible rejected proposals can
  assert.ok(visited.some(t=>/Staff Engineer/.test(t)));assert.ok(visited.some(t=>/Product GTM Activation Manager/.test(t)));
  assert.equal(visited.length,6);assert.equal(out.recovered.length,0);assert.equal(out.reviews.length,cases.length);
 });
+
+
+test('Nov 28 exact saved proposals: grounded candidates only; ambiguous staffing remains rejected',()=>{
+ const rows=require('./fixtures/shadow-rejections-20261128.json');
+ const {results}=A.validationReplayCases(rows,'2026-11-28');
+ console.log('Nov28 replay:',JSON.stringify(results.map(r=>({number:r.number,status:r.deterministic,reason:r.reason}))));
+ assert.deepEqual(results.filter(r=>r.deterministic==='candidate').map(r=>r.number),[1,3,4,5,6,7,8]);
+ assert.equal(results[1].deterministic,'rejected');
+});
+test('judge JSON accepts only complete disjoint review envelopes; strict research parser unchanged',()=>{
+ const a={reviews:[{id:'one'}]},b={reviews:[{id:'two'}]};
+ assert.deepEqual(A.parseJudgeJSON(JSON.stringify(a)+'\n'+JSON.stringify(b)),{reviews:[...a.reviews,...b.reviews]});
+ assert.throws(()=>A.parseJudgeJSON(JSON.stringify(a)+'\n'+JSON.stringify(a)),/invalid-model-schema/);
+ assert.throws(()=>A.parseJudgeJSON(JSON.stringify(a)+'\n{"reviews":['));
+ assert.throws(()=>A.parseJudgeJSON('{} {}'));
+ assert.throws(()=>A.parseJSON(JSON.stringify(a)+' '+JSON.stringify(b)),/multiple-json-objects/);
+});
+test('judge format failure gets one bounded retry without spending shared endpoints',async()=>{
+ const J=require('../research/semantic-review.cjs'),s=A.newState(),day=A.localDate(new Date());A.ledger(s,day);
+ const c=J.buildCase(proposal,new Map([[doc.id,doc]]),new Map([[id,job]]),{model:A.HYDROGEN,slot:A.HYDROGEN,day},{rule:null,reason:'missing-job-family-anchor'});
+ const h={nemotronEnabled:true,failedFirst:new Set(),disabledModels:new Set(),cooldowns:new Map(),attempts:[]};let n=0;
+ const out=await A.reviewSemantics([c],s,{},h,day,Date.now(),async(model,sys,payload,state)=>{assert.equal(model,A.NEMOTRON);A.recordCall(state,model,new Date());if(++n===1)throw Object.assign(Error('multiple-json-objects'),{code:'multiple-json-objects'});return {reviews:payload.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Grounded primary duties.',quote:proposal.quote,corroboration:proposal.corroboration}))};});
+ assert.equal(out.requests,2);assert.equal(out.recovered.length,1);assert.equal(h.failedFirst.has(A.NEMOTRON),false);
+});

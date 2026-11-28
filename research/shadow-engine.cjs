@@ -37,19 +37,19 @@ const anchors={
  data_analytics:/\b(?:data analytics|business intelligence|data visualization|power bi|analytics dashboards)\b/i,
  data_engineering:/\b(?:data engineering|data pipelines?|etl|data warehouse)\b/i,
  cybersecurity:/\b(?:cyber.?security|information security|security operations|penetration testing|incident response|threat hunting)\b/i,
- cloud:/\b(?:cloud engineering|cloud infrastructure|cloud architecture|cloud services)\b/i,
+ cloud:/\b(?:cloud engineering|cloud infrastructure|cloud architecture|cloud services|OpenStack|NFVi)\b/i,
  devops:/\b(?:devops|site reliability|ci\/cd|deployment pipelines|infrastructure automation)\b/i,
  qa:/\b(?:software testing|quality assurance|test automation|test cases|regression testing)\b/i,
  it_support:/\b(?:it support|technical support|help desk|service desk|desktop support|software asset management|software access|(?:approved |user )?pc rights|software approval and packaging|end.user support|user access (?:requests|management)|user requests relating to software)\b/i,
- network:/\b(?:network engineering|network administration|network infrastructure|routing and switching)\b/i,
- systems:/\b(?:systems administration|system administration|linux administration|windows server)\b/i,
+ network:/\b(?:network engineering|network administration|network infrastructure|routing and switching|enterprise network(?: and security)? architecture|GSM network|network modernization|BSS solution 2G\/3G\/LTE|Layer 1[–-]7 issues)\b/i,
+ systems:/\b(?:systems administration|system administration|linux administration|windows server|Windows domain|virtual workloads|VMware ESXi|Hyper-V)\b/i,
  database:/\b(?:database administration|database engineering|database performance|database administrator)\b/i,
  product:/\b(?:product management|product roadmap|product strategy|product backlog)\b/i,
  project:/\b(?:project management|program management|project planning|scrum master|project schedules?|project schedul(?:ing|ers?)|project planners?|project documentation|documentation deliverables|project deliverables|project milestones|project controls)\b/i,
  ux_ui:/\b(?:user experience|user interface design|ux research|usability testing|product design)\b/i,
  graphic:/\b(?:graphic design|visual design|motion design|digital design)\b/i,
  business_analysis:/\b(?:business analysis|business requirements|requirements gathering|process mapping)\b/i,
- erp:/\b(?:enterprise resource planning|erp|sap implementation|oracle functional|salesforce administration)\b/i,
+ erp:/\b(?:enterprise resource planning|erp|sap implementation|SAP SD (?:implementations?|modules)|SAP S\/4HANA|oracle functional|salesforce administration)\b/i,
  embedded:/\b(?:embedded systems|embedded software|firmware|microcontrollers|real.time operating systems)\b/i,
  robotics:/\b(?:robotics|industrial automation|control systems|plc programming|mechatronics)\b/i,
  game:/\b(?:game development|game programming|unreal engine|unity development)\b/i,
@@ -67,7 +67,7 @@ const anchors={
 };
 // Recognize verb inflections but do not treat a title, skill list, or
 // employment requirement as a responsibility just because it has an anchor.
-const duty=/\b(?:responsibilit(?:y|ies)|responsible for|duties|you will|you.ll|develop(?:s|ed|ing)?|design(?:s|ed|ing)?|build(?:s|ing)?|implement(?:s|ed|ing)?|maintain(?:s|ed|ing)?|manag(?:e|es|ed|ing)|monitor(?:s|ed|ing)?|investigat(?:e|es|ed|ing)|test(?:s|ed|ing)?|deploy(?:s|ed|ing)?|coordinat(?:e|es|ed|ing)|prepar(?:e|es|ed|ing)|analy[sz](?:e|es|ed|ing)|creat(?:e|es|ed|ing)|support(?:s|ed|ing)?|lead(?:s|ing)?|deliver(?:s|ed|ing)?|conduct(?:s|ed|ing)?|review(?:s|ed|ing)?|assess(?:es|ed|ing)?|own(?:s|ed|ing)?|writ(?:e|es|ing)|hir(?:e|es|ing)|coach(?:es|ed|ing)?|oversee(?:s|ing)?|triag(?:e|es|ing)|establish(?:es|ed|ing)?|driv(?:e|es|ing)|execut(?:e|es|ing)|archiv(?:e|es|ing)|verify|verifying|work on|work across)\b/i;
+const duty=/\b(?:responsibilit(?:y|ies)|responsible for|duties|you will|you.ll|develop(?:s|ed|ing)?|design(?:s|ed|ing)?|build(?:s|ing)?|implement(?:s|ed|ing)?|maintain(?:s|ed|ing)?|manag(?:e|es|ed|ing)|monitor(?:s|ed|ing)?|investigat(?:e|es|ed|ing)|test(?:s|ed|ing)?|deploy(?:s|ed|ing)?|coordinat(?:e|es|ed|ing)|prepar(?:e|es|ed|ing)|analy[sz](?:e|es|ed|ing)|creat(?:e|es|ed|ing)|support(?:s|ed|ing)?|lead(?:s|ing)?|deliver(?:s|ed|ing)?|conduct(?:s|ed|ing)?|review(?:s|ed|ing)?|assess(?:es|ed|ing)?|own(?:s|ed|ing)?|writ(?:e|es|ing)|hir(?:e|es|ing)|coach(?:es|ed|ing)?|oversee(?:s|ing)?|triag(?:e|es|ing)|establish(?:es|ed|ing)?|driv(?:e|es|ing)|execut(?:e|es|ing)|archiv(?:e|es|ing)|plan(?:s|ned|ning)?|configur(?:e|es|ed|ing|ation)|serve as a subject matter expert|verify|verifying|work on|work across)\b/i;
 // Only unambiguous exact official department values qualify on their own.
 // "Engineering", "GTM", "Technology", etc. still need two real duties.
 const exactDepartments={
@@ -104,7 +104,7 @@ function independent(text,a,b){
 // primary-duty passage. Never change the model's chosen family, use a
 // requirements section, invent a quote, or add an independent model vote.
 function recoverDuties(text,family,original,second){
- const parts=[original,second,...text.split(/(?<=[.!?])\s+|\s+(?:[-•→]\s+|\d+\.\s+)/)];
+ const parts=[original,second,...text.split(/(?<=[.!?])\s+|\s+(?:[-•→*]\s+|\d+\.\s+)/)];
  const valid=[...new Set(parts.map(plain))].filter(q=>dutyProof(text,q,family));
  for(const a of valid)for(const b of valid)if(independent(text,a,b))return [a,b];
  return null;
@@ -118,7 +118,8 @@ function validateDetailed(p,docs,jobs,model,day){
  const d=docs.get(p.evidence_id),quote=plain(p.quote);
  if(!d)return reject('unknown-evidence-id');
  if(!d.url)return reject('missing-source-url');
- if(quote.length<20||quote.length>420)return reject('quote-length');
+ // Short evidence is allowed only for an exact, structured official department.
+ if(!quote||quote.length>420||(quote.length<20&&(p.kind!=='family'||!/^Department:\s*\S/i.test(quote))))return reject('quote-length');
  if(!plain(d.text).includes(quote))return reject('quote-not-in-source');
  if(negative.test(quote))return reject('negative-or-optional-evidence');
  if(p.kind==='career'){
@@ -146,11 +147,13 @@ function validateDetailed(p,docs,jobs,model,day){
  const departmentQuote=departmentField&&(norm(quote)===norm(header)||norm(quote)===norm(department));
  const anchorDepartment=department.match(anchors[p.family]||/$^/);
  const departmentProof=departmentQuote&&!negative.test(department)&&(exactDepartments[p.family]?.has(norm(department))||(anchorDepartment&&norm(anchorDepartment[0])===norm(department)));
+ if(quote.length<20&&!departmentProof)return reject('quote-length');
+ const badSecond=q2&&(!plain(d.text).includes(q2)||negative.test(q2)||q2===quote||quote.includes(q2)||q2.includes(quote));
+ if(departmentProof&&badSecond)return reject('corroboration-not-independent');
  let proof=departmentProof?[quote,'Official department: '+department]:null;
  if(!proof&&dutyProof(text,quote,p.family)&&dutyProof(text,q2,p.family)&&independent(text,quote,q2))proof=[quote,q2];
  // Only repair weak-but-real evidence. Fabricated, duplicate or negative
  // corroboration remains rejected; never use a different job or family.
- const badSecond=q2&&(!plain(d.text).includes(q2)||negative.test(q2)||q2===quote||quote.includes(q2)||q2.includes(quote));
  if(!proof&&!badSecond&&(departmentQuote||dutyProof(text,quote,p.family)))proof=recoverDuties(text,p.family,quote,q2);
  if(!proof){
   if(!anchors[p.family]?.test(quote))return reject('missing-job-family-anchor');
