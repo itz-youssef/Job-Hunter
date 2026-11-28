@@ -13,7 +13,6 @@ workers_dev = true
 # which deploys job-hunter-scheduler and preserves its Cron triggers.
 [build]
 command = "node scripts/generate-worker-matcher.cjs"
-cwd = "../.."
 
 [assets]
 directory = "../../dist"
