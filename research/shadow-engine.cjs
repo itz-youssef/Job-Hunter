@@ -49,7 +49,7 @@ const anchors={
  ux_ui:/\b(?:user experience|user interface design|ux research|usability testing|product design)\b/i,
  graphic:/\b(?:graphic design|visual design|motion design|digital design)\b/i,
  business_analysis:/\b(?:business analysis|business requirements|requirements gathering|process mapping)\b/i,
- erp:/\b(?:enterprise resource planning|erp|sap implementation|SAP SD (?:implementations?|modules)|SAP S/4HANA|oracle functional|salesforce administration)\b/i,
+ erp:/\b(?:enterprise resource planning|erp|sap implementation|SAP SD (?:implementations?|modules)|SAP S\/4HANA|oracle functional|salesforce administration)\b/i,
  embedded:/\b(?:embedded systems|embedded software|firmware|microcontrollers|real.time operating systems)\b/i,
  robotics:/\b(?:robotics|industrial automation|control systems|plc programming|mechatronics)\b/i,
  game:/\b(?:game development|game programming|unreal engine|unity development)\b/i,
