@@ -463,7 +463,7 @@ function makeTask(group,kind,prior){
  });
  if(!docs.length)return null;
  const known=kind==='career'?Object.fromEntries(Object.entries(currentDictionary).filter(([k])=>E.levels.has(k)).map(([k,v])=>[k,Object.entries(v.company_brand_names||{}).filter(([n])=>companyKey(n)===company).flatMap(([,aliases])=>Array.isArray(aliases)?aliases:[aliases])])):undefined;
- const payload={company:b.name,...(kind==='career'?{levels:[...E.levels],known_aliases:known}:{families:currentPrefs.categories.filter(c=>E.families.has(c.key)).map(c=>c.key)}),documents:docs.map(d=>({id:d.id,...(d.job_id?{job_id:d.job_id}:{}),text:d.text}))};
+ const payload={company:b.name,...(kind==='career'?{levels:[...E.levels],known_aliases:known}:{families:currentPrefs.categories.filter(c=>E.families.has(c.key)).map(c=>c.key),family_taxonomy:currentPrefs.categories.filter(c=>E.families.has(c.key)).map(({key,label})=>({key,label}))}),documents:docs.map(d=>({id:d.id,...(d.job_id?{job_id:d.job_id}:{}),text:d.text}))};
  return {kind,company:b.name,docs,payload,jobs:group.jobs};
 }
 // Only public-employer research. No raw provider bodies or model-supplied URLs.

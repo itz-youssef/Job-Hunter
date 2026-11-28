@@ -9,6 +9,10 @@ on:
     branches: [main]
     paths:
       - "scripts/publish-dictionary-catalog.cjs"
+      - "dist/assets/secretj-job-family-dictionary.js"
+      - "dist/assets/secretj-job-preferences.js"
+      - "lib/secretj/preference-cache.js"
+      - "lib/secretj/dictionary-catalog.js"
       - ".github/workflows/dictionary-catalog-publisher.yml"
   schedule:
     - cron: "7,22,37,52 * * * *"
