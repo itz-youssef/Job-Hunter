@@ -3,6 +3,7 @@
 const prefs=require('../dist/assets/secretj-job-preferences');
 const core=require('../dist/assets/secretj-job-family-dictionary');
 const E=require('./shadow-engine.cjs');
+const expansion=require('./reviewed-occupation-expansion.cjs');
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}+#]+/gu,' ').trim().replace(/\s+/g,' ');
 const allowed=new Set(core.categories.filter(c=>c.key!=='other').map(c=>c.key));
 const coreIndex=new Map(core.categories.flatMap(c=>c.job_titles.map(t=>[norm(t),c.key])));
@@ -269,6 +270,29 @@ function mapOccupation(key){
 // happens to assign it to only one concept.
 const ambiguousAliases=new Set(['telemarketing agent','ict consultant','security consultant','data protection officer','digital transformation manager','ict operations manager','ict vendor relationship manager','ict capacity planner','data centre operator','software manager','chief data officer','infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
 const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
+// The new source-ID mappings do not license generic synonyms. Only the exact
+// canonical occupation or a separately meaningful same-family alias can map.
+// Every alias still participates in the existing cross-source collision gate.
+const expansionSignals=Object.freeze({
+ operations:/\b(?:import export|export import|importation|exportation|customs (?:broker|agent|clearance)|logistics|supply chain|procurement|purchasing|freight|warehouse|warehousing|inventory|distribution (?:manager|specialist|supervisor|coordinator|officer)|cargo|shipping|production planner|transport planner|forwarding)\b/,
+ finance:/\b(?:insurance|underwrit(?:er|ing)|actuar(?:y|ial|ies)|securities|mortgage|pension|accounting|accountant|accounts payable|accounts receivable|billing|debt collect|loan|credit|financial|finance|investment|foreign exchange|commodity broker|claims adjuster|loss adjuster|dividend|cost analyst|middle office|bank teller)\b/,
+ sales:/\b(?:sales(?:person|man|woman|people)?|seller|wholesale merchant|wholesaler|retail (?:manager|supervisor|assistant)|shop (?:manager|assistant|supervisor)|store manager|store supervisor|real estate broker)\b/,
+ network:/\b(?:telecom(?:munications?)?|network|radio communications|communication infrastructure)\b/,
+ hr:/\b(?:compensation|payroll|human resources|employee benefits|personnel)\b/,
+ talent_acquisition:/\b(?:recruit(?:er|ment|ing)|employment agent|placement officer|talent acquisition|hiring)\b/,
+ marketing:/\b(?:marketing|brand manager|brand management|market research|advertising)\b/,
+ project:/\b(?:project (?:support|assistant|coordinator|officer|manager|administrator)|programme management)\b/,
+ product:/\b(?:product (?:officer|manager|management|owner))\b/,
+ web:/\b(?:webmaster|web (?:developer|administrator|manager)|website (?:developer|administrator|manager))\b/,
+ robotics:/\b(?:mechatronic[s]?|robotic[s]?|industrial automation)\b/,
+ data_science:/\b(?:biostatistic(?:ian|ians|s)|statistical model(?:ing|ler)|data scientist)\b/
+});
+function expansionAlias(title,canonical,family){
+ if(title===canonical)return true;
+ const lexical=mapOccupation(title);
+ if(lexical.family===family)return true;
+ return !!expansionSignals[family]?.test(title);
+}
 function build(data){
  const rows=data.occupations;
  if(!Array.isArray(rows)||!rows.length)throw Error('empty occupational sources');
@@ -276,8 +300,12 @@ function build(data){
  for(const r of rows){
   if(!['onet','esco'].includes(r.source)||!r.id||!r.title||!Array.isArray(r.aliases))throw Error('invalid source occupation');
   const id=r.source+':'+r.id;if(concepts.has(id))throw Error('duplicate source occupation');concepts.add(id);
-  const key=norm(r.title),decision=mapOccupation(key),family=decision.family;
-  decisions.push({source:r.source,id:r.id,title:r.title,family,reason:decision.reason,aliases:r.aliases.length});
+  const key=norm(r.title),base=mapOccupation(key),reviewed=expansion[id];
+  if(reviewed&&(norm(reviewed.title)!==key||!allowed.has(reviewed.family)))throw Error('reviewed source occupation mismatch '+id);
+  if(reviewed&&base.family&&base.family!==reviewed.family)throw Error('reviewed source occupation conflicts with existing mapping '+id);
+  const decision=reviewed&&!base.family?{family:reviewed.family,reason:'reviewed_source_id',review_reason:reviewed.reason}:base,family=decision.family;
+  const isExpansion=decision.reason==='reviewed_source_id';
+  decisions.push({source:r.source,id:r.id,title:r.title,family,reason:decision.reason,...(isExpansion?{review_reason:decision.review_reason}:{}),aliases:r.aliases.length});
   if(family&&!allowed.has(family))throw Error('unknown mapped family');
   const st=stats[r.source]??={occupations:0,mapped:0,unmapped:0,aliases:0};
   st.occupations++;if(family)st.mapped++;else st.unmapped++;
@@ -285,7 +313,7 @@ function build(data){
    if(title.length<4||title.length>160)continue;
    st.aliases++;
    if(!index.has(title))index.set(title,new Map());
-   index.get(title).set(id,family);
+   index.get(title).set(id,isExpansion&&!expansionAlias(title,key,family)?null:family);
   }
  }
  const entries=Object.create(null), ambiguous=Object.create(null);let unmapped=0;
@@ -346,4 +374,4 @@ function audit(jobs,dict,state={},labels={}){
  const correct=changes.filter(r=>r.review==='correct').length,incorrect=changes.filter(r=>r.review==='incorrect').length,unreviewed=changes.filter(r=>r.review==='unreviewed').length;
  return {mode:'shadow',catalog_jobs:jobs.length,before_known:beforeKnown,after_known:afterKnown,known_classifications_changed:changedKnown,taxonomy_additions:taxonomy,adaptive_additions:adaptiveAdded,correct,incorrect,unreviewed,reviewed_precision:correct+incorrect?correct/(correct+incorrect):null,production_gate:{passed:false,reason:'Both sources, independently adjudicated changes and end-to-end production parity must be verified before a separately reviewed cutover.'},changes};
 }
-module.exports={norm,mapOccupation,build,classify,adaptive,audit};
+module.exports={norm,mapOccupation,build,classify,adaptive,audit,expansionAlias};

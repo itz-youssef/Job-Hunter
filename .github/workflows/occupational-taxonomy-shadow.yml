@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/occupational-taxonomy.cjs'
+      - 'research/reviewed-occupation-expansion.cjs'
       - 'research/unified-shadow.cjs'
       - 'scripts/audit-unified-shadow.cjs'
       - 'tests/test_unified_shadow.cjs'
@@ -17,6 +18,7 @@ on:
     paths:
       - 'research/unified-shadow.cjs'
       - 'research/occupational-taxonomy.cjs'
+      - 'research/reviewed-occupation-expansion.cjs'
       - 'scripts/import-occupational-sources.py'
       - 'scripts/audit-unified-shadow.cjs'
       - '.github/workflows/occupational-taxonomy-shadow.yml'
@@ -56,11 +58,17 @@ jobs:
           ref: research/shadow-state
           path: shadow-input
           persist-credentials: false
+      - name: Read last published unified shadow dictionary
+        uses: actions/checkout@v4
+        with:
+          ref: research/unified-dictionary
+          path: prior-unified
+          persist-credentials: false
       - name: Compare catalog in isolation
         run: |
           node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json research/taxonomy-input/independent-catalog-labels.json
       - name: Audit unified shadow end to end
-        run: node scripts/audit-unified-shadow.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json shadow-input/research-results/approved-additions.json
+        run: node scripts/audit-unified-shadow.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json shadow-input/research-results/approved-additions.json prior-unified/unified-dictionary.json prior-unified/approved-additions.json
       - uses: actions/upload-artifact@v4
         with:
           name: occupational-taxonomy-shadow-audit
@@ -92,9 +100,10 @@ jobs:
           cp "$RUNNER_TEMP/validated-shadow/unified-audit.json" .
           cp "$RUNNER_TEMP/validated-shadow/approved-additions.json" .
           cp "$RUNNER_TEMP/validated-shadow/occupation-decisions.json" .
+          cp "$RUNNER_TEMP/validated-shadow/remaining-review.json" .
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add unified-dictionary.json unified-audit.json occupation-decisions.json approved-additions.json
+          git add unified-dictionary.json unified-audit.json occupation-decisions.json approved-additions.json remaining-review.json
           if ! git diff --cached --quiet; then
             git commit -m 'Publish validated unified SHADOW dictionary'
             git push origin HEAD:refs/heads/research/unified-dictionary
