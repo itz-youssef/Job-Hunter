@@ -3,15 +3,29 @@ on:
   pull_request:
     paths:
       - 'research/occupational-taxonomy.cjs'
+      - 'research/unified-shadow.cjs'
+      - 'scripts/audit-unified-shadow.cjs'
+      - 'tests/test_unified_shadow.cjs'
       - 'tests/test_esco_import.py'
       - 'scripts/import-occupational-sources.py'
       - 'scripts/audit-occupational-taxonomy.cjs'
       - 'tests/test_occupational_taxonomy.cjs'
       - '.github/workflows/occupational-taxonomy-shadow.yml'
       - 'research/taxonomy-input/**'
+  push:
+    branches: [main]
+    paths:
+      - 'research/unified-shadow.cjs'
+      - 'research/occupational-taxonomy.cjs'
+      - 'scripts/import-occupational-sources.py'
+      - 'scripts/audit-unified-shadow.cjs'
+      - '.github/workflows/occupational-taxonomy-shadow.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: occupational-shadow-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -27,7 +41,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test isolated mapper and existing taxonomy compatibility
-        run: node --test tests/test_occupational_taxonomy.cjs tests/test_core_job_family_dictionary.cjs tests/test_dictionary_preference_matching.cjs tests/test_dictionary_catalog.cjs
+        run: node --test tests/test_occupational_taxonomy.cjs tests/test_core_job_family_dictionary.cjs tests/test_dictionary_preference_matching.cjs tests/test_dictionary_catalog.cjs tests/test_unified_shadow.cjs tests/test_adaptive_research.cjs
       - name: Test ESCO CSV parser
         run: python -m unittest discover -s tests -p test_esco_import.py
       - name: Import version-pinned occupation and title data only
@@ -45,9 +59,42 @@ jobs:
       - name: Compare catalog in isolation
         run: |
           node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json research/taxonomy-input/independent-catalog-labels.json
+      - name: Audit unified shadow end to end
+        run: node scripts/audit-unified-shadow.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json shadow-input/research-results/approved-additions.json
       - uses: actions/upload-artifact@v4
         with:
           name: occupational-taxonomy-shadow-audit
           path: ${{ runner.temp }}/taxonomy-audit/
           if-no-files-found: error
           retention-days: 7
+  publish-shadow:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: occupational-taxonomy-shadow-audit
+          path: ${{ runner.temp }}/validated-shadow
+      - name: Persist validated dictionary to isolated repository branch
+        run: |
+          set -euo pipefail
+          if git fetch origin refs/heads/research/unified-dictionary:refs/remotes/origin/research/unified-dictionary; then
+            git checkout --detach origin/research/unified-dictionary
+          else
+            git checkout --orphan research-unified-dictionary
+            git rm -rf .
+          fi
+          cp "$RUNNER_TEMP/validated-shadow/unified-dictionary.json" .
+          cp "$RUNNER_TEMP/validated-shadow/unified-audit.json" .
+          cp "$RUNNER_TEMP/validated-shadow/occupation-decisions.json" .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add unified-dictionary.json unified-audit.json occupation-decisions.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish validated unified SHADOW dictionary'
+            git push origin HEAD:refs/heads/research/unified-dictionary
+          fi
