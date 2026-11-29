@@ -83,6 +83,8 @@ def esco_api():
     expected = None
     page_size = 100
     offset = 0
+    offset_mode = None
+    observed_statuses = set()
     for page in range(200):
         query = urllib.parse.urlencode({"isInScheme":ESCO_SCHEME,"language":"en","selectedVersion":"v1.2.1","limit":page_size,"offset":offset,"viewObsolete":"false"})
         req = urllib.request.Request(ESCO_API+"?"+query,headers={"Accept":"application/json","User-Agent":"SecretJ-Occupational-Import/1.0"})
@@ -93,6 +95,9 @@ def esco_api():
         data=json.loads(raw)
         if not isinstance(data,dict):
             raise ValueError("Unexpected ESCO response")
+        declared=data.get("selectedVersion") or data.get("version")
+        if declared and str(declared).lstrip("v")!="1.2.1":
+            raise ValueError("ESCO API returned unexpected version: "+str(declared))
         total=data.get("total")
         if not isinstance(total,int) or total<2900 or total>4000:
             raise ValueError("Unexpected ESCO occupation count")
@@ -101,6 +106,13 @@ def esco_api():
         if total!=expected:
             raise ValueError("ESCO source count changed during import")
         embedded=data.get("_embedded",{})
+        if page==0:
+            print("ESCO page metadata: "+json.dumps({k:v for k,v in data.items() if k not in ("_embedded","_links")})[:1200],flush=True)
+        if not embedded and page==1 and offset>1:
+            print("ESCO HAL next offset returned no rows; trying page-index offset 1",flush=True)
+            offset=1
+            offset_mode="page"
+            continue
         if isinstance(embedded,dict) and embedded and all(k.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")) and isinstance(v,dict) for k,v in embedded.items()):
             batch=[dict(v,uri=v.get("uri") or k) for k,v in embedded.items()]
         else:
@@ -125,6 +137,7 @@ def esco_api():
                 raise ValueError("Invalid ESCO occupation payload")
             if uri in out:
                 raise ValueError("Duplicate ESCO page/occupation")
+            observed_statuses.add(str(row.get("status","unknown")))
             out[uri]={"source":"esco","version":"1.2.1","id":uri,"title":label,"aliases":aliases}
         if len(out)==expected:
             break
@@ -136,14 +149,18 @@ def esco_api():
             raise ValueError("Missing ESCO pagination link")
         next_params=urllib.parse.parse_qs(urllib.parse.urlparse(next_href).query)
         next_offset=int(next_params.get("offset",[-1])[0])
-        if next_offset<=offset:
-            raise ValueError("Non-increasing ESCO page offset")
-        offset=next_offset
+        if offset_mode=="page":
+            offset+=1
+        else:
+            if next_offset<=offset:
+                raise ValueError("Non-increasing ESCO page offset")
+            offset=next_offset
         time.sleep(.15)
         if page%5==0:
             print("ESCO occupations imported: "+str(len(out))+"/"+str(expected),flush=True)
     if len(out)!=expected or sum(len(x["aliases"]) for x in out.values())<10000:
         raise ValueError("Incomplete ESCO alternate-title data")
+    print("ESCO source statuses: "+str(sorted(observed_statuses)),flush=True)
     return list(out.values())
 
 def main():

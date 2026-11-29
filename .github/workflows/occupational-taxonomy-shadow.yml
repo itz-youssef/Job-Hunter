@@ -41,7 +41,7 @@ jobs:
           persist-credentials: false
       - name: Compare catalog in isolation
         run: |
-          node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json
+          node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json research/taxonomy-input/independent-catalog-labels.json
       - uses: actions/upload-artifact@v4
         with:
           name: occupational-taxonomy-shadow-audit
