@@ -1636,5 +1636,90 @@ module.exports=Object.freeze({
   "title": "research and development manager",
   "family": "research",
   "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/01bcac9f-7881-4664-bd63-dea700e3b117": {
+  "title": "clothing development manager",
+  "family": "product",
+  "reason": "official occupational description reviewed: defines product concepts and manages product-line lifecycle from concept through sales and distribution"
+ },
+ "esco:http://data.europa.eu/esco/occupation/03632d98-0ae3-4dd2-941c-3b48de9a0219": {
+  "title": "performance production manager",
+  "family": "operations",
+  "reason": "official occupational description reviewed: coordinates procurement, freight, logistics, scheduling and practical production operations"
+ },
+ "esco:http://data.europa.eu/esco/occupation/0368c4d4-94cf-4168-a84d-283a25880e0d": {
+  "title": "metal production manager",
+  "family": "operations",
+  "reason": "official occupational description reviewed: organises factory production and creates and schedules production plans"
+ },
+ "esco:http://data.europa.eu/esco/occupation/1a6d1acf-5956-4ba0-95bf-b15b05a02013": {
+  "title": "mechatronics assembler",
+  "family": "robotics",
+  "reason": "official occupational description reviewed: assembles, commissions and maintains integrated mechatronic machines"
+ },
+ "esco:http://data.europa.eu/esco/occupation/1c5a896a-e010-4217-a29a-c44db26e25da": {
+  "title": "embedded systems security engineer",
+  "family": "cybersecurity",
+  "reason": "official occupational description reviewed: designs and implements security controls against intrusions into embedded and connected systems"
+ },
+ "esco:http://data.europa.eu/esco/occupation/3f3748a7-4bb3-40b4-9ae3-1c5040c70f52": {
+  "title": "rail project engineer",
+  "family": "project",
+  "reason": "official occupational description reviewed: provides project management advice and supervises project safety, cost, quality and contractors"
+ },
+ "esco:http://data.europa.eu/esco/occupation/4874fa37-0cd1-4a68-aed8-a838851f242d": {
+  "title": "language engineer",
+  "family": "ai_ml",
+  "reason": "official occupational description reviewed: computing and natural language processing for machine translation"
+ },
+ "esco:http://data.europa.eu/esco/occupation/6d03eaef-1ce5-4a1e-bb41-0908e1af1b65": {
+  "title": "occupational analyst",
+  "family": "hr",
+  "reason": "official occupational description reviewed: advises employers on recruitment, staff development and restructuring, analyses and writes job descriptions"
+ },
+ "esco:http://data.europa.eu/esco/occupation/73856e9e-eca2-44c2-bb3c-aaedf4b25979": {
+  "title": "insurance product manager",
+  "family": "product",
+  "reason": "official occupational description reviewed: directs development of insurance products following product lifecycle policy"
+ },
+ "esco:http://data.europa.eu/esco/occupation/76ef0a87-6afe-4560-b5d0-9a086abe45c5": {
+  "title": "ethical hacker",
+  "family": "cybersecurity",
+  "reason": "official occupational description reviewed: performs vulnerability assessments and penetration tests"
+ },
+ "esco:http://data.europa.eu/esco/occupation/812c217d-32b7-4f6a-9faf-993d3577ac7f": {
+  "title": "knowledge engineer",
+  "family": "ai_ml",
+  "reason": "official occupational description reviewed: represents knowledge and designs expert or AI systems"
+ },
+ "esco:http://data.europa.eu/esco/occupation/b059d331-2dd9-4d7d-923e-1dd029d2e58c": {
+  "title": "hawker",
+  "family": "sales",
+  "reason": "official occupational description reviewed: sells goods and services on established street and market routes"
+ },
+ "esco:http://data.europa.eu/esco/occupation/c822ca35-6c36-4eab-97fa-90f2775091c3": {
+  "title": "market vendor",
+  "family": "sales",
+  "reason": "official occupational description reviewed: sells goods and recommends products using sales techniques"
+ },
+ "esco:http://data.europa.eu/esco/occupation/cd92596c-bd96-4126-8b67-7bf6ed2ca8fb": {
+  "title": "marine mechatronics technician",
+  "family": "robotics",
+  "reason": "official occupational description reviewed: configures, optimises, assembles and maintains industrial mechatronic systems"
+ },
+ "esco:http://data.europa.eu/esco/occupation/e20eee17-4876-4f21-a0cb-5d7f40c63cd8": {
+  "title": "asset manager",
+  "family": "finance",
+  "reason": "official occupational description reviewed: source occupation invests client money in financial assets and manages investment portfolios; generic title quarantined"
+ },
+ "onet:15-2031.00": {
+  "title": "Operations Research Analysts",
+  "family": "data_science",
+  "reason": "official occupational description reviewed: primary work applies mathematical modelling and optimisation to decision support; generic operations aliases excluded"
+ },
+ "onet:41-9091.00": {
+  "title": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+  "family": "sales",
+  "reason": "official occupational description reviewed: primary work sells goods or services door-to-door or on the street"
  }
 });

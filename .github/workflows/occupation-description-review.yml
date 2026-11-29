@@ -1,0 +1,28 @@
+name: Full Occupation Description Review
+on:
+  pull_request:
+    paths:
+      - 'scripts/review-occupation-descriptions.cjs'
+      - '.github/workflows/occupation-description-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/import-occupational-sources.py --require-esco --esco-api --output "$RUNNER_TEMP/occupations.json"
+      - run: node scripts/review-occupation-descriptions.cjs "$RUNNER_TEMP/occupations.json" "$RUNNER_TEMP/description-review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: occupation-description-review
+          path: ${{ runner.temp }}/description-review.json
+          retention-days: 7
