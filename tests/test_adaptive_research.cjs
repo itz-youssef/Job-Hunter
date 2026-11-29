@@ -545,12 +545,12 @@ test('process rubric requires all checks and grounded evidence, never trusts a n
  const changed=J.buildCase(proposal,new Map([[doc.id,d2]]),new Map([[id,job]]),meta,{rule:null,reason:'missing-job-family-anchor'});
  assert.notEqual(c.publicCase.id,changed.publicCase.id);assert.equal(J.cachedResponse(changed,original,day),null);
 });
-test('no judge calls on incomplete core, benchmark, shared endpoints or protected reserves; cache still usable',async()=>{
+test('no judge calls on incomplete core, benchmark or protected reserves; cache still usable',async()=>{
  const J=require('../research/semantic-review.cjs'),s=A.newState(),now=new Date(),day=A.localDate(now);A.ledger(s,day);
  const c=J.buildCase(proposal,new Map([[doc.id,doc]]),new Map([[id,job]]),{model:A.HYDROGEN,slot:A.HYDROGEN,day},{rule:null,reason:'missing-job-family-anchor'});
  const h={nemotronEnabled:true,glmEnabled:true,groqEnabled:true,attempts:[],failedFirst:new Set(),disabledModels:new Set(),cooldowns:new Map()};
  const no=async()=>{throw Error('must not call');};
- assert.equal(A.judgeHeadroom(s,A.GROQ),false);assert.equal(A.judgeHeadroom(s,A.GLM),false);assert.equal(A.judgeHeadroom(s,A.LITE),false);
+ assert.equal(A.judgeHeadroom(s,A.GROQ),true);assert.equal(A.judgeHeadroom(s,A.GLM),true);assert.equal(A.judgeHeadroom(s,A.LITE),false);
  const blocked=await A.reviewSemantics([c],s,{},h,day,Date.now(),no,Date.now,false);
  assert.equal(blocked.requests,0);assert.equal(blocked.reviews[0].reason,'core-research-priority');
  s.runMode='benchmark';assert.equal((await A.reviewSemantics([c],s,{},h,day,Date.now(),no)).requests,0);
@@ -706,4 +706,47 @@ test('all eight proposals from the force-daily pattern are audited, not sampled'
  const h={nemotronEnabled:true,failedFirst:new Set(),disabledModels:new Set(),cooldowns:new Map(),attempts:[]};
  const seen=[];const out=await A.reviewSemantics(cases,s,{},h,day,Date.now(),async(model,sys,payload,state,keys,opts)=>{assert.equal(model,A.NEMOTRON);assert.equal(opts.emergency,false);A.recordCall(state,model,new Date());seen.push(...payload.cases.map(c=>c.id));return {reviews:payload.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Grounded primary duties.',quote:proposal.quote,corroboration:proposal.corroboration}))};});
  assert.equal(out.selected,8);assert.equal(out.requests,3);assert.equal(new Set(seen).size,8);assert.equal(out.reviews.filter(r=>r.decision==='audit-supported').length,7);assert.equal(out.recovered.length,1);
+});
+
+test('Nov29 Nemotron multiple-JSON failure retries the entire original batch once, then safely falls back',async()=>{
+ const s=A.newState(),day=A.localDate();A.ledger(s,day);
+ const payload={documents:[{id:'one'},{id:'two'}]},h={glmEnabled:true,nemotronEnabled:true,attempts:[],failedFirst:new Set(),disabledModels:new Set(),cooldowns:new Map()},seen=[];
+ const send=async(m,sys,p)=>{seen.push(m);assert.deepEqual(p,payload);if(seen.length===1){A.parseJSON('{"proposals":[]} {"proposals":[]}');}if(m===A.NEMOTRON)assert.match(sys,/FORMAT CORRECTION/);return {proposals:[]};};
+ await A.inferSlot(A.NEMOTRON,'research',payload,s,{}, {stage:'family'},h,send);
+ assert.deepEqual(seen,[A.NEMOTRON,A.NEMOTRON]);assert.equal(h.failedFirst.has(A.NEMOTRON),false);
+ const again={...h,attempts:[],failedFirst:new Set()},calls=[];
+ await A.inferSlot(A.NEMOTRON,'research',payload,s,{}, {stage:'family'},again,async(m)=>{calls.push(m);if(m===A.NEMOTRON)A.parseJSON('{} {}');return {proposals:[]};});
+ assert.deepEqual(calls,[A.NEMOTRON,A.NEMOTRON,A.GLM]);assert.ok(again.failedFirst.has(A.NEMOTRON));
+});
+test('Nov29 all primary judge endpoints unavailable: use opposite-slot GLM/Groq only, no second vote or emergency',async()=>{
+ const J=require('../research/semantic-review.cjs'),s=A.newState(),day=A.localDate();A.ledger(s,day);
+ const make=(model,slot)=>J.buildCase(proposal,new Map([[doc.id,doc]]),new Map([[id,job]]),{model,slot,day},{rule:check(proposal),reason:null});
+ const cases=[make(A.GLM,A.NEMOTRON),make(A.GROQ,A.HYDROGEN)];
+ const health={nemotronEnabled:true,glmEnabled:true,groqEnabled:true,failedFirst:new Set([A.NEMOTRON]),failedGoogle:new Set(A.GOOGLE_MODELS),attempts:[],disabledModels:new Set(),cooldowns:new Map()},calls=[];
+ const out=await A.reviewSemantics(cases,s,{},health,day,Date.now(),async(m,sys,p,state,keys,opts)=>{
+  assert.equal(opts.emergency,false);calls.push(m);A.recordCall(state,m,new Date());
+  return {reviews:p.cases.map(c=>({id:c.id,checks:['pass','pass','pass','pass'],explanation:'Primary duties support family.',quote:proposal.quote,corroboration:proposal.corroboration}))};
+ });
+ assert.equal(out.selected,2);assert.equal(out.reviews.filter(r=>r.verdict==='supported').length,2);
+ assert.deepEqual(new Set(calls),new Set([A.GLM,A.GROQ]));assert.equal(out.recovered.length,0);
+ assert.ok(out.reviews.every(r=>r.judge_model!==r.origin_model&&r.judge_slot!==r.origin_slot));
+ const now=new Date();for(let i=1;i<A.MODEL_LIMITS[A.GLM]-A.NIGHTLY_RESERVE[A.GLM];i++)A.recordCall(s,A.GLM,now);
+ A.reserveGroqTokens(s,A.GROQ_TOKEN_BUDGET-A.GROQ_TOKEN_RESERVE,now);
+ assert.equal(A.judgeHeadroom(s,A.GLM,now),false);assert.equal(A.judgeHeadroom(s,A.GROQ,now),false);
+ const blocked=await A.reviewSemantics(cases,s,{},health,day,Date.now(),async()=>{throw Error('must not spend reserve');});
+ assert.equal(blocked.requests,0);assert.equal(blocked.reviews.length,2);
+});
+test('weak first evidence can only recover two exact independent anchored duties, never a fake corroboration',()=>{
+ const p={...proposal,quote:'Coordinate project activities with the client.',corroboration:proposal.corroboration};
+ const d={...doc,text:doc.text+' '+p.quote,duties:doc.duties+' '+p.quote};
+ assert.ok(check(p,d));
+ assert.equal(check({...p,corroboration:'Fabricated deep learning pipelines for production applications.'},d),null);
+ const insufficient={...d,text:'Department: Artificial Intelligence & Data. '+p.quote+' '+p.corroboration,duties:p.quote+' '+p.corroboration};
+ assert.equal(check(p,insufficient),null);
+});
+
+test('Nov29 real rejected excerpts: cloud and GSM network evidence is recoverable; subcontracting is not recruitment',()=>{
+ const rows=require('./fixtures/shadow-rejections-20261129.json'),{results}=A.validationReplayCases(rows,'2026-11-29');
+ console.log('Nov29 replay:',JSON.stringify(results.map(r=>({number:r.number,status:r.deterministic,reason:r.reason}))));
+ assert.deepEqual(results.map(r=>r.deterministic),['candidate','rejected','candidate']);
 });
