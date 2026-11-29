@@ -1,0 +1,57 @@
+name: Cloudflare Build Diagnostics
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cloudflare-build-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read current public deployment and Cloudflare build metadata (no writes)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node <<'NODE'
+          const safe=(v)=>String(v??'').replace(/Bearer\s+[^\s]+/gi,'Bearer [redacted]').replace(/[\w.-]{32,}/g,'[redacted]').slice(0,300);
+          async function request(url,opts={}){try{const r=await fetch(url,{...opts,signal:AbortSignal.timeout(15000)});const d=await r.json().catch(()=>null);return {http:r.status,d};}catch(e){return {error:e.name};}}
+          (async()=>{
+            for(const host of ['https://jobhunter-youssef.yoyoyasso19.workers.dev','https://www.jobsnow.tech']){
+              for(const p of ['/build-version.json','/api/secretj-health','/api/secretj-catalog-health']){
+                const {http,d,error}=await request(host+p);
+                console.log('LIVE',host,p,JSON.stringify({http,error,git_sha:d?.git_sha,database:d?.database,catalog:d?.catalog,ok:d?.ok,canonical_build:d?.canonical_build}));
+              }
+            }
+            if(!process.env.CF_TOKEN||!process.env.CF_ACCOUNT){console.log('Build API credentials unavailable');return;}
+            const root='https://api.cloudflare.com/client/v4/accounts/'+process.env.CF_ACCOUNT;
+            const opts={headers:{Authorization:'Bearer '+process.env.CF_TOKEN}};
+            const paths=['/builds/account/limits','/builds/builds/9a18e54d-6f31-402e-b86c-f8fe23bcfd31','/builds/builds/9a18e54d-6f31-402e-b86c-f8fe23bcfd31/logs','/workers/scripts/jobhunter-youssef/deployments'];
+            for(const p of paths){
+              const {http,d,error}=await request(root+p,opts),x=d?.result;
+              const out={http,error,success:d?.success,errors:d?.errors?.map(e=>({code:e.code,message:safe(e.message)}))};
+              if(p.endsWith('/limits'))Object.assign(out,{limit_reached:x?.has_reached_build_minutes_limit,refresh:x?.build_minutes_refresh_on});
+              else if(p.endsWith('/logs')){const lines=Array.isArray(x?.lines)?x.lines:[];out.line_count=lines.length;out.errors_only=lines.map(l=>typeof l==='string'?l:JSON.stringify(l)).filter(l=>/error|failed|quota|limit|token|permission|unauthoriz/i.test(l)).slice(-12).map(safe);}
+              else if(p.endsWith('/deployments'))out.deployments=(x?.deployments||[]).slice(0,3).map(y=>({id:y.id,source:y.source,created_on:y.created_on,versions:y.versions?.map(v=>({version_id:v.version_id,percentage:v.percentage}))}));
+              else Object.assign(out,{status:x?.status,outcome:x?.outcome,created_at:x?.created_at,build_outcome:x?.build_outcome,status_reason:safe(x?.status_reason),error_message:safe(x?.error_message),error_code:x?.error_code});
+              console.log('CF_API',p,JSON.stringify(out));
+            }
+          })().catch(e=>{console.log(e.name);process.exitCode=1;});
+          NODE
+      - name: Install pinned app dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Verify root Git-integrated Wrangler bundle
+        run: |
+          node scripts/generate-worker-matcher.cjs
+          npx --yes wrangler@4 deploy --dry-run --config wrangler.toml --outdir /tmp/root-worker
+      - name: Verify explicit GitHub Actions Wrangler bundle
+        run: npx --yes wrangler@4 deploy --dry-run --config cloudflare/site/wrangler.toml --outdir /tmp/site-worker
