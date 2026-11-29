@@ -43,3 +43,5 @@ test('adaptive candidates cannot override known occupations and unsupported vote
  assert.deepEqual(T.adaptive({...job,description:'Updated'},baseline,{family_rules:[rule],semantic_reviews:[review]}),baseline);
  const known=T.classify({title:'Backend Developer'},d);assert.deepEqual(T.adaptive(job,known,{family_rules:[rule],semantic_reviews:[review]}),known);
 });
+
+test('untrusted title keys cannot resolve inherited object properties',()=>{const d=T.build(fixture);assert.deepEqual(T.classify({title:'constructor'},d).families,['other']);assert.deepEqual(T.classify({title:'toString'},d).families,['other']);});

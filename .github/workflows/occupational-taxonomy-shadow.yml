@@ -33,9 +33,15 @@ jobs:
           args=()
           if [ -f research/taxonomy-input/occupations_en.csv ]; then args+=(--esco-file research/taxonomy-input/occupations_en.csv); fi
           python scripts/import-occupational-sources.py --output "$RUNNER_TEMP/occupations.json" "${args[@]}"
+      - name: Read isolated adaptive state
+        uses: actions/checkout@v4
+        with:
+          ref: research/shadow-state
+          path: shadow-input
+          persist-credentials: false
       - name: Compare catalog in isolation
         run: |
-          node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json"
+          node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json
       - uses: actions/upload-artifact@v4
         with:
           name: occupational-taxonomy-shadow-audit

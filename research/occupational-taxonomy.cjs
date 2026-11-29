@@ -32,7 +32,7 @@ function build(data){
  for(const r of rows){
   if(!['onet','esco'].includes(r.source)||!r.id||!r.title||!Array.isArray(r.aliases))throw Error('invalid source occupation');
   const id=r.source+':'+r.id;if(concepts.has(id))throw Error('duplicate source occupation');concepts.add(id);
-  const key=norm(r.title),explicit=coreIndex.get(key),mapped=curated[key];
+  const key=norm(r.title),explicit=coreIndex.get(key),mapped=Object.hasOwn(curated,key)?curated[key]:null;
   // Exact preferred title or explicitly reviewed canonical mapping only.
   const family=explicit&&mapped&&explicit!==mapped?null:explicit||mapped||null;
   if(family&&!allowed.has(family))throw Error('unknown mapped family');
@@ -45,7 +45,7 @@ function build(data){
    index.get(title).set(id,family);
   }
  }
- const entries={}, ambiguous={};let unmapped=0;
+ const entries=Object.create(null), ambiguous=Object.create(null);let unmapped=0;
  for(const [title,concepts] of [...index.entries()].sort(([a],[b])=>a.localeCompare(b))){
   const values=[...new Set(concepts.values())];
   // Any mapped/unmapped disagreement or multiple families is unsafe.
@@ -59,8 +59,8 @@ function classify(job,dict){
  const before=prefs.classify(job);
  if(!before.includes('other'))return {families:before,source:'core'};
  const title=norm(job.title||job.position||job.job_title);
- if(dict.ambiguous[title])return {families:before,source:'ambiguous'};
- const match=dict.entries[title];
+ if(Object.hasOwn(dict.ambiguous,title))return {families:before,source:'ambiguous'};
+ const match=Object.hasOwn(dict.entries,title)?dict.entries[title]:null;
  if(!match)return {families:before,source:'unknown'};
  return {families:familySet(match.family),source:'taxonomy',evidence:match.sources};
 }
