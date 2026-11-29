@@ -10,7 +10,7 @@ const coreIndex=new Map(core.categories.flatMap(c=>c.job_titles.map(t=>[norm(t),
 // aliases. Unmapped occupations remain unknown. Broad occupations are omitted.
 const curated=Object.freeze({
  'software developers':'software','software quality assurance analysts and testers':'qa',
- 'web developers':'web','information security analysts':'cybersecurity',
+ 'web developers':'web','information security analysts':'cybersecurity','cybersecurity analyst':'cybersecurity',
  'database administrators':'database','database architects':'database',
  'data scientists':'data_science','computer network architects':'network',
  'computer user support specialists':'it_support','computer network support specialists':'network',
