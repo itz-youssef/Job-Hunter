@@ -18,6 +18,7 @@ on:
     branches: [main]
     paths:
       - "cloudflare/site/**"
+      - "wrangler.toml"
       - "scripts/generate-worker-matcher.cjs"
       - "wrangler.toml"
       - "api/secretj-*.js"
@@ -57,6 +58,8 @@ jobs:
           node --test tests/test_dictionary_catalog.cjs
           node --test --test-name-pattern='stale shared catalog' tests/test_personalized_monitored_feed.cjs
           node --test tests/test_secretj_accounts.cjs tests/test_secretj_health.cjs tests/test_neon_schema_contract.cjs tests/test_secretj_member_features.cjs
+      - name: Bundle root Git-integrated Worker without deploying
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.toml --outdir /tmp/secretj-root-worker-dry-run
       - name: Bundle complete Cloudflare website and verify routes
         run: npx --yes wrangler@4 deploy --dry-run --config cloudflare/site/wrangler.toml --outdir /tmp/secretj-site-worker-dry-run
 
