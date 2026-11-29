@@ -1531,5 +1531,110 @@ module.exports=Object.freeze({
   "title": "Aircraft Cargo Handling Supervisors",
   "family": "operations",
   "reason": "reviewed exact occupational label"
+ },
+ "esco:http://data.europa.eu/esco/occupation/8e185c49-704e-49c0-8584-a7e0b618f628": {
+  "title": "loan officer",
+  "family": "finance",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/50760da6-abc3-424c-b159-8ddf0818e016": {
+  "title": "business valuer",
+  "family": "finance",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:43-4011.00": {
+  "title": "Brokerage Clerks",
+  "family": "finance",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:13-2099.00": {
+  "title": "Financial Specialists, All Other",
+  "family": "finance",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:43-3099.00": {
+  "title": "Financial Clerks, All Other",
+  "family": "finance",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:13-1075.00": {
+  "title": "Labor Relations Specialists",
+  "family": "hr",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/a14e96a7-6c4d-4d69-8c6f-7ccadf77bac5": {
+  "title": "corporate training manager",
+  "family": "hr",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:13-1199.06": {
+  "title": "Online Merchants",
+  "family": "sales",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:41-9041.00": {
+  "title": "Telemarketers",
+  "family": "sales",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/52df9d56-efd4-48d0-ad93-59231943fc4c": {
+  "title": "3D animator",
+  "family": "graphic",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/951b9d94-9bf1-4771-877d-3a26b75d9e53": {
+  "title": "animation layout artist",
+  "family": "graphic",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:27-1014.00": {
+  "title": "Special Effects Artists and Animators",
+  "family": "graphic",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:43-9031.00": {
+  "title": "Desktop Publishers",
+  "family": "graphic",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/62001bb7-4611-4b61-903e-d98589c0821a": {
+  "title": "games development manager",
+  "family": "game",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/11830794-108c-48fe-a282-2cd7a2945344": {
+  "title": "gambling games designer",
+  "family": "game",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/8cb59bc4-1f39-477e-beea-effed12d186c": {
+  "title": "technical communicator",
+  "family": "technical_writing",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "onet:49-2021.00": {
+  "title": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+  "family": "network",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/98ad0008-13d9-4e9b-94bf-4f4a5faae764": {
+  "title": "rail operations manager",
+  "family": "operations",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/4ea620f2-5c75-49ee-85a0-b2fb6bbf3624": {
+  "title": "road operations manager",
+  "family": "operations",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/725090a7-9943-4dae-8079-a6999d21ddba": {
+  "title": "client relations manager",
+  "family": "customer_success",
+  "reason": "second-pass review of remaining explicit occupational labels"
+ },
+ "esco:http://data.europa.eu/esco/occupation/73ceb2f9-18e3-4cfe-9c06-e9fb31ece440": {
+  "title": "research and development manager",
+  "family": "research",
+  "reason": "second-pass review of remaining explicit occupational labels"
  }
 });

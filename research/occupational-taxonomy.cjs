@@ -274,17 +274,22 @@ const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
 // canonical occupation or a separately meaningful same-family alias can map.
 // Every alias still participates in the existing cross-source collision gate.
 const expansionSignals=Object.freeze({
- operations:/\b(?:import export|export import|importation|exportation|customs (?:broker|agent|clearance)|logistics|supply chain|procurement|purchasing|freight|warehouse|warehousing|inventory|distribution (?:manager|specialist|supervisor|coordinator|officer)|cargo|shipping|production planner|transport planner|forwarding)\b/,
- finance:/\b(?:insurance|underwrit(?:er|ing)|actuar(?:y|ial|ies)|securities|mortgage|pension|accounting|accountant|accounts payable|accounts receivable|billing|debt collect|loan|credit|financial|finance|investment|foreign exchange|commodity broker|claims adjuster|loss adjuster|dividend|cost analyst|middle office|bank teller)\b/,
- sales:/\b(?:sales(?:person|man|woman|people)?|seller|wholesale merchant|wholesaler|retail (?:manager|supervisor|assistant)|shop (?:manager|assistant|supervisor)|store manager|store supervisor|real estate broker)\b/,
+ operations:/\b(?:import export|export import|importation|exportation|customs (?:broker|agent|clearance)|logistics|supply chain|procurement|purchasing|freight|warehouse|warehousing|inventory|distribution (?:manager|specialist|supervisor|coordinator|officer)|cargo|shipping|production planner|transport planner|rail operations|road operations|vessel operations|forwarding)\b/,
+ finance:/\b(?:insurance|underwrit(?:er|ing)|actuar(?:y|ial|ies)|securities|mortgage|pension|accounting|accountant|accounts payable|accounts receivable|billing|debt collect|loan|credit|financial|finance|investment|brokerage clerk|business valu(?:er|ation)|foreign exchange|commodity broker|claims adjuster|loss adjuster|dividend|cost analyst|middle office|bank teller)\b/,
+ sales:/\b(?:sales(?:person|man|woman|people)?|telemarket(?:er|ing)|online merchant|seller|wholesale merchant|wholesaler|retail (?:manager|supervisor|assistant)|shop (?:manager|assistant|supervisor)|store manager|store supervisor|real estate broker)\b/,
  network:/\b(?:telecom(?:munications?)?|network|radio communications|communication infrastructure)\b/,
- hr:/\b(?:compensation|payroll|human resources|employee benefits|personnel)\b/,
+ hr:/\b(?:compensation|payroll|human resources|employee benefits|personnel|labor relations|labour relations|corporate training)\b/,
  talent_acquisition:/\b(?:recruit(?:er|ment|ing)|employment agent|placement officer|talent acquisition|hiring)\b/,
  marketing:/\b(?:marketing|brand manager|brand management|market research|advertising)\b/,
  project:/\b(?:project (?:support|assistant|coordinator|officer|manager|administrator)|programme management)\b/,
  product:/\b(?:product (?:officer|manager|management|owner))\b/,
  web:/\b(?:webmaster|web (?:developer|administrator|manager)|website (?:developer|administrator|manager))\b/,
  robotics:/\b(?:mechatronic[s]?|robotic[s]?|industrial automation)\b/,
+ graphic:/\b(?:3d animat(?:or|ion)|animation layout|animator|motion graphics|digital illustration|special effects artist|desktop publish(?:er|ing))\b/,
+ game:/\b(?:games? (?:development|developer|designer|design)|video game|gameplay)\b/,
+ technical_writing:/\b(?:technical (?:communicator|writer|author|documentation|editor)|documentation specialist)\b/,
+ customer_success:/\b(?:client relations|customer relations|customer success|customer service|customer care|client support)\b/,
+ research:/\b(?:research and development|r d|research manager)\b/,
  data_science:/\b(?:biostatistic(?:ian|ians|s)|statistical model(?:ing|ler)|data scientist)\b/
 });
 function expansionAlias(title,canonical,family){
