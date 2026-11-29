@@ -14,7 +14,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [ -f research/taxonomy-input/occupations_en.csv ]; then args+=(--esco-file research/taxonomy-input/occupations_en.csv); fi
+          if [ -f research/taxonomy-input/occupations_en.csv ]; then args+=(--esco-file research/taxonomy-input/occupations_en.csv); else args+=(--esco-api); fi
           python scripts/import-occupational-sources.py --output "$RUNNER_TEMP/occupations.json" "${args[@]}"
       - name: Read isolated adaptive state
         uses: actions/checkout@v4

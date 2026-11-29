@@ -8,11 +8,13 @@ const data=read(source),state=stateFile&&fs.existsSync(stateFile)?read(stateFile
 const dict=T.build(data),jobs=read('dist/data.json').jobs;
 if(!Array.isArray(jobs)||!jobs.length)throw Error('Missing catalog');
 const report=T.audit(jobs,dict,state,labels);
-report.sources=dict.sources;report.mapping_stats=dict.stats;report.usable_titles=Object.keys(dict.entries).length;report.ambiguous_titles=Object.keys(dict.ambiguous).length;report.unmapped_titles=dict.unmapped;
+report.sources=dict.sources;report.occupation_decisions=dict.decisions.length;report.family_coverage=[...new Set(dict.decisions.map(x=>x.family).filter(Boolean))].sort();report.mapping_stats=dict.stats;report.usable_titles=Object.keys(dict.entries).length;report.ambiguous_titles=Object.keys(dict.ambiguous).length;report.unmapped_titles=dict.unmapped;
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,'candidate-dictionary.json'),JSON.stringify(dict)+'\n');
 fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n');
 report.dictionary_bytes=fs.statSync(path.join(dir,'candidate-dictionary.json')).size;
 fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,changes:undefined}));
+console.log('CHANGED_JOBS '+JSON.stringify(report.changes));
+console.log('MAPPED_OCCUPATIONS '+JSON.stringify(dict.decisions.filter(r=>r.family).map(r=>[r.source,r.id,r.title,r.family,r.aliases])));
 if(report.known_classifications_changed)throw Error('Existing classifications changed');

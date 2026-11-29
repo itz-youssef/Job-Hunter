@@ -45,3 +45,5 @@ test('adaptive candidates cannot override known occupations and unsupported vote
 });
 
 test('untrusted title keys cannot resolve inherited object properties',()=>{const d=T.build(fixture);assert.deepEqual(T.classify({title:'constructor'},d).families,['other']);assert.deepEqual(T.classify({title:'toString'},d).families,['other']);});
+
+test('all canonical occupation decisions accounted for; avoid forced broad jobs',()=>{const d=T.build(fixture);assert.equal(d.decisions.length,fixture.occupations.length);for(const [title,expected] of [['backend developer','backend'],['machine learning engineer','ai_ml'],['data warehouse engineer','data_engineering'],['computer and information research scientists','research'],['network and computer systems administrators','systems'],['registered nurses',null],['computer occupations all other',null],['general and operations managers',null],['chief executives',null]])assert.equal(T.mapOccupation(title).family,expected,title);});
