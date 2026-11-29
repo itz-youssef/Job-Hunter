@@ -3,7 +3,7 @@
 Only occupation/title files are fetched; ESCO CSV/ZIP must be obtained from
 the official download flow (privacy statement and emailed download link).
 """
-import argparse, csv, hashlib, io, json, pathlib, tempfile, urllib.request, zipfile
+import argparse, csv, hashlib, io, json, pathlib, time, urllib.request, urllib.parse, zipfile
 
 ONET = "https://www.onetcenter.org/dl_files/database/db_31_0_csv/"
 MAX_BYTES = 80 * 1024 * 1024
@@ -68,14 +68,114 @@ def esco(data):
         if uri in out or not title:
             raise ValueError("Duplicate or empty ESCO occupation")
         out[uri] = {"source":"esco","version":"1.2.1","id":uri,"title":title,"aliases":[x.strip() for x in labels.splitlines() if x.strip()]}
-    if len(out) < 2900:
-        raise ValueError("Incomplete ESCO dataset")
+    if len(out) != 3039:
+        raise ValueError("ESCO 1.2.1 expected exactly 3039 occupations, received "+str(len(out)))
     return list(out.values())
+
+ESCO_ARCHIVE = "https://ec.europa.eu/esco/download/"+urllib.parse.quote("ESCO dataset - v1.2.1 - classification - en - csv.zip")
+ESCO_API = "https://ec.europa.eu/esco/api/resource/occupation"
+ESCO_SCHEME = "http://data.europa.eu/esco/concept-scheme/occupations"
+
+def esco_api():
+    """One-time public bulk import. No user requests ever use this API.
+    Pin the version; never silently downgrade to a provider default.
+    """
+    out = {}
+    expected = None
+    page_size = 100
+    offset = 0
+    offset_mode = None
+    observed_statuses = set()
+    active = {}
+    for page in range(200):
+        query = urllib.parse.urlencode({"isInScheme":ESCO_SCHEME,"language":"en","selectedVersion":"v1.2.1","limit":page_size,"offset":offset,"viewObsolete":"false"})
+        req = urllib.request.Request(ESCO_API+"?"+query,headers={"Accept":"application/json","User-Agent":"SecretJ-Occupational-Import/1.0"})
+        with urllib.request.urlopen(req,timeout=30) as res:
+            raw=res.read(MAX_BYTES+1)
+        if len(raw)>MAX_BYTES:
+            raise ValueError("ESCO page exceeds size limit")
+        data=json.loads(raw)
+        if not isinstance(data,dict):
+            raise ValueError("Unexpected ESCO response")
+        declared=data.get("selectedVersion") or data.get("version")
+        if declared and str(declared).lstrip("v")!="1.2.1":
+            raise ValueError("ESCO API returned unexpected version: "+str(declared))
+        total=data.get("total")
+        if not isinstance(total,int) or total<2900 or total>4000:
+            raise ValueError("Unexpected ESCO occupation count")
+        if expected is None:
+            expected=total
+        if total!=expected:
+            raise ValueError("ESCO source count changed during import")
+        embedded=data.get("_embedded",{})
+        if page==0:
+            print("ESCO page metadata: "+json.dumps({k:v for k,v in data.items() if k not in ("_embedded","_links")})[:1200],flush=True)
+        if not embedded and page==1 and offset>1:
+            print("ESCO HAL next offset returned no rows; trying page-index offset 1",flush=True)
+            offset=1
+            offset_mode="page"
+            continue
+        if isinstance(embedded,dict) and embedded and all(k.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")) and isinstance(v,dict) for k,v in embedded.items()):
+            batch=[dict(v,uri=v.get("uri") or k) for k,v in embedded.items()]
+        else:
+            candidates=[v for v in embedded.values() if isinstance(v,list) and v and isinstance(v[0],dict)] if isinstance(embedded,dict) else []
+            if len(candidates)!=1:
+                raise ValueError("Unexpected ESCO HAL page: "+str(list(embedded)[:3] if isinstance(embedded,dict) else type(embedded)))
+            batch=candidates[0]
+        for row in batch:
+            uri=row.get("uri")
+            label=row.get("preferredLabel",{}).get("en") or row.get("preferredTerm",{}).get("en",{}).get("label") or row.get("title")
+            alts=row.get("alternativeLabel",{})
+            if not isinstance(alts,dict):
+                raise ValueError("Unexpected ESCO alternate labels")
+            aliases=alts.get("en",[])
+            if not aliases and isinstance(row.get("alternativeTerms"),dict):
+                aliases=row["alternativeTerms"].get("en",[])
+            if isinstance(aliases,list):
+                aliases=[x.get("label") if isinstance(x,dict) else x for x in aliases]
+            if isinstance(aliases,str):
+                aliases=[aliases]
+            if not isinstance(uri,str) or not uri.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")) or not label or not isinstance(aliases,list) or not all(isinstance(x,str) for x in aliases):
+                raise ValueError("Invalid ESCO occupation payload")
+            if uri in out:
+                raise ValueError("Duplicate ESCO page/occupation")
+            status=str(row.get("status","unknown"))
+            observed_statuses.add(status)
+            out[uri]={"source":"esco","version":"1.2.1","id":uri,"title":label,"aliases":aliases}
+            if status.lower().split("/")[-1] in ("released","active","published"):
+                active[uri]=out[uri]
+        if len(out)==expected:
+            break
+        if len(out)>expected or not batch:
+            raise ValueError("Incomplete ESCO import")
+        # HAL next link defines whether offset represents page or record index.
+        next_href=data.get("_links",{}).get("next",{}).get("href","")
+        if not next_href:
+            raise ValueError("Missing ESCO pagination link")
+        next_params=urllib.parse.parse_qs(urllib.parse.urlparse(next_href).query)
+        next_offset=int(next_params.get("offset",[-1])[0])
+        if offset_mode=="page":
+            offset+=1
+        else:
+            if next_offset<=offset:
+                raise ValueError("Non-increasing ESCO page offset")
+            offset=next_offset
+        time.sleep(.15)
+        if page%5==0:
+            print("ESCO occupations imported: "+str(len(out))+"/"+str(expected),flush=True)
+    if len(out)!=expected:
+        raise ValueError("Incomplete ESCO source pagination")
+    print("ESCO source statuses: "+str(sorted(observed_statuses))+"; active="+str(len(active)),flush=True)
+    selected=active if len(active)==3039 else out if len(out)==3039 and len(active) in (0,3039) else None
+    if selected is None or sum(len(x["aliases"]) for x in selected.values())<10000:
+        raise ValueError("ESCO 1.2.1 active occupation count/alias volume mismatch")
+    return list(selected.values())
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", required=True)
     p.add_argument("--esco-file", type=pathlib.Path)
+    p.add_argument("--esco-api", action="store_true", help="Try official version-pinned bulk API when CSV is unavailable")
     p.add_argument("--onet-dir", type=pathlib.Path, help="Offline official CSV files")
     args = p.parse_args()
     inputs = {n: (args.onet_dir / n).read_bytes() if args.onet_dir else download(n) for n in ("occupation_data.csv","job_titles.csv")}
@@ -87,6 +187,27 @@ def main():
             raise ValueError("ESCO source too large")
         result += esco(data)
         sources["esco"] = {"version":"1.2.1","url":"https://esco.ec.europa.eu/en/use-esco/download","sha256":hashlib.sha256(data).hexdigest(),"version_note":"Provided archive must be independently verified as 1.2.1 before publication"}
+    elif args.esco_api:
+        try:
+            req=urllib.request.Request(ESCO_ARCHIVE,headers={"User-Agent":"SecretJ-Occupational-Import/1.0"})
+            with urllib.request.urlopen(req,timeout=60) as response:
+                archive=response.read(MAX_BYTES+1)
+            if len(archive)>MAX_BYTES or archive[:2]!=b"PK":
+                raise ValueError("Official archive endpoint did not return a valid ZIP")
+            extracted=esco(archive)
+            meta={"version":"1.2.1","url":ESCO_ARCHIVE,"method":"official CSV ZIP","sha256":hashlib.sha256(archive).hexdigest()}
+        except Exception as exc:
+            print("ESCO direct archive unavailable: "+str(exc)[:250],flush=True)
+            try:
+                extracted=esco_api()
+            except Exception as err:
+                print("ESCO import blocked: "+str(err)[:300],flush=True)
+                extracted=None
+            else:
+                meta={"version":"1.2.1","url":ESCO_API,"scheme":ESCO_SCHEME,"method":"version-pinned public bulk API","sha256":hashlib.sha256(json.dumps(extracted,ensure_ascii=False,sort_keys=True).encode()).hexdigest()}
+        if extracted is not None:
+            result += extracted
+            sources["esco"]=meta
     result.sort(key=lambda r:(r["source"],r["id"]))
     for r in result:
         r["aliases"] = sorted(set(r["aliases"]))
