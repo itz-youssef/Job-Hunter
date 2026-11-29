@@ -1,6 +1,23 @@
 {
   "version": 1,
-  "career_rules": [],
+  "career_rules": [
+    {
+      "key": "4c3e8d80c4805c0383a745cb68b1c6eeb0bd67825da0ba20ddc04f683359aa33",
+      "kind": "career",
+      "company": "DXC Technology",
+      "alias": "Apprentice & Interns",
+      "level": "internship",
+      "evidence": {
+        "url": "https://careers.dxc.com/?utm_source=chatgpt.com",
+        "quote": "Explore opportunities to contribute to our important work: Account Management Administration & Operations Apprentice & Interns Business Process Services & Customer Support",
+        "checked_at": "2026-11-29"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    }
+  ],
   "family_rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -160,9 +177,10 @@
         "checked_at": "2026-11-28"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "4295618d63a05657ddc0f1da5ee722810c38aafcb198e598302b1d17205a1504",
@@ -178,9 +196,10 @@
         "checked_at": "2026-11-28"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "25cc2aaa10dd90c37980f7aa07e77ce0d840fa6afa728d89d7173fe4cdb891e1",
@@ -196,9 +215,10 @@
         "checked_at": "2026-11-28"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "fd8b8d2adc577b71e5ee830651645ef73d882d7b41c5f855d02e05ec577147de",
@@ -232,9 +252,10 @@
         "checked_at": "2026-11-28"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "a1129dcfd826672bf379fed3b2ebd70e0eef668b48477fa300f86112231a3833",
@@ -250,82 +271,108 @@
         "checked_at": "2026-11-28"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     }
   ],
   "usage": {
     "month": "2026-11",
-    "search": 56,
-    "day": "2026-11-28",
-    "model": 34,
-    "search_day": 20,
+    "search": 66,
+    "day": "2026-11-29",
+    "model": 19,
+    "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 9,
-        "provider_count": 9,
-        "last_at": 1795889968670
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1795940276518
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 16,
-        "provider_count": 16,
-        "last_at": 1795889983712
-      },
-      "gemini-3.5-flash-lite": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 30,
-        "provider_count": 30,
-        "last_at": 1795889968177
-      },
-      "gemini-3.8-flash": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1795853781735
+        "last_at": 1795940183665
+      },
+      "gemini-3.5-flash-lite": {
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 11,
+        "provider_count": 11,
+        "last_at": 1795940516837
+      },
+      "gemini-3.8-flash": {
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1795940278562
       },
       "gemini-3.6-flash": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1795853873469
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1795940368564
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1795683104839
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 6,
+        "provider_count": 6,
+        "last_at": 1795940696377
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-11-28",
-        "provider_day": "2026-11-28",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 0
+        "day": "2026-11-29",
+        "provider_day": "2026-11-29",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1795940696807
       }
     },
-    "preprocess": 30,
+    "preprocess": 11,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
-    "groq_token_reservations": [],
-    "groq_provider_reset_at": "2026-11-26T08:56:05.306Z",
-    "groq_provider_reset_observed_at": "2026-11-26T08:51:46.106Z",
-    "groq_provider_tpm_reset_at": "2026-11-26T08:51:52.953Z",
-    "groq_provider_tpm_observed_at": "2026-11-26T08:51:46.106Z"
+    "groq_token_reservations": [
+      {
+        "at": 1795940371303,
+        "tokens": 615
+      },
+      {
+        "at": 1795940436313,
+        "tokens": 795
+      },
+      {
+        "at": 1795940501320,
+        "tokens": 782
+      },
+      {
+        "at": 1795940566324,
+        "tokens": 610
+      },
+      {
+        "at": 1795940631353,
+        "tokens": 711
+      },
+      {
+        "at": 1795940696377,
+        "tokens": 662
+      }
+    ],
+    "groq_provider_reset_at": "2026-11-29T08:33:35.198Z",
+    "groq_provider_reset_observed_at": "2026-11-29T08:24:56.798Z",
+    "groq_provider_tpm_reset_at": "2026-11-29T08:25:01.800Z",
+    "groq_provider_tpm_observed_at": "2026-11-29T08:24:56.798Z"
   },
-  "cursor": 10,
-  "last_attempt": "2026-11-28",
+  "cursor": 20,
+  "last_attempt": "2026-11-29",
   "last_completed": "",
   "history": [
     {
@@ -399,24 +446,18 @@
       "validated": 7,
       "changed_family": 0,
       "changed_level": 0
+    },
+    {
+      "day": "2026-11-29",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 19,
+      "validated": 6,
+      "changed_family": 5,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-11-28",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Ericsson",
-      "Capgemini Egypt",
-      "DXC Technology",
-      "Luxoft Egypt",
-      "Nokia",
-      "SAP",
-      "Orange Egypt",
-      "e& / Etisalat",
-      "Telecom Egypt (WE)",
-      "Paymob"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -1166,6 +1207,265 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "5d4ab4d750a24296f40fd87ed2d141822707c383fd797b16718c2d268443bd82",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "BO Telco Cloud Lead",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777588627",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777588627",
+      "proposed": "cloud",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Take technical ownership during critical incidents and outages, driving rapid service recovery.",
+      "original_corroboration": "Serve as a subject matter expert across OpenStack, SDN, NFVi, storage, compute, networking, and virtualization technologies.",
+      "source": "Title: BO Telco Cloud Lead Department: Duties: figuration issues. * Take technical ownership during critical incidents and outages, driving rapid service recovery. * Collaborate with customer support, project teams, and IMS/Core domain experts to manage CSRs end-to-end. * Review HLD/LLD, Acceptance Test Plans (ATP), and test cases for alignment with cloud infrastructure requirements. * Perform migration and service onboarding activities while ensuring service continuity and operational integrity. * Serve as a subject matter expert across OpenStack, SDN, NFVi, storage, compute, networking, and virtualization technologies. * Drive automation and operational improvements to enhance efficiency and service quality. What you will bring: * BSc",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "716d05c82d3dfaf8cd001c18d90533802e8c28673aee7dabae9654a2b3134819",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Lead Application Consultant",
+      "source_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456757633/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456757633/",
+      "proposed": "erp",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Lead end-to-end SAP SD implementations",
+      "original_corroboration": "Ensure successful design and configuration of SAP SD modules",
+      "source": "Title: Lead Application Consultant Department: Duties: ping, and Customer Service processes.Act as a trusted advisor to business stakeholders and senior leadership. SAP Solution Delivery Lead end-to-end SAP SD implementations, upgrades, enhancements, and support activities.Manage SAP S/4HANA transformation projects and global deployment initiatives.Ensure successful design and configuration of SAP SD modules and related integrations.Oversee system testing, user acceptance testing (UAT), deployment, and post-go-live support. Business Process Excellence Drive optimization of Order-to-Cash processes.Analyze business requirements and translate them into scalable SAP solutions.Identify opportunities for automation and process standardization.Ensure c",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "d5adc1c7ffc6de80cf44ee8e7a7ccadb0924a9c311ce400003a0bb016751d489",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "External Resources Manager",
+      "source_url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
+      "proposed": "talent_acquisition",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "responsible for the full subcontracting process end-to-end",
+      "original_corroboration": "selecting the appropriate sourcing route",
+      "source": "Title: External Resources Manager Department: Duties: Job DescriptionTHE ROLEAs External Resource Manager (ERM), you will be responsible for the full subcontracting process end-to-end: validating requests from the business, selecting the appropriate sourcing route, contacting our suppliers, reviewing proposals and CV quality, following up on candidates, negotiating rates, and ensuring the service is successfully closed.You will collaborate closely with other ERMs, procurement/category teams and suppliers to ensure compliant, timely and cost-efficient staffing.Job Description - Grade SpecificKEY RESPONSIBILITIESEnd-to-End Subcontracting & DeliveryCoordinate the subcontracting process from start to finish: validate requests, manage approvals, lau",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "7fa15dae7d7486e64f6fe5b507272ae6c4a22905cc3be80384999b57486887c3",
+      "kind": "career",
+      "company": "DXC Technology",
+      "title": "Apprentice & Interns",
+      "source_url": "https://careers.dxc.com/?utm_source=chatgpt.com",
+      "job_url": null,
+      "proposed": "internship",
+      "origin_model": "openai/gpt-oss-120b",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Explore opportunities to contribute to our important work: Account Management Administration & Operations Apprentice & Interns Business Process Services & Customer Support",
+      "original_corroboration": "",
+      "source": "equires a team of highly skilled individuals across a wide array of disciplines. Explore opportunities to contribute to our important work: Account Management Administration & Operations Apprentice & Interns Business Process Services & Customer Support Consulting & Advisory Corporate Development Data Sciences Finance Human Resources IT Engineering & Architecture IT Infrastructure Management & Support Legal Marketing & Communications Sales & Sales Enablement Service, Program & Project Management Security, Risk & Compliance Software Engineering Featured Jobs Sales Manager Sales & Sales Enablement Bangkok, Krung Thep Mahanakhon, TH APPLY FOR THIS ROLE Sales Professional - Manufacturing accounts Sales & Sales Enablement Shanghai, Shanghai, CN APPLY FOR THIS ROLE Alliance Partner Sales Manager Sales & Sales Enablement Hong Kong SAR, HK APPLY FOR THIS ROLE CUSTOMER STORIES See the difference y",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "39452f2db3483a97d74cacfba7c2293ead5331f3d902ee10167beb3acb490672",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Windows/Virtualization/ADFS – Associate Manager",
+      "source_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "proposed": "systems",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions.",
+      "original_corroboration": "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
+      "source": "Title: Windows/Virtualization/ADFS – Associate Manager Department: Duties: Job Description: Essential Job Functions: · Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments. · Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA). · Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions. · Implement security baselines (e.g., CIS), manage vulnerability remediations, and ensure system lifecycle compliance with standards like NDMO and NCA. · L",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "2192c36f63e034bf0ead4608c7b1b68a6939831f989c997df706f4fa87e40834",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Network Lead",
+      "source_url": "https://careers.dxc.com/job/23896151/network-lead-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23896151/network-lead-cairo-eg/",
+      "proposed": "network",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Own and resolve high-severity incidents by diving deep into Layer 1–7 issues spanning",
+      "original_corroboration": "Lead the design and evolution of enterprise network and security architecture aligned with business and compliance requirements.",
+      "source": "Title: Network Lead Department: Duties: , a hands-on ability to troubleshoot high-impact issues, and the capability to lead cross-functional teams in delivering secure and resilient infrastructure for a regulated financial environment. Key Responsibilities & Duties: · Architecture & Design Leadership: · Lead the design and evolution of enterprise network and security architecture aligned with business and compliance requirements. · Ensure integration of network security principles in all architectural decisions. · Collaborate with the design & architect team for the new project or new initiative · Advanced Troubleshooting & Problem Resolution: · Own and resolve high-severity incidents by diving deep into Layer 1–7 issues spanning",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "1a6eb776931bcf9c4b1908f4cf3170affc44f5b8ff00e2c88b946d29f1c697c9",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Transmission Senior Engineer.Projects & Infrastructure Development",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=220001LK&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=220001LK&lang=en",
+      "proposed": "network",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Plan and Follow up the implementation of all Transmission implementation activities",
+      "original_corroboration": "build, expand and maintain Etisalat EGYPT GSM network",
+      "source": "Title: Transmission Senior Engineer.Projects & Infrastructure Development Department: Duties: ransmission Senior Engineer.Projects & Infrastructure Development - (220001LK) Description Job Purpose Plan and Follow up the implementation of all Transmission implementation activities necessary to build, expand and maintain Etisalat EGYPT GSM network according to high quality standard installations. Key Accountabilities - Leading, coaching and guiding installation teams to build , expand and maintain Etisalat Egypt GSM network. - Communicate with other departments to set service level agreements, update it with the new changes for the benefit of Etisalat Egypt. - Managing Vendors and Contractors to perform required tasks according to pre-set schedule and time frames - Take the responsibil",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "9756136d95ef1a0564ccd95892d72e09fdea9a91616532796ae5074f12d1fb04",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=2300018G&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=2300018G&lang=en",
+      "proposed": "network",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement",
+      "original_corroboration": "network modernization & new solutions",
+      "source": "Title: BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl Department: Duties: Job Description BSS planning Engineer.Access Planning&Opt/T\\\\.Proc,Contracts,Commercial Ctrl - (2300018G) Description Job Purpose •Plan sites design & BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to the development and refinement of network strategy. • Plan & control Equipment planning, engineering & Control activities for Huawei •Plan & Prepare network modernization & new solutions to keep our network competition & to utilize the different phases to save CAPEX & OPEX (Huawei/Ericsson/ZTE). Report To Position Name :  Plan sites design & responsible for BSS solution 2G/3G/LTE ensuring that they support business plan achievement and contribute to",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "beb8251a8474322b6425ef3b0c671829d7bc9dba50ba9bf1f965084e5244bf97",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Settlement Specialist",
+      "source_url": "https://app.recruitera.ai/careers/paymob/settlement-specialist-paymob---5200",
+      "job_url": "https://app.recruitera.ai/careers/paymob/settlement-specialist-paymob---5200",
+      "proposed": "finance",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Finance",
+      "original_corroboration": "",
+      "source": "Title: Settlement Specialist Department: Finance Duties: About Paymob : Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive...",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
     }
-  ]
+  ],
+  "last_daily_cohort": {
+    "day": "2026-11-29",
+    "model": "gemini-4-hydrogen",
+    "names": [
+      "Ericsson",
+      "Capgemini Egypt",
+      "DXC Technology",
+      "Luxoft Egypt",
+      "Nokia",
+      "SAP",
+      "Orange Egypt",
+      "e& / Etisalat",
+      "Telecom Egypt (WE)",
+      "Paymob"
+    ]
+  }
 }
