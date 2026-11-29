@@ -1,0 +1,2 @@
+# Unified shadow architecture
+Dual-source O*NET 31.0 + ESCO 1.2.1 import, conservative mappings, immutable compact dictionary and source hashes. Persist validated artifacts on research/unified-dictionary only. The production matcher, Neon writes, live feed and email delivery are unchanged. Integration checks simulate the existing shared preference matcher; no customer data or real messages. A small catalog audit is not independent measured accuracy. Production approval remains deliberately false.

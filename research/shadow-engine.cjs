@@ -123,6 +123,23 @@ function validateDetailed(p,docs,jobs,model,day){
  if(!plain(d.text).includes(quote))return reject('quote-not-in-source');
  if(negative.test(quote))return reject('negative-or-optional-evidence');
  if(p.kind==='career'){
+  if(p.job_id){
+   const job=jobs.get(p.job_id);
+   if(!job||d.job_id!==p.job_id||norm(d.company)!==norm(job.company)||d.url!==(job.url||job.apply_url))return reject('career-evidence-job-mismatch');
+   if(baseline(job).level)return reject('career-already-classified');
+   if(!levels.has(p.level)||!levelSignals[p.level]?.test(quote))return reject('missing-career-level-signal');
+   if(Object.entries(levelSignals).some(([k,re])=>k!==p.level&&re.test(quote)))return reject('conflicting-career-level-signals');
+   const source=plain(String(job.description||'')+' '+String(job.requirements||''));
+   if(!source.includes(quote))return reject('career-quote-not-in-job-source');
+   // A mention of supervising juniors, reporting to a director, or a
+   // company's intern programme is not evidence about this vacancy.
+   const explicit=/\b(?:this (?:is|role is|position is|vacancy is)|(?:job|career|experience|seniority) level\s*:|seniority\s*:|we (?:are hiring|are seeking|are looking for)|(?:role|position|vacancy) (?:is|at|for)|(?:junior|senior|mid.level|entry.level|lead|manager|director|internship|graduate) (?:role|position|vacancy))\b/i;
+   if(!explicit.test(quote)||/\b(?:report(?:s|ing)? to|mentor(?:ing)?|supervis(?:e|ing)|manage (?:junior|senior)|other (?:interns?|employees))\b/i.test(quote))return reject('career-job-scope-not-explicit');
+   const years=eligibility.extractExperience?.(job)?.minimum;
+   if(years!=null&&years>2&&['internship','entry'].includes(p.level))return reject('career-experience-conflict');
+   const fp=fingerprint(job);
+   return accept({key:hash(JSON.stringify(['career-job',fp,p.level])),kind:'career',company:job.company,title:job.title,job_fingerprint:fp,level:p.level,evidence:{url:d.url,quote,checked_at:day},models:[model],status:'candidate'});
+  }
   const alias=plain(p.alias);
   if(!d.live)return reject('career-source-not-live');
   if(!levels.has(p.level))return reject('unknown-career-level');
@@ -174,7 +191,7 @@ function validateDetailed(p,docs,jobs,model,day){
 function validate(p,docs,jobs,model,day){return validateDetailed(p,docs,jobs,model,day).rule;}
 // Existing rule payloads and order are immutable. Only add independent
 // confirmations and promote a candidate; never downgrade or overwrite it.
-const careerScope=r=>r.kind==='career'?norm(r.company)+'|'+norm(r.alias):null;
+const careerScope=r=>r.kind==='career'?(r.job_fingerprint?'job:'+r.job_fingerprint:norm(r.company)+'|'+norm(r.alias)):null;
 function assertAdditive(old,next){
  const seen=new Map();
  for(const r of next){if(!r?.key||seen.has(r.key))throw Error('duplicate-or-invalid-rule-key');seen.set(r.key,r);}
@@ -215,7 +232,7 @@ function mergeRules(old,proposals){
 function shadow(j,rules){
  const b=baseline(j),valid=rules.filter(r=>r.status==='cross-checked');let level=b.level,fs=b.families;
  if(!level||level==='mid'){
-  const found=new Set(valid.filter(r=>r.kind==='career'&&norm(r.company)===norm(j.company)&&contains(j.title,r.alias)).map(r=>r.level));
+  const found=new Set(valid.filter(r=>r.kind==='career'&&!r.job_fingerprint&&norm(r.company)===norm(j.company)&&contains(j.title,r.alias)).map(r=>r.level));
   const years=eligibility.extractExperience?.(j)?.minimum;
   if(found.size===1){const next=[...found][0];if(!(years!=null&&years>2&&['internship','entry'].includes(next)))level=next;}
  }

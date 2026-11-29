@@ -44,6 +44,16 @@ jobs:
           git fetch origin refs/heads/research/shadow-state:refs/remotes/origin/research/shadow-state
           git worktree add --detach "$RUNNER_TEMP/shadow-state" origin/research/shadow-state
           mkdir -p "$RUNNER_TEMP/shadow-state/research-results"
+      - name: Load unified shadow dictionary if published
+        run: |
+          if git ls-remote --exit-code --heads origin research/unified-dictionary >/dev/null; then
+            git fetch origin refs/heads/research/unified-dictionary:refs/remotes/origin/research/unified-dictionary
+            git show origin/research/unified-dictionary:unified-dictionary.json > "$RUNNER_TEMP/unified-dictionary.json"
+            if [ ! -f "$RUNNER_TEMP/shadow-state/research-results/approved-additions.json" ]; then
+              git show origin/research/unified-dictionary:approved-additions.json > "$RUNNER_TEMP/shadow-state/research-results/approved-additions.json"
+            fi
+            echo "RESEARCH_UNIFIED_DICTIONARY=$RUNNER_TEMP/unified-dictionary.json" >> "$GITHUB_ENV"
+          fi
       - name: Run free-model research
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

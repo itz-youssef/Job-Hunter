@@ -69,6 +69,160 @@ const patterns=Object.freeze({
  customer_success:/^(?:customer success|customer service|customer care|client service|customer support|contact centre|call centre|call center) (?:representative|specialist|agent|manager|advisor|adviser|officer)s?$/,
  sales:/^(?:sales|business development|account sales|inside sales|field sales|retail sales) (?:representative|manager|specialist|consultant|agent|associate|officer|executive)s?$/
 });
+// Additional exact canonical occupations reviewed from the actual dual-source decision ledger.
+// No fuzzy mapping of unrelated industries; collisions still remain quarantined.
+const reviewedCanonical=Object.freeze({
+ "ict security administrator": "cybersecurity",
+ "digital forensics expert": "cybersecurity",
+ "cyber incident responder": "cybersecurity",
+ "chief ict security officer": "cybersecurity",
+ "ict security technician": "cybersecurity",
+ "cybersecurity risk manager": "cybersecurity",
+ "director of compliance and information security": "cybersecurity",
+ "director of compliance and information security in gambling": "cybersecurity",
+ "ict system developer": "software",
+ "ict application developer": "software",
+ "software analyst": "software",
+ "software manager": "software",
+ "embedded system designer": "embedded",
+ "embedded systems software developer": "embedded",
+ "iot developer": "embedded",
+ "industrial mobile devices software developer": "embedded",
+ "cloud software developer": "cloud",
+ "cloud devops engineer": "devops",
+ "ict test analyst": "qa",
+ "ict accessibility tester": "qa",
+ "ict system tester": "qa",
+ "ict usability tester": "qa",
+ "ict integration tester": "qa",
+ "ict quality assurance manager": "qa",
+ "digital games tester": "qa",
+ "ict help desk manager": "it_support",
+ "ict technician": "it_support",
+ "ict help desk agent": "it_support",
+ "computer hardware repair technician": "it_support",
+ "computer automated teller and office machine repairers": "it_support",
+ "ict system administrator": "systems",
+ "ict change and configuration manager": "systems",
+ "ict disaster recovery analyst": "systems",
+ "data centre operator": "systems",
+ "picture archiving and communication systems administrator": "systems",
+ "database integrator": "database",
+ "data warehouse designer": "data_engineering",
+ "business intelligence manager": "data_analytics",
+ "data quality specialist": "data_analytics",
+ "chief data officer": "data_analytics",
+ "ict business analysis manager": "business_analysis",
+ "ict system analyst": "business_analysis",
+ "ict presales engineer": "solutions",
+ "ict system integration consultant": "solutions",
+ "ict system architect": "solutions",
+ "web designer": "web",
+ "web content manager": "web",
+ "ict product manager": "product",
+ "ict research consultant": "research",
+ "ict research manager": "research",
+ "computer scientist": "research",
+ "ict documentation manager": "technical_writing",
+ "digital media designer": "graphic",
+ "digital artist": "graphic",
+ "user experience analyst": "ux_ui",
+ "digital games developer": "game",
+ "digital games designer": "game",
+ "gambling games developer": "game",
+ "industrial robot controller": "robotics",
+ "automation engineering technician": "robotics",
+ "robotics engineering technician": "robotics",
+ "aviation data communications manager": "network",
+ "human resources assistant": "hr",
+ "chief marketing officer": "marketing",
+ "marketing assistant": "marketing",
+ "advertising assistant": "marketing",
+ "advertising media buyer": "marketing",
+ "advertising copywriter": "marketing",
+ "advertising media planner": "marketing",
+ "public relations manager": "marketing",
+ "public relations officer": "marketing",
+ "investment fund managers": "finance",
+ "financial quantitative analysts": "finance",
+ "investment fund manager": "finance",
+ "investment fund management assistant": "finance",
+ "financial auditor": "finance",
+ "financial planner": "finance",
+ "financial trader": "finance",
+ "financial broker": "finance",
+ "financial risk manager": "finance",
+ "financial fraud examiner": "finance",
+ "financial markets back office administrator": "finance",
+ "public finance accountant": "finance",
+ "corporate investment banker": "finance",
+ "bank teller": "finance",
+ "bank account manager": "finance",
+ "bank manager": "finance",
+ "bank treasurer": "finance",
+ "banking products manager": "finance",
+ "corporate banking adviser": "finance",
+ "relationship banking manager": "finance",
+ "credit risk analyst": "finance",
+ "credit union manager": "finance",
+ "tax compliance officer": "finance",
+ "tax policy analyst": "finance",
+ "tax inspector": "finance",
+ "stock trader": "finance",
+ "stock broker": "finance",
+ "insurance underwriters": "finance",
+ "insurance underwriter": "finance",
+ "property insurance underwriter": "finance",
+ "credit counselors": "finance",
+ "credit authorizers checkers and clerks": "finance",
+ "bill and account collectors": "finance",
+ "buyers and purchasing agents farm products": "operations",
+ "purchasing agents except wholesale retail and farm products": "operations",
+ "procurement category specialist": "operations",
+ "purchaser": "operations",
+ "rail logistics coordinator": "operations",
+ "freight transport dispatcher": "operations",
+ "freight inspector": "operations",
+ "logistics and distribution manager": "operations",
+ "logistics engineer": "operations",
+ "intermodal logistics manager": "operations",
+ "procurement department manager": "operations",
+ "procurement support officer": "operations",
+ "public procurement specialist": "operations",
+ "ict buyer": "operations",
+ "purchase planner": "operations",
+ "supply chain assistant": "operations",
+ "distribution centre dispatcher": "operations",
+ "warehouse worker": "operations",
+ "warehouse order picker": "operations",
+ "call centre analyst": "customer_success",
+ "call centre quality auditor": "customer_success",
+ "call centre supervisor": "customer_success",
+ "contact centre supervisor": "customer_success",
+ "customer experience manager": "customer_success",
+ "customer contact centre information clerk": "customer_success",
+ "commercial sales representative": "sales",
+ "sales account manager": "sales",
+ "online sales channel manager": "sales",
+ "sales support assistant": "sales",
+ "sales assistant": "sales",
+ "sales processor": "sales",
+ "business developer": "sales",
+ "ict business development manager": "sales",
+ "ict account manager": "sales",
+ "advertising sales agent": "sales",
+ "medical sales representative": "sales",
+ "electricity sales representative": "sales",
+ "renewable energy sales representative": "sales",
+ "solar energy sales consultant": "sales",
+ "first line supervisors of retail sales workers": "sales",
+ "first line supervisors of non retail sales workers": "sales",
+ "insurance sales agents": "sales",
+ "securities commodities and financial services sales agents": "sales",
+ "real estate sales agents": "sales",
+ "parts salespersons": "sales",
+ "solar sales representatives and assessors": "sales"
+});
 const extraCurated=Object.freeze({
  'computer and information research scientists':'research','computer systems analysts':'business_analysis',
  'network and computer systems administrators':'systems','information technology project managers':'project',
@@ -101,7 +255,7 @@ const extraCurated=Object.freeze({
 });
 function mapOccupation(key){
  const explicit=coreIndex.get(key);
- const exact=Object.hasOwn(extraCurated,key)?extraCurated[key]:Object.hasOwn(curated,key)?curated[key]:undefined;
+ const exact=Object.hasOwn(extraCurated,key)?extraCurated[key]:Object.hasOwn(curated,key)?curated[key]:Object.hasOwn(reviewedCanonical,key)?reviewedCanonical[key]:undefined;
  if(exact===null)return {family:null,reason:'broad_or_out_of_scope'};
  const matches=Object.entries(patterns).filter(([,re])=>re.test(key)).map(([family])=>family);
  const values=[...new Set([explicit,exact,...matches].filter(Boolean))];
@@ -113,7 +267,7 @@ function mapOccupation(key){
 // Known ambiguous aliases have overlapping functions in actual listings.
 // Never infer a role from a broad title, even if an occupation database
 // happens to assign it to only one concept.
-const ambiguousAliases=new Set(['infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
+const ambiguousAliases=new Set(['telemarketing agent','ict consultant','security consultant','data protection officer','digital transformation manager','ict operations manager','ict vendor relationship manager','ict capacity planner','data centre operator','software manager','chief data officer','infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
 const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
 function build(data){
  const rows=data.occupations;
@@ -149,8 +303,8 @@ function build(data){
  }
  return {schema:2,mode:'shadow',sources:data.sources,stats,entries,ambiguous,unmapped,decisions};
 }
-function classify(job,dict){
- const before=prefs.classify(job);
+function classify(job,dict,knownFamilies){
+ const before=knownFamilies||prefs.classify(job);
  if(!before.includes('other'))return {families:before,source:'core'};
  const title=norm(job.title||job.position||job.job_title);
  if(Object.hasOwn(dict.ambiguous,title))return {families:before,source:'ambiguous'};
