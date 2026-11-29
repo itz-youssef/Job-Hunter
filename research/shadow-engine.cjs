@@ -154,7 +154,11 @@ function validateDetailed(p,docs,jobs,model,day){
  if(!proof&&dutyProof(text,quote,p.family)&&dutyProof(text,q2,p.family)&&independent(text,quote,q2))proof=[quote,q2];
  // Only repair weak-but-real evidence. Fabricated, duplicate or negative
  // corroboration remains rejected; never use a different job or family.
- if(!proof&&!badSecond&&(departmentQuote||dutyProof(text,quote,p.family)))proof=recoverDuties(text,p.family,quote,q2);
+ // A weak first excerpt may be generic work, while the second is an
+ // exact, anchored primary duty. Recover only TWO independently anchored
+ // duties from the same visible text, never from a different job/family.
+ const weakFirst=quoteOK(text,quote)&&!requirementSignal.test(quote)&&duty.test(quote)&&dutyProof(text,q2,p.family)&&independent(text,quote,q2);
+ if(!proof&&!badSecond&&(departmentQuote||dutyProof(text,quote,p.family)||weakFirst))proof=recoverDuties(text,p.family,quote,q2);
  if(!proof){
   if(!anchors[p.family]?.test(quote))return reject('missing-job-family-anchor');
   if(!duty.test(quote))return reject('missing-duty-signal');
