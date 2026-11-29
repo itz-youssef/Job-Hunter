@@ -303,8 +303,8 @@ function build(data){
  }
  return {schema:2,mode:'shadow',sources:data.sources,stats,entries,ambiguous,unmapped,decisions};
 }
-function classify(job,dict){
- const before=prefs.classify(job);
+function classify(job,dict,knownFamilies){
+ const before=knownFamilies||prefs.classify(job);
  if(!before.includes('other'))return {families:before,source:'core'};
  const title=norm(job.title||job.position||job.job_title);
  if(Object.hasOwn(dict.ambiguous,title))return {families:before,source:'ambiguous'};

@@ -56,13 +56,13 @@ function approve(state,jobs,dict,old=[]){
 function engine(dict,approved=[]){
  const index=new Map(),brands=new Map();
  for(const r of approved){validateApproval(r);if(r.job_fingerprint){index.set(r.kind+':'+r.job_fingerprint,r);}else{const k=E.norm(r.company);if(!brands.has(k))brands.set(k,[]);brands.get(k).push(r);}}
- function resolve(job){
-  const b=E.baseline(job),f=T.classify(job,dict),fp=E.fingerprint(job);let families=f.families,level=b.level,levelRule=null,familyRule=null;
+ function resolve(job,prepared){
+  const b=prepared?{level:prepared.level?.level??null,families:prepared.fields}:E.baseline(job),f=T.classify(job,dict,b.families),fp=E.fingerprint(job);let families=f.families,level=b.level,levelRule=null,familyRule=null;
   if(families.includes('other')){const r=index.get('family:'+fp);if(r){families=core.software_parent_families.includes(r.family)?[r.family,'software']:[r.family];familyRule=r.key;}}
   if(!level){const exact=index.get('career:'+fp),found=[...(exact?[exact]:[]),...(brands.get(E.norm(job.company))||[]).filter(r=>E.contains(job.title,r.alias))];const levels=new Set(found.map(r=>r.level));if(levels.size===1){const r=found[0],years=eligibility.extractExperience?.(job)?.minimum;if(!(years!=null&&years>2&&['internship','entry'].includes(r.level))){level=r.level;levelRule=r.key;}}}
   return {families,level,family_source:familyRule?'adaptive':f.source,level_source:levelRule?'adaptive':b.level?'core':'unknown',family_rule:familyRule,level_rule:levelRule,needs:{family:families.includes('other'),career:!level}};
  }
- function prepare(job){const facts=prefs.prepare(job),r=resolve(job);return {...facts,fields:r.families,level:{...facts.level,level:r.level,evidence:[...(facts.level?.evidence||[]),...(r.level_rule?['Shadow approved rule: '+r.level_rule]:[])],confidence:r.level_rule?'shadow-approved':facts.level?.confidence}};}
+ function prepare(job,base){const facts=base||prefs.prepare(job),r=resolve(job,facts);return {...facts,fields:r.families,level:{...facts.level,level:r.level,evidence:[...(facts.level?.evidence||[]),...(r.level_rule?['Shadow approved rule: '+r.level_rule]:[])],confidence:r.level_rule?'shadow-approved':facts.level?.confidence}};}
  return {resolve,prepare,version:sha([dict.version,approved])};
 }
 module.exports={compact,hydrate,load,approve,mergeApproved,engine,sha,sourceText};
