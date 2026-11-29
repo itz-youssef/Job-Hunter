@@ -279,52 +279,52 @@
   ],
   "usage": {
     "month": "2026-11",
-    "search": 66,
+    "search": 76,
     "day": "2026-11-29",
-    "model": 19,
-    "search_day": 10,
+    "model": 39,
+    "search_day": 20,
     "model_usage": {
       "gemini-4-hydrogen": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1795940276518
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1795949650979
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1795940183665
+        "day_count": 10,
+        "provider_count": 10,
+        "last_at": 1795949884909
       },
       "gemini-3.5-flash-lite": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 11,
-        "provider_count": 11,
-        "last_at": 1795940516837
+        "day_count": 25,
+        "provider_count": 25,
+        "last_at": 1795949884119
       },
       "gemini-3.8-flash": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1795940278562
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1795949651519
       },
       "gemini-3.6-flash": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1795940368564
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1795949907468
       },
       "openai/gpt-oss-120b": {
         "day": "2026-11-29",
         "provider_day": "2026-11-29",
-        "day_count": 6,
-        "provider_count": 6,
-        "last_at": 1795940696377
+        "day_count": 7,
+        "provider_count": 7,
+        "last_at": 1795949910762
       },
       "@cf/zai-org/glm-4.7-flash": {
         "day": "2026-11-29",
@@ -334,7 +334,7 @@
         "last_at": 1795940696807
       }
     },
-    "preprocess": 11,
+    "preprocess": 25,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -364,12 +364,16 @@
       {
         "at": 1795940696377,
         "tokens": 662
+      },
+      {
+        "at": 1795949910762,
+        "tokens": 1068
       }
     ],
-    "groq_provider_reset_at": "2026-11-29T08:33:35.198Z",
-    "groq_provider_reset_observed_at": "2026-11-29T08:24:56.798Z",
-    "groq_provider_tpm_reset_at": "2026-11-29T08:25:01.800Z",
-    "groq_provider_tpm_observed_at": "2026-11-29T08:24:56.798Z"
+    "groq_provider_reset_at": "2026-11-29T10:59:58.150Z",
+    "groq_provider_reset_observed_at": "2026-11-29T10:58:31.750Z",
+    "groq_provider_tpm_reset_at": "2026-11-29T10:58:50.755Z",
+    "groq_provider_tpm_observed_at": "2026-11-29T10:58:31.750Z"
   },
   "cursor": 20,
   "last_attempt": "2026-11-29",
@@ -454,6 +458,15 @@
       "model_requests": 19,
       "validated": 6,
       "changed_family": 5,
+      "changed_level": 0
+    },
+    {
+      "day": "2026-11-29",
+      "run_type": "force-daily",
+      "status": "partial",
+      "model_requests": 20,
+      "validated": 1,
+      "changed_family": 4,
       "changed_level": 0
     }
   ],
@@ -1450,6 +1463,264 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "5b4b20ac83ee78ec81fba6f27f4d6b6ada53b16e4214bf02c60d07955887abd8",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Enterprise Relationship Manager – UAE Based",
+      "source_url": "https://app.recruitera.ai/careers/paymob/enterprise-relationship-manager-uae-based",
+      "job_url": "https://app.recruitera.ai/careers/paymob/enterprise-relationship-manager-uae-based",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Department: Commercial",
+      "original_corroboration": "Enterprise Relationship Manager – UAE Based",
+      "source": "Title: Enterprise Relationship Manager – UAE Based Department: Commercial Duties: Enterprise Relationship Manager – UAE About Paymob Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we belie...",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Title 'Enterprise Relationship Manager' and department 'Commercial' unambiguously support the sales family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Enterprise Relationship Manager – UAE Based",
+        "Department: Commercial"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "9f5b36aff73d6a00e7c9a29bdecad1b27c26a7f13985131291061dc0ea2a0fbc",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Technical Associate - German Speaker",
+      "source_url": "https://careers.capgemini.com/job/Cairo-Technical-Associate-German-Speaker/1441839433/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-Technical-Associate-German-Speaker/1441839433/",
+      "proposed": "solutions",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design and implement integrations between Supply Chain Planning solutions and enterprise applications, including ERP, WMS, POS, CRM, and data platforms.",
+      "original_corroboration": "Analyze technical requirements and translate business needs into scalable integration architectures and solution designs.",
+      "source": "Title: Technical Associate - German Speaker Department: Duties: quality technical solutions.Key ResponsibilitiesDesign and implement integrations between Supply Chain Planning solutions and enterprise applications, including ERP, WMS, POS, CRM, and data platforms.Analyze technical requirements and translate business needs into scalable integration architectures and solution designs.Configure interfaces, APIs, data pipelines, and technical environments required for successful solution implementations.Facilitate technical workshops and design sessions with customer IT teams, enterprise architects, and system integration partners.Develop and maintain technical specifications, interface documentation, architecture diagrams, and solution design artifacts.Supp",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties focus on designing, configuring, and facilitating scalable technical integration solutions for enterprise applications.",
+      "alternative": "",
+      "verified_quotes": [
+        "Design and implement integrations between Supply Chain Planning solutions and enterprise applications, including ERP, WMS, POS, CRM, and data platforms.",
+        "Analyze technical requirements and translate business needs into scalable integration architectures and solution designs."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "a6f8f46a643ceb15890b55e02c0d19046d4782cdb0093ee0d1fdb02dfc033de9",
+      "kind": "family",
+      "company": "Luxoft Egypt",
+      "title": "Vision Systems Architect C/C++",
+      "source_url": "https://career.luxoft.com/jobs/vision-systems-architect-24468",
+      "job_url": "https://career.luxoft.com/jobs/vision-systems-architect-24468",
+      "proposed": "embedded",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Vision Systems Architect C/C++",
+      "original_corroboration": "Department: Duties:",
+      "source": "Title: Vision Systems Architect C/C++ Department: Duties:",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "No duty description or sufficient evidence provided to confirm primary duties or evaluate classification fit.",
+      "alternative": "",
+      "verified_quotes": [
+        "Vision Systems Architect C/C++"
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "fail"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "c77e6a42fe0e1aad3bb09e633fdb3804bbf28db2f0e532a0445f05af564bc80c",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "IAM Engineer",
+      "source_url": "https://careers.capgemini.com/job/Cairo-IAM-Engineer/1458824133/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-IAM-Engineer/1458824133/",
+      "proposed": "cybersecurity",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design, implement, and maintain Identity and Access Management (IAM) solutions.",
+      "original_corroboration": "Configure and manage access management platforms such as Ping Identity, PingOne, DaVinci, Okta, or Microsoft Entra ID.",
+      "source": "Title: IAM Engineer Department: Duties: ngineer to join our vibrant team! As an IAM Engineer, you will play a key role in designing, implementing, and maintaining secure and scalable Identity and Access Management (IAM) solutions. You will support development and production environments by ensuring secure access, seamless integrations, and efficient authentication processes while enabling teams to deliver solutions effectively.Responsibilities:Design, implement, and maintain Identity and Access Management (IAM) solutions.Configure and manage access management platforms such as Ping Identity, PingOne, DaVinci, Okta, or Microsoft Entra ID.Design, provision, and maintain PingOne integrations with enterprise applications.Monitor authe",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties center on designing, implementing, and maintaining IAM platforms and secure authentication solutions, which squarely fits the cybersecurity family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Design, implement, and maintain Identity and Access Management (IAM) solutions.",
+        "Configure and manage access management platforms such as Ping Identity, PingOne, DaVinci, Okta, or Microsoft Entra ID."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "f343c9665ff5131ad48556d1bf39cc5ad00484822c0fe29ab8e62c17f4761ae3",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "Principal Cloud Security & Platform Architect",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777487482",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777487482",
+      "proposed": "cloud",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Lead the system architecture, design, and implementation for our Cognitive Software products. * Analyze and design secure systems, aligning with Ericsson Security Design Rules. * Evaluate impacts, dependencies, and risks for both functional and non-functional",
+      "original_corroboration": "establish best practices, optimize service reliability, and continuously improve security and performance across a multi-tenant SaaS environment. You will collaborate with cross-functional teams, including product owners, domain experts, and technical leads, to provide our products with reliability and scalability.",
+      "source": "Title: Principal Cloud Security & Platform Architect Department: Duties: ands in-depth expertise in AWS technologies, you will establish best practices, optimize service reliability, and continuously improve security and performance across a multi-tenant SaaS environment. You will collaborate with cross-functional teams, including product owners, domain experts, and technical leads, to provide our products with reliability and scalability. ## What you will do SaaS Multi-tenant Architecture and Innovation * * Lead the system architecture, design, and implementation for our Cognitive Software products. * Analyze and design secure systems, aligning with Ericsson Security Design Rules. * Evaluate impacts, dependencies, and risks for both functional and non-functional",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "unsupported",
+      "decision": "rejection-supported",
+      "reason": null,
+      "explanation": "The role heavily combines cloud architecture/SaaS environment management with explicit cloud security architecture duties, making cybersecurity a strongly competing alternative.",
+      "alternative": "cybersecurity",
+      "verified_quotes": [
+        "Lead the system architecture, design, and implementation for our Cognitive Software products. * Analyze and design secure systems, aligning with Ericsson Security Design Rules. * Evaluate impacts, dependencies, and risks for both functional and non-functional",
+        "establish best practices, optimize service reliability, and continuously improve security and performance across a multi-tenant SaaS environment. You will collaborate with cross-functional teams, including product owners, domain experts, and technical leads, to provide our products with reliability and scalability."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "fail"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "9484c883b09660df0d70dde0b9c120b28f009d79edf141e5aed0de8ce849a39c",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "POS Sales Acquisition Specialist - Abu Dhabi",
+      "source_url": "https://app.recruitera.ai/careers/paymob/pos-sales-acquisition-specialist-uae-copy",
+      "job_url": "https://app.recruitera.ai/careers/paymob/pos-sales-acquisition-specialist-uae-copy",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Department: Commercial Sales",
+      "original_corroboration": "POS Sales Acquisition Specialist - Abu Dhabi",
+      "source": "Title: POS Sales Acquisition Specialist - Abu Dhabi Department: Commercial Sales Duties: About Paymob Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive by...",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Source text contains department and title evidence of sales acquisition, but lacks two explicit distinct job duty descriptions in the text excerpt provided.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Commercial Sales",
+        "POS Sales Acquisition Specialist - Abu Dhabi"
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "14e4d882e19a14955cb31ebcb9dbf762d0e7c1af503fc8826c57085935b0d966",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Windows/Virtualization/ADFS – Associate Manager",
+      "source_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
+      "proposed": "systems",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
+      "original_corroboration": "Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA).",
+      "source": "Title: Windows/Virtualization/ADFS – Associate Manager Department: Duties: Job Description: Essential Job Functions: · Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments. · Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA). · Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions. · Implement security baselines (e.g., CIS), manage vulnerability remediations, and ensure system lifecycle compliance with standards like NDMO and NCA. · L",
+      "day": "2026-11-29",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Duties include designing/maintaining Windows Server AD/ADFS and leading VMware/Hyper-V virtualization, clearly systems work; fits proposed family; multiple distinct duties provided; no stronger category evident.",
+      "alternative": "",
+      "verified_quotes": [
+        "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
+        "Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA)."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-29"
     }
   ],
   "last_daily_cohort": {
