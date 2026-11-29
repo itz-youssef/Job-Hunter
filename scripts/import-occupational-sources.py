@@ -33,7 +33,7 @@ def onet(occupations, titles):
         title = field(row, "Title", "title")
         if not code or not title or code in out:
             raise ValueError("Invalid or duplicate occupation")
-        out[code] = {"source":"onet","version":"31.0","id":code,"title":title,"aliases":[]}
+        out[code] = {"source":"onet","version":"31.0","id":code,"title":title,"aliases":[],"description":(row.get("Description") or row.get("description") or "").strip()}
     for row in rows(titles):
         code = field(row, "O*NET-SOC Code", "onetsoc_code")
         if code not in out:
@@ -91,7 +91,7 @@ def esco(data):
             out[uri]["aliases"].extend(aliases)
             stats["duplicates_merged"]+=1
         else:
-            out[uri]={"source":"esco","version":"1.2.1","id":uri,"title":title,"aliases":aliases}
+            out[uri]={"source":"esco","version":"1.2.1","id":uri,"title":title,"aliases":aliases,"description":(row.get("description") or row.get("definition") or "").strip(),"isco_group":(row.get("iscoGroup") or "").strip()}
     print("ESCO CSV processing: "+json.dumps(dict(stats))+"; unique="+str(len(out)),flush=True)
     if len(out)!=3039 or sum(len(set(r["aliases"])) for r in out.values())<10000:
         raise ValueError("ESCO 1.2.1 active occupation/alias count mismatch: "+str(len(out)))
