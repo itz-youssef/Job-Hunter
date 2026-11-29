@@ -57,3 +57,8 @@ test('reviewed expansion is source-bound, preserves canonical title and quaranti
  assert.throws(()=>T.build({occupations:[occ('esco',id,'Different Job',[])]}),/reviewed source occupation mismatch/);
  const unrelated=T.build({occupations:[occ('esco','unknown',v.title,[])]});assert.equal(unrelated.decisions[0].family,null);
 });
+
+test('specialty aliases independently evaluate broad source concepts, never change parent or accept unrelated contexts',()=>{
+ const d=T.build({occupations:[occ('onet','broad','Computer Occupations, All Other',['Enterprise Resource Planning Analyst','Cloud Computing Administrator','Generic Specialist']),occ('esco','bad','Registered Nurse',['Cloud Computing Administrator','Computer Network Administrator']),occ('onet','broad-finance','Financial Specialists, All Other',['Mortgage Loan Processor'])]});
+ assert.equal(d.decisions.find(r=>r.id==='broad').family,null);assert.equal(d.entries['enterprise resource planning analyst'].family,'erp');assert.equal(d.entries['cloud computing administrator'],undefined);assert.equal(d.entries['computer network administrator'],undefined);assert.equal(d.entries['mortgage loan processor'].family,'finance');assert.equal(d.coverage.unique_normalized_titles,d.aliasDecisions.length);assert.equal(Object.values(d.coverage.by_status).reduce((a,b)=>a+b,0),d.aliasDecisions.length);
+});

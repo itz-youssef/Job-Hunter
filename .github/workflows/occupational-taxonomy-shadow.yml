@@ -101,9 +101,10 @@ jobs:
           cp "$RUNNER_TEMP/validated-shadow/approved-additions.json" .
           cp "$RUNNER_TEMP/validated-shadow/occupation-decisions.json" .
           cp "$RUNNER_TEMP/validated-shadow/remaining-review.json" .
+          cp "$RUNNER_TEMP/validated-shadow/alias-decisions.json" .
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add unified-dictionary.json unified-audit.json occupation-decisions.json approved-additions.json remaining-review.json
+          git add unified-dictionary.json unified-audit.json occupation-decisions.json approved-additions.json remaining-review.json alias-decisions.json
           if ! git diff --cached --quiet; then
             git commit -m 'Publish validated unified SHADOW dictionary'
             git push origin HEAD:refs/heads/research/unified-dictionary
