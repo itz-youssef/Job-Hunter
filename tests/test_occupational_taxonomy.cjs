@@ -49,3 +49,16 @@ test('untrusted title keys cannot resolve inherited object properties',()=>{cons
 test('all canonical occupation decisions accounted for; avoid forced broad jobs',()=>{const d=T.build(fixture);assert.equal(d.decisions.length,fixture.occupations.length);for(const [title,expected] of [['backend developer','backend'],['machine learning engineer','ai_ml'],['data warehouse engineer','data_engineering'],['computer and information research scientists','research'],['network and computer systems administrators','systems'],['registered nurses',null],['computer occupations all other',null],['general and operations managers',null],['chief executives',null]])assert.equal(T.mapOccupation(title).family,expected,title);});
 
 test('broad aliases from source taxonomy do not override real job ambiguity',()=>{const d=T.build({occupations:[occ('onet','x','Database Architects',['Infrastructure Architect','Analytics Manager','Database Custodian']),occ('onet','y','Marketing Managers',['Category Manager','Marketing Director'])]});for(const title of ['Infrastructure Architect','Analytics Manager','Category Manager']){assert.ok(d.ambiguous[T.norm(title)]);assert.deepEqual(T.classify({title},d).families,['other']);}});
+
+test('reviewed expansion is source-bound, preserves canonical title and quarantines vague aliases',()=>{
+ const mappings=require('../research/reviewed-occupation-expansion.cjs');const pair=Object.entries(mappings).find(([,v])=>v.title==='insurance claims handler');assert.ok(pair);const [key,v]=pair,id=key.slice(key.indexOf(':')+1);
+ const d=T.build({occupations:[occ('esco',id,v.title,['Claims Handler','Insurance Claims Specialist','General Specialist','Customer Care Representative'])]});
+ assert.equal(d.decisions[0].family,'finance');assert.equal(d.decisions[0].reason,'reviewed_source_id');assert.equal(d.entries['insurance claims handler'].family,'finance');assert.equal(d.entries['insurance claims specialist'].family,'finance');assert.equal(d.entries['general specialist'],undefined);assert.equal(d.entries['customer care representative'],undefined);
+ assert.throws(()=>T.build({occupations:[occ('esco',id,'Different Job',[])]}),/reviewed source occupation mismatch/);
+ const unrelated=T.build({occupations:[occ('esco','unknown',v.title,[])]});assert.equal(unrelated.decisions[0].family,null);
+});
+
+test('specialty aliases independently evaluate broad source concepts, never change parent or accept unrelated contexts',()=>{
+ const d=T.build({occupations:[occ('onet','broad','Computer Occupations, All Other',['Enterprise Resource Planning Analyst','Cloud Computing Administrator','Generic Specialist']),occ('esco','bad','Registered Nurse',['Cloud Computing Administrator','Computer Network Administrator']),occ('onet','broad-finance','Financial Specialists, All Other',['Mortgage Loan Processor'])]});
+ assert.equal(d.decisions.find(r=>r.id==='broad').family,null);assert.equal(d.entries['enterprise resource planning analyst'].family,'erp');assert.equal(d.entries['cloud computing administrator'],undefined);assert.equal(d.entries['computer network administrator'],undefined);assert.equal(d.entries['mortgage loan processor'].family,'finance');assert.equal(d.coverage.unique_normalized_titles,d.aliasDecisions.length);assert.equal(Object.values(d.coverage.by_status).reduce((a,b)=>a+b,0),d.aliasDecisions.length);
+});

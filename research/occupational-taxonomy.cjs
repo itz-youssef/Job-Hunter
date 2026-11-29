@@ -3,6 +3,7 @@
 const prefs=require('../dist/assets/secretj-job-preferences');
 const core=require('../dist/assets/secretj-job-family-dictionary');
 const E=require('./shadow-engine.cjs');
+const expansion=require('./reviewed-occupation-expansion.cjs');
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}+#]+/gu,' ').trim().replace(/\s+/g,' ');
 const allowed=new Set(core.categories.filter(c=>c.key!=='other').map(c=>c.key));
 const coreIndex=new Map(core.categories.flatMap(c=>c.job_titles.map(t=>[norm(t),c.key])));
@@ -267,17 +268,118 @@ function mapOccupation(key){
 // Known ambiguous aliases have overlapping functions in actual listings.
 // Never infer a role from a broad title, even if an occupation database
 // happens to assign it to only one concept.
-const ambiguousAliases=new Set(['telemarketing agent','ict consultant','security consultant','data protection officer','digital transformation manager','ict operations manager','ict vendor relationship manager','ict capacity planner','data centre operator','software manager','chief data officer','infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
+const ambiguousAliases=new Set(['store supervisor','store manager','shop manager','shop supervisor','department manager','store operations manager','telemarketing agent','ict consultant','security consultant','data protection officer','digital transformation manager','ict operations manager','ict vendor relationship manager','ict capacity planner','data centre operator','software manager','chief data officer','infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
 const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
+// The new source-ID mappings do not license generic synonyms. Only the exact
+// canonical occupation or a separately meaningful same-family alias can map.
+// Every alias still participates in the existing cross-source collision gate.
+const expansionSignals=Object.freeze({
+ operations:/\b(?:import export|export import|importation|exportation|customs (?:broker|agent|clearance)|logistics|supply chain|procurement|purchasing|freight|warehouse|warehousing|inventory|distribution (?:manager|specialist|supervisor|coordinator|officer)|cargo|shipping|production planner|transport planner|rail operations|road operations|vessel operations|forwarding)\b/,
+ finance:/\b(?:insurance|underwrit(?:er|ing)|actuar(?:y|ial|ies)|securities|mortgage|pension|accounting|accountant|accounts payable|accounts receivable|billing|debt collect|loan|credit|financial|finance|investment|brokerage clerk|business valu(?:er|ation)|foreign exchange|commodity broker|claims adjuster|loss adjuster|dividend|cost analyst|middle office|bank teller)\b/,
+ sales:/\b(?:sales(?:person|man|woman|people)?|telemarket(?:er|ing)|online merchant|seller|wholesale merchant|wholesaler|retail (?:manager|supervisor|assistant)|shop (?:manager|assistant|supervisor)|store manager|store supervisor|real estate broker)\b/,
+ network:/\b(?:telecom(?:munications?)?|network|radio communications|communication infrastructure)\b/,
+ hr:/\b(?:compensation|payroll|human resources|employee benefits|personnel|labor relations|labour relations|corporate training)\b/,
+ talent_acquisition:/\b(?:recruit(?:er|ment|ing)|employment agent|placement officer|talent acquisition|hiring)\b/,
+ marketing:/\b(?:marketing|brand manager|brand management|market research|advertising)\b/,
+ project:/\b(?:project (?:support|assistant|coordinator|officer|manager|administrator)|programme management)\b/,
+ product:/\b(?:product (?:officer|manager|management|owner))\b/,
+ web:/\b(?:webmaster|web (?:developer|administrator|manager)|website (?:developer|administrator|manager))\b/,
+ robotics:/\b(?:mechatronic[s]?|robotic[s]?|industrial automation)\b/,
+ graphic:/\b(?:3d animat(?:or|ion)|animation layout|animator|motion graphics|digital illustration|special effects artist|desktop publish(?:er|ing))\b/,
+ game:/\b(?:games? (?:development|developer|designer|design)|video game|gameplay)\b/,
+ technical_writing:/\b(?:technical (?:communicator|writer|author|documentation|editor)|documentation specialist)\b/,
+ customer_success:/\b(?:client relations|customer relations|customer success|customer service|customer care|client support)\b/,
+ research:/\b(?:research and development|r d|research manager)\b/,
+ data_science:/\b(?:biostatistic(?:ian|ians|s)|statistical model(?:ing|ler)|data scientist)\b/
+});
+function expansionAlias(title,canonical,family){
+ if(title===canonical)return true;
+ const lexical=mapOccupation(title);
+ if(lexical.family===family)return true;
+ return !!expansionSignals[family]?.test(title);
+}
+// Independently evaluate explicit specialist titles found under broad source
+// occupations. Never relabel the parent occupation or override a conflicting
+// source. A narrowly worded title AND compatible parent context are required.
+const specialtyRules=Object.freeze({
+ software:/^(?:(?:computer|application|applications|systems|system|business application|business applications|software) (?:software |application |applications )?(?:programmer|developer|software engineer)|software development (?:programmer|engineer|developer))s?$/,
+ backend:/^(?:(?:backend|back end|server side|api|microservices) (?:application |software |web )?(?:developer|engineer|programmer))s?$/,
+ frontend:/^(?:(?:frontend|front end|client side) (?:application |software |web )?(?:developer|engineer|programmer))s?$/,
+ fullstack:/^(?:full stack|fullstack) (?:software |web )?(?:developer|engineer|programmer)s?$/,
+ mobile:/^(?:mobile (?:application|app|software)|android|ios) (?:developer|engineer|programmer)s?$/,
+ web:/^(?:web|website|internet application|web application) (?:developer|programmer|administrator|development specialist)s?$|^webmasters?$/,
+ ai_ml:/^(?:artificial intelligence|machine learning|deep learning|natural language processing|generative ai) (?:engineer|developer|scientist|researcher|specialist)s?$/,
+ cv:/^(?:computer vision|machine vision|image processing) (?:engineer|scientist|developer|specialist)s?$/,
+ mlops:/^(?:mlops|machine learning operations|machine learning platform) (?:engineer|specialist|architect)s?$/,
+ data_science:/^(?:data scientist|biostatistician|statistical modeler|statistical modeller)s?$/,
+ data_analytics:/^(?:data|business intelligence|data visualization) (?:analyst|analytics specialist|visualization specialist|reporting analyst)s?$/,
+ data_engineering:/^(?:data warehouse|data integration|data pipeline|big data|etl) (?:engineer|developer|architect|specialist)s?$/,
+ cybersecurity:/^(?:computer security|information security|information systems security|information technology security|it security|ict security|cyber ?security|identity and access management|digital forensics) (?:analyst|engineer|administrator|specialist|architect|technician|manager)s?$|^penetration testers?$/,
+ cloud:/^(?:cloud computing|cloud infrastructure|cloud platform) (?:engineer|architect|administrator|specialist)s?$/,
+ devops:/^(?:devops|site reliability|continuous integration) (?:engineer|architect|specialist)s?$/,
+ qa:/^(?:software|application|computer software) (?:test|testing|quality assurance) (?:engineer|analyst|specialist|technician)s?$|^software testers?$/,
+ it_support:/^(?:computer|desktop|information technology|it|ict|help desk|helpdesk|service desk|end user) (?:user |technical )?(?:support (?:technician|specialist|analyst|engineer|representative)|technician|support specialist)s?$/,
+ network:/^(?:computer network|telecommunications network|telecommunication network|data communications|radio network|network infrastructure) (?:engineer|administrator|architect|specialist|technician)s?$/,
+ systems:/^(?:computer systems?|server systems?|network and computer systems?|windows server|linux|unix|information systems?) administrators?$/,
+ database:/^database (?:administrator|architect|designer|developer|specialist)s?$/,
+ erp:/^(?:enterprise resource planning|erp|sap|enterprise applications) (?:consultant|developer|analyst|administrator|specialist)s?$/,
+ embedded:/^(?:embedded systems?|embedded software|firmware|microcontroller) (?:engineer|developer|programmer|specialist)s?$/,
+ robotics:/^(?:industrial robotics?|robotics?|mechatronics|industrial automation|programmable logic controller) (?:engineer|technician|programmer|specialist)s?$/,
+ product:/^(?:software|digital|ict|technology|technical) product (?:manager|owner)s?$/,
+ project:/^(?:software|ict|it|information technology|technology) (?:project|programme|program) (?:manager|coordinator|specialist)s?$/,
+ ux_ui:/^(?:user experience|user interface|interaction|digital interface) (?:designer|researcher|specialist)s?$/,
+ graphic:/^(?:graphic|motion graphics?|digital graphic|multimedia) (?:designer|artist|illustrator)s?$/,
+ business_analysis:/^(?:business systems|business process|ict systems?|information systems?) analysts?$/,
+ game:/^(?:video games?|computer games?|digital games?) (?:designer|developer|programmer)s?$/,
+ blockchain:/^(?:blockchain|smart contract|web3) (?:developer|engineer|architect|specialist)s?$/,
+ research:/^(?:computer science|computer and information|technology|ict) (?:research scientist|researcher|research engineer)s?$/,
+ solutions:/^(?:technical presales|technical pre sales|software solutions|ict solutions|it solutions) (?:architect|engineer|consultant|specialist)s?$/,
+ technical_writing:/^(?:technical|software documentation|api documentation) (?:writer|author|editor|documentation specialist)s?$/,
+ talent_acquisition:/^(?:technical|it|ict|technology) recruiters?$|^(?:talent acquisition|recruitment) (?:specialist|officer|coordinator|consultant)s?$/,
+ hr:/^(?:human resources|human resource|personnel|employee relations|labor relations|labour relations|compensation and benefits|payroll) (?:specialist|analyst|officer|clerk|administrator|coordinator|manager)s?$/,
+ marketing:/^(?:digital marketing|growth marketing|social media marketing|content marketing|search engine optimization|marketing communications|market research) (?:specialist|analyst|manager|coordinator|consultant|officer)s?$/,
+ finance:/^(?:accounts payable|accounts receivable|financial accounting|financial reporting|financial planning|investment|credit|mortgage loan|insurance claims|insurance underwriting|tax accounting|tax|treasury|billing|banking) (?:analyst|clerk|specialist|officer|administrator|assistant|manager|processor)s?$|^(?:bookkeeper|accountant|bank teller|actuary)s?$/,
+ operations:/^(?:warehouse inventory|inventory control|supply chain|logistics|freight forwarding|procurement|purchasing|import export|customs clearance|shipping and receiving) (?:analyst|clerk|specialist|officer|administrator|assistant|manager|planner|coordinator|supervisor)s?$/,
+ customer_success:/^(?:customer service|customer care|customer support|client service|client support|customer success|contact centre|contact center|call centre|call center) (?:agent|representative|specialist|advisor|adviser|coordinator|manager|supervisor)s?$/,
+ sales:/^(?:inside sales|field sales|retail sales|wholesale sales|business development|sales development|commercial sales) (?:representative|associate|specialist|executive|officer|agent|manager|consultant)s?$/
+});
+const techFamilies=new Set(['software','backend','frontend','fullstack','mobile','web','ai_ml','cv','mlops','data_science','data_analytics','data_engineering','cybersecurity','cloud','devops','qa','it_support','network','systems','database','erp','embedded','robotics','game','blockchain','research','solutions']);
+function specialtyParent(family,title){
+ if(techFamilies.has(family))return /\b(?:computer|ict|information technology|information systems|software|telecommunication[s]?|electronics|mechatronics|mathematical science|data|web|technology|engineering|technical|network)\b/.test(title);
+ const signals={
+  finance:/\b(?:financial|finance|banking|bank|insurance|credit|accounting|accounts|loan|brokerage|tax|investment|clerks|office and administrative)\b/,
+  operations:/\b(?:business operations|transportation|logistics|supply chain|warehouse|freight|purchasing|procurement|distribution|office and administrative|material moving|shipping)\b/,
+  sales:/\b(?:sales|retail|wholesale|merchant|commercial)\b/,
+  customer_success:/\b(?:customer|client|contact cent|call cent|office and administrative|information clerk|receptionist)\b/,
+  marketing:/\b(?:marketing|advertising|public relations|media|communications|business operations)\b/,
+  hr:/\b(?:human resources|personnel|labor relations|labour relations|office and administrative|business operations)\b/,
+  talent_acquisition:/\b(?:human resources|personnel|employment|recruitment|business operations)\b/,
+  graphic:/\b(?:graphic|designers|design|artists|media|animation|illustrat)\b/,
+  ux_ui:/\b(?:designers|design|computer|ict|software|digital)\b/,
+  product:/\b(?:product|computer|ict|software|business operations)\b/,
+  project:/\b(?:project|computer|ict|software|business operations)\b/,
+  business_analysis:/\b(?:business|management analysts|computer|ict|systems)\b/,
+  technical_writing:/\b(?:writers|authors|editors|technical|documentation|media)\b/
+ };return !!signals[family]?.test(title);
+}
+function specialtyFamily(title,parents){
+ const hits=Object.entries(specialtyRules).filter(([,r])=>r.test(title)).map(([k])=>k);
+ return hits.length===1&&parents.length&&parents.every(p=>specialtyParent(hits[0],p))?hits[0]:null;
+}
 function build(data){
  const rows=data.occupations;
  if(!Array.isArray(rows)||!rows.length)throw Error('empty occupational sources');
- const concepts=new Set(), index=new Map(), stats={}, decisions=[];
+ const concepts=new Set(), index=new Map(), stats={}, decisions=[], parentNames=new Map(), canonicalKeys=new Set();
  for(const r of rows){
   if(!['onet','esco'].includes(r.source)||!r.id||!r.title||!Array.isArray(r.aliases))throw Error('invalid source occupation');
   const id=r.source+':'+r.id;if(concepts.has(id))throw Error('duplicate source occupation');concepts.add(id);
-  const key=norm(r.title),decision=mapOccupation(key),family=decision.family;
-  decisions.push({source:r.source,id:r.id,title:r.title,family,reason:decision.reason,aliases:r.aliases.length});
+  const key=norm(r.title),base=mapOccupation(key),reviewed=expansion[id];
+  parentNames.set(id,key);canonicalKeys.add(key);
+  if(reviewed&&(norm(reviewed.title)!==key||!allowed.has(reviewed.family)))throw Error('reviewed source occupation mismatch '+id);
+  if(reviewed&&base.family&&base.family!==reviewed.family)throw Error('reviewed source occupation conflicts with existing mapping '+id);
+  const decision=reviewed&&!base.family?{family:reviewed.family,reason:'reviewed_source_id',review_reason:reviewed.reason}:base,family=decision.family;
+  const isExpansion=decision.reason==='reviewed_source_id';
+  decisions.push({source:r.source,id:r.id,title:r.title,family,reason:decision.reason,...(isExpansion?{review_reason:decision.review_reason}:{}),aliases:r.aliases.length});
   if(family&&!allowed.has(family))throw Error('unknown mapped family');
   const st=stats[r.source]??={occupations:0,mapped:0,unmapped:0,aliases:0};
   st.occupations++;if(family)st.mapped++;else st.unmapped++;
@@ -285,10 +387,10 @@ function build(data){
    if(title.length<4||title.length>160)continue;
    st.aliases++;
    if(!index.has(title))index.set(title,new Map());
-   index.get(title).set(id,family);
+   index.get(title).set(id,isExpansion&&!expansionAlias(title,key,family)?null:family);
   }
  }
- const entries=Object.create(null), ambiguous=Object.create(null);let unmapped=0;
+ const entries=Object.create(null), ambiguous=Object.create(null), aliasDecisions=[], aliasCovered=new Set();let unmapped=0;const specialtyAdded=[];
  for(const [title,concepts] of [...index.entries()].sort(([a],[b])=>a.localeCompare(b))){
   const values=[...new Set(concepts.values())];
   // Any mapped/unmapped disagreement or multiple families is unsafe.
@@ -299,9 +401,24 @@ function build(data){
    else entries[title]={family:values[0],sources:[...concepts.keys()].sort()};
   }
   else if(values.some(Boolean))ambiguous[title]=[...concepts.keys()].sort();
-  else unmapped++;
+  else {
+   // All source associations are unresolved. Do not use a canonical name
+   // previously left unmapped, or any explicitly quarantined label.
+   const family=!canonicalKeys.has(title)&&!ambiguousAliases.has(title)?specialtyFamily(title,[...concepts.keys()].map(k=>parentNames.get(k))):null;
+   if(family){
+    const known=prefs.classify({title});
+    if(known.includes('other')||known.includes(family)){
+     entries[title]={family,sources:[...concepts.keys()].sort()};
+     specialtyAdded.push({title,family,sources:entries[title].sources});
+    }else unmapped++;
+   }else unmapped++;
+  }
+  const existing=entries[title],conflict=ambiguous[title],known=prefs.classify({title}),sourceIds=[...concepts.keys()].sort();
+  if(existing||!known.includes('other'))for(const id of sourceIds)aliasCovered.add(id);
+  aliasDecisions.push({title,sources:sourceIds,status:existing?'mapped':conflict?'quarantined':!known.includes('other')?'core_covered':'unresolved',...(existing?{family:existing.family}:!known.includes('other')?{core_families:known}:{})});
  }
- return {schema:2,mode:'shadow',sources:data.sources,stats,entries,ambiguous,unmapped,decisions};
+ const coverage={unique_normalized_titles:aliasDecisions.length,by_status:aliasDecisions.reduce((m,r)=>(m[r.status]=(m[r.status]||0)+1,m),{}),specialty_aliases:specialtyAdded,unmapped_occupations_with_covered_title:decisions.filter(r=>!r.family&&aliasCovered.has(r.source+':'+r.id)).length};
+ return {schema:2,mode:'shadow',sources:data.sources,stats,entries,ambiguous,unmapped,decisions,aliasDecisions,coverage};
 }
 function classify(job,dict,knownFamilies){
  const before=knownFamilies||prefs.classify(job);
@@ -346,4 +463,4 @@ function audit(jobs,dict,state={},labels={}){
  const correct=changes.filter(r=>r.review==='correct').length,incorrect=changes.filter(r=>r.review==='incorrect').length,unreviewed=changes.filter(r=>r.review==='unreviewed').length;
  return {mode:'shadow',catalog_jobs:jobs.length,before_known:beforeKnown,after_known:afterKnown,known_classifications_changed:changedKnown,taxonomy_additions:taxonomy,adaptive_additions:adaptiveAdded,correct,incorrect,unreviewed,reviewed_precision:correct+incorrect?correct/(correct+incorrect):null,production_gate:{passed:false,reason:'Both sources, independently adjudicated changes and end-to-end production parity must be verified before a separately reviewed cutover.'},changes};
 }
-module.exports={norm,mapOccupation,build,classify,adaptive,audit};
+module.exports={norm,mapOccupation,build,classify,adaptive,audit,expansionAlias,specialtyFamily};
