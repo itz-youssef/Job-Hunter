@@ -110,6 +110,10 @@ function mapOccupation(key){
  return {family:null,reason:'unmapped_or_out_of_scope'};
 }
 
+// Known ambiguous aliases have overlapping functions in actual listings.
+// Never infer a role from a broad title, even if an occupation database
+// happens to assign it to only one concept.
+const ambiguousAliases=new Set(['infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
 const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
 function build(data){
  const rows=data.occupations;
@@ -137,7 +141,7 @@ function build(data){
   if(values.length===1&&values[0]){
    const known=prefs.classify({title});
    const lexical=mapOccupation(title);
-   if((!known.includes('other')&&!known.includes(values[0]))||(lexical.family&&lexical.family!==values[0])||/^(?:manager|engineer|analyst|specialist|consultant|associate|developer|technician|officer|assistant|administrator|representative|coordinator|designer|programmer|architect|supervisor|lead|director|executive|clerk|agent|intern|trainee|operator|professional|researcher|tester|support|sales|marketing|operations|finance)$/.test(title))ambiguous[title]=[...concepts.keys()].sort();
+   if(ambiguousAliases.has(title)||(!known.includes('other')&&!known.includes(values[0]))||(lexical.family&&lexical.family!==values[0])||/^(?:manager|engineer|analyst|specialist|consultant|associate|developer|technician|officer|assistant|administrator|representative|coordinator|designer|programmer|architect|supervisor|lead|director|executive|clerk|agent|intern|trainee|operator|professional|researcher|tester|support|sales|marketing|operations|finance)$/.test(title))ambiguous[title]=[...concepts.keys()].sort();
    else entries[title]={family:values[0],sources:[...concepts.keys()].sort()};
   }
   else if(values.some(Boolean))ambiguous[title]=[...concepts.keys()].sort();

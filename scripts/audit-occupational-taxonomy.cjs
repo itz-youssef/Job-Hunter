@@ -15,6 +15,6 @@ fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n')
 report.dictionary_bytes=fs.statSync(path.join(dir,'candidate-dictionary.json')).size;
 fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,changes:undefined}));
-console.log('CHANGED_JOBS '+JSON.stringify(report.changes));
+console.log('CHANGED_JOBS '+JSON.stringify(report.changes.map(r=>{const job=jobs.find(j=>j.url===r.url||j.apply_url===r.url);return {...r,department:job?.department||job?.source_facets?.department||'',description:String(job?.description||'').slice(0,900),requirements:String(job?.requirements||'').slice(0,400)};})));
 console.log('MAPPED_OCCUPATIONS '+JSON.stringify(dict.decisions.filter(r=>r.family).map(r=>[r.source,r.id,r.title,r.family,r.aliases])));
 if(report.known_classifications_changed)throw Error('Existing classifications changed');

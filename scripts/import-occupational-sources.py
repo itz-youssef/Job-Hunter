@@ -101,17 +101,24 @@ def esco_api():
         if total!=expected:
             raise ValueError("ESCO source count changed during import")
         embedded=data.get("_embedded",{})
-        candidates=[v for v in embedded.values() if isinstance(v,list) and v and isinstance(v[0],dict)] if isinstance(embedded,dict) else []
-        if len(candidates)!=1:
-            raise ValueError("Unexpected ESCO HAL page: "+str(list(embedded) if isinstance(embedded,dict) else type(embedded)))
-        batch=candidates[0]
+        if isinstance(embedded,dict) and embedded and all(k.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")) and isinstance(v,dict) for k,v in embedded.items()):
+            batch=[dict(v,uri=v.get("uri") or k) for k,v in embedded.items()]
+        else:
+            candidates=[v for v in embedded.values() if isinstance(v,list) and v and isinstance(v[0],dict)] if isinstance(embedded,dict) else []
+            if len(candidates)!=1:
+                raise ValueError("Unexpected ESCO HAL page: "+str(list(embedded)[:3] if isinstance(embedded,dict) else type(embedded)))
+            batch=candidates[0]
         for row in batch:
             uri=row.get("uri")
-            label=row.get("preferredLabel",{}).get("en") or row.get("title")
+            label=row.get("preferredLabel",{}).get("en") or row.get("preferredTerm",{}).get("en",{}).get("label") or row.get("title")
             alts=row.get("alternativeLabel",{})
             if not isinstance(alts,dict):
                 raise ValueError("Unexpected ESCO alternate labels")
             aliases=alts.get("en",[])
+            if not aliases and isinstance(row.get("alternativeTerms"),dict):
+                aliases=row["alternativeTerms"].get("en",[])
+            if isinstance(aliases,list):
+                aliases=[x.get("label") if isinstance(x,dict) else x for x in aliases]
             if isinstance(aliases,str):
                 aliases=[aliases]
             if not isinstance(uri,str) or not uri.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")) or not label or not isinstance(aliases,list) or not all(isinstance(x,str) for x in aliases):
@@ -133,6 +140,8 @@ def esco_api():
             raise ValueError("Non-increasing ESCO page offset")
         offset=next_offset
         time.sleep(.15)
+        if page%5==0:
+            print("ESCO occupations imported: "+str(len(out))+"/"+str(expected),flush=True)
     if len(out)!=expected or sum(len(x["aliases"]) for x in out.values())<10000:
         raise ValueError("Incomplete ESCO alternate-title data")
     return list(out.values())
