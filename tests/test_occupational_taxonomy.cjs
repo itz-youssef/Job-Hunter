@@ -1,0 +1,47 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const T=require('../research/occupational-taxonomy.cjs'),E=require('../research/shadow-engine.cjs'),prefs=require('../dist/assets/secretj-job-preferences');
+const occ=(source,id,title,aliases)=>({source,id,title,aliases,version:'fixture'});
+const fixture={sources:{onet:{version:'fixture'},esco:{version:'fixture'}},occupations:[
+ occ('onet','1','Information Security Analysts',['IAM Engineer','Identity Access Engineer','Shared Specialist']),
+ occ('esco','2','Cybersecurity Analyst',['Identity Access Engineer','Shared Specialist']),
+ occ('onet','3','Software Developers',['Application Coder','Shared Specialist']),
+ occ('onet','4','Unmapped Occupation',['Ambiguous Technician','Application Coder']),
+ occ('esco','5','Database Administrator',['Database Custodian'])
+]};
+test('canonical source mapping and conservative collision quarantine',()=>{
+ const d=T.build(fixture);
+ assert.equal(d.entries['iam engineer'].family,'cybersecurity');
+ assert.equal(d.entries['identity access engineer'].family,'cybersecurity');
+ assert.ok(d.ambiguous['shared specialist']);assert.ok(d.ambiguous['application coder']);
+ assert.equal(d.entries['application coder'],undefined);
+ assert.equal(T.classify({title:'IAM Engineer'},d).families[0],'cybersecurity');
+ assert.deepEqual(T.classify({title:'Shared Specialist'},d).families,['other']);
+ assert.deepEqual(T.classify({title:'Ambiguous Technician'},d).families,['other']);
+ assert.deepEqual(T.classify({title:'Backend Developer'},d).families,prefs.classify({title:'Backend Developer'}));
+ assert.throws(()=>T.build({occupations:[fixture.occupations[0],fixture.occupations[0]]}),/duplicate/);
+});
+test('catalog parity, additive only, and lack of labels never claims accuracy or cutover',()=>{
+ const d=T.build(fixture),jobs=JSON.parse(fs.readFileSync('dist/data.json','utf8')).jobs;
+ const report=T.audit(jobs,d);
+ assert.equal(report.known_classifications_changed,0);
+ assert.ok(report.after_known>=report.before_known);
+ assert.equal(report.production_gate.passed,false);
+ assert.equal(report.reviewed_precision,null);
+ const sample=T.audit([{title:'IAM Engineer',company:'Sample'}],d);
+ assert.equal(sample.unreviewed,1);assert.equal(sample.production_gate.passed,false);
+});
+test('adaptive candidates cannot override known occupations and unsupported votes are not published',()=>{
+ const d=T.build(fixture),job={title:'Unmapped Role',company:'Example',description:'Design and implement identity access systems. Maintain authentication infrastructure.',url:'https://example.com/job'};
+ const rule={key:'k',kind:'family',job_fingerprint:E.fingerprint(job),family:'cybersecurity',status:'cross-checked',models:['a','b']};
+ const baseline=T.classify(job,d);
+ assert.deepEqual(T.adaptive(job,baseline,{family_rules:[rule]}),baseline);
+ const review={kind:'family',initial_status:'candidate',verdict:'supported',decision:'audit-supported',job_url:job.url,company:job.company,title:job.title,proposed:rule.family,origin_model:'a',judge_model:'b',origin_slot:'a',judge_slot:'b',verified_quotes:['Design and implement identity access systems.','Maintain authentication infrastructure.']};
+ assert.equal(T.adaptive(job,baseline,{family_rules:[rule],semantic_reviews:[review]}).source,'adaptive');
+ assert.deepEqual(T.adaptive(job,baseline,{family_rules:[{...rule,status:'candidate'}],semantic_reviews:[review]}),baseline);
+ assert.deepEqual(T.adaptive(job,baseline,{family_rules:[rule],semantic_reviews:[{...review,judge_slot:'a'}]}),baseline);
+ assert.deepEqual(T.adaptive({...job,description:'Updated'},baseline,{family_rules:[rule],semantic_reviews:[review]}),baseline);
+ const known=T.classify({title:'Backend Developer'},d);assert.deepEqual(T.adaptive(job,known,{family_rules:[rule],semantic_reviews:[review]}),known);
+});
+
+test('untrusted title keys cannot resolve inherited object properties',()=>{const d=T.build(fixture);assert.deepEqual(T.classify({title:'constructor'},d).families,['other']);assert.deepEqual(T.classify({title:'toString'},d).families,['other']);});

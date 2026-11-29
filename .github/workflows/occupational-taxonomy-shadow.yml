@@ -1,0 +1,50 @@
+name: Occupational Taxonomy Shadow Audit
+on:
+  pull_request:
+    paths:
+      - 'research/occupational-taxonomy.cjs'
+      - 'scripts/import-occupational-sources.py'
+      - 'scripts/audit-occupational-taxonomy.cjs'
+      - 'tests/test_occupational_taxonomy.cjs'
+      - '.github/workflows/occupational-taxonomy-shadow.yml'
+      - 'research/taxonomy-input/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test isolated mapper and existing taxonomy compatibility
+        run: node --test tests/test_occupational_taxonomy.cjs tests/test_core_job_family_dictionary.cjs tests/test_dictionary_preference_matching.cjs tests/test_dictionary_catalog.cjs
+      - name: Import version-pinned occupation and title data only
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -f research/taxonomy-input/occupations_en.csv ]; then args+=(--esco-file research/taxonomy-input/occupations_en.csv); fi
+          python scripts/import-occupational-sources.py --output "$RUNNER_TEMP/occupations.json" "${args[@]}"
+      - name: Read isolated adaptive state
+        uses: actions/checkout@v4
+        with:
+          ref: research/shadow-state
+          path: shadow-input
+          persist-credentials: false
+      - name: Compare catalog in isolation
+        run: |
+          node scripts/audit-occupational-taxonomy.cjs "$RUNNER_TEMP/taxonomy-audit" "$RUNNER_TEMP/occupations.json" shadow-input/research-results/state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: occupational-taxonomy-shadow-audit
+          path: ${{ runner.temp }}/taxonomy-audit/
+          if-no-files-found: error
+          retention-days: 7
