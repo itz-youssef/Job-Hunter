@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/occupational-taxonomy.cjs'
+      - 'tests/test_esco_import.py'
       - 'scripts/import-occupational-sources.py'
       - 'scripts/audit-occupational-taxonomy.cjs'
       - 'tests/test_occupational_taxonomy.cjs'
@@ -27,12 +28,14 @@ jobs:
           python-version: '3.12'
       - name: Test isolated mapper and existing taxonomy compatibility
         run: node --test tests/test_occupational_taxonomy.cjs tests/test_core_job_family_dictionary.cjs tests/test_dictionary_preference_matching.cjs tests/test_dictionary_catalog.cjs
+      - name: Test ESCO CSV parser
+        run: python -m unittest discover -s tests -p test_esco_import.py
       - name: Import version-pinned occupation and title data only
         run: |
           set -euo pipefail
           args=()
           if [ -f research/taxonomy-input/occupations_en.csv ]; then args+=(--esco-file research/taxonomy-input/occupations_en.csv); else args+=(--esco-api); fi
-          python scripts/import-occupational-sources.py --output "$RUNNER_TEMP/occupations.json" "${args[@]}"
+          python scripts/import-occupational-sources.py --require-esco --output "$RUNNER_TEMP/occupations.json" "${args[@]}"
       - name: Read isolated adaptive state
         uses: actions/checkout@v4
         with:

@@ -58,18 +58,43 @@ def esco(data):
             if member.file_size > MAX_BYTES:
                 raise ValueError("ESCO CSV too large")
             data = archive.read(member)
-    out = {}
-    for row in rows(data):
-        uri = field(row, "conceptUri")
-        title = field(row, "preferredLabel")
-        labels = field(row, "altLabels")
-        if not uri.startswith("http://data.europa.eu/esco/occupation/") and not uri.startswith("https://data.europa.eu/esco/occupation/"):
+    from collections import Counter
+    records=rows(data)
+    if not records:
+        raise ValueError("Empty ESCO CSV")
+    print("ESCO CSV columns: "+str(list(records[0])),flush=True)
+    print("ESCO CSV status counts: "+str(Counter((r.get("status") or "").strip() for r in records)),flush=True)
+    out={}
+    stats=Counter()
+    for row in records:
+        uri=field(row,"conceptUri")
+        title=field(row,"preferredLabel")
+        labels=field(row,"altLabels")
+        status=(row.get("status") or "").strip().lower().split("/")[-1]
+        stats["rows"]+=1
+        if status in ("obsolete","deprecated","withdrawn","deleted","retired"):
+            stats["obsolete"]+=1
+            continue
+        if not uri and not title and not labels:
+            stats["blank_rows"]+=1
+            continue
+        if not uri.startswith(("http://data.europa.eu/esco/occupation/","https://data.europa.eu/esco/occupation/")):
             raise ValueError("Invalid ESCO occupation URI")
-        if uri in out or not title:
-            raise ValueError("Duplicate or empty ESCO occupation")
-        out[uri] = {"source":"esco","version":"1.2.1","id":uri,"title":title,"aliases":[x.strip() for x in labels.splitlines() if x.strip()]}
-    if len(out) != 3039:
-        raise ValueError("ESCO 1.2.1 expected exactly 3039 occupations, received "+str(len(out)))
+        uri=uri.replace("https://data.europa.eu/","http://data.europa.eu/",1)
+        if not title:
+            stats["empty_labels"]+=1
+            continue
+        aliases=[x.strip() for x in labels.splitlines() if x.strip()]
+        if uri in out:
+            if out[uri]["title"].casefold()!=title.casefold():
+                raise ValueError("Conflicting active preferred labels for "+uri+": "+out[uri]["title"]+" / "+title)
+            out[uri]["aliases"].extend(aliases)
+            stats["duplicates_merged"]+=1
+        else:
+            out[uri]={"source":"esco","version":"1.2.1","id":uri,"title":title,"aliases":aliases}
+    print("ESCO CSV processing: "+json.dumps(dict(stats))+"; unique="+str(len(out)),flush=True)
+    if len(out)!=3039 or sum(len(set(r["aliases"])) for r in out.values())<10000:
+        raise ValueError("ESCO 1.2.1 active occupation/alias count mismatch: "+str(len(out)))
     return list(out.values())
 
 ESCO_ARCHIVE = "https://ec.europa.eu/esco/download/"+urllib.parse.quote("ESCO dataset - v1.2.1 - classification - en - csv.zip")
@@ -176,6 +201,7 @@ def main():
     p.add_argument("--output", required=True)
     p.add_argument("--esco-file", type=pathlib.Path)
     p.add_argument("--esco-api", action="store_true", help="Try official version-pinned bulk API when CSV is unavailable")
+    p.add_argument("--require-esco", action="store_true")
     p.add_argument("--onet-dir", type=pathlib.Path, help="Offline official CSV files")
     args = p.parse_args()
     inputs = {n: (args.onet_dir / n).read_bytes() if args.onet_dir else download(n) for n in ("occupation_data.csv","job_titles.csv")}
@@ -208,6 +234,8 @@ def main():
         if extracted is not None:
             result += extracted
             sources["esco"]=meta
+    if args.require_esco and "esco" not in sources:
+        raise ValueError("Required ESCO import failed")
     result.sort(key=lambda r:(r["source"],r["id"]))
     for r in result:
         r["aliases"] = sorted(set(r["aliases"]))
