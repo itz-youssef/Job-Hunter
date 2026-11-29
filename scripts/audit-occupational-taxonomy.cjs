@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const T=require('../research/occupational-taxonomy.cjs');
+const dir=process.argv[2],source=process.argv[3],stateFile=process.argv[4],labelFile=process.argv[5];
+if(!dir||!source)throw Error('Usage: output-dir source-json [shadow-state-json] [independent-labels-json]');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const data=read(source),state=stateFile&&fs.existsSync(stateFile)?read(stateFile):{},labels=labelFile?read(labelFile):{};
+const dict=T.build(data),jobs=read('dist/data.json').jobs;
+if(!Array.isArray(jobs)||!jobs.length)throw Error('Missing catalog');
+const report=T.audit(jobs,dict,state,labels);
+report.sources=dict.sources;report.mapping_stats=dict.stats;report.usable_titles=Object.keys(dict.entries).length;report.ambiguous_titles=Object.keys(dict.ambiguous).length;report.unmapped_titles=dict.unmapped;
+fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync(path.join(dir,'candidate-dictionary.json'),JSON.stringify(dict)+'\n');
+fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n');
+report.dictionary_bytes=fs.statSync(path.join(dir,'candidate-dictionary.json')).size;
+fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({...report,changes:undefined}));
+if(report.known_classifications_changed)throw Error('Existing classifications changed');
