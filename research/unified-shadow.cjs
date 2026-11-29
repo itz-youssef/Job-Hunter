@@ -29,7 +29,7 @@ function mergeApproved(old,next){
 const sourceText=j=>E.plain(String(j.description||'')+' '+String(j.requirements||'')+' '+String(j.seniority||j.career_level||j.experience_level||j.level||''));
 function reviewMatches(r,v){
  if(!v.id||v.kind!==r.kind||v.verdict!=='supported'||v.decision!=='audit-supported'||v.initial_status!=='candidate'||v.proposed!==value(r)||E.norm(v.company)!==E.norm(r.company)||!v.origin_model||!v.judge_model||v.origin_model===v.judge_model||!v.origin_slot||!v.judge_slot||v.origin_slot===v.judge_slot||!v.verified_quotes?.length)return false;
- if(r.job_fingerprint)return v.job_fingerprint===r.job_fingerprint&&v.job_url===r.evidence.url&&E.norm(v.title)===E.norm(r.title);
+ if(r.job_fingerprint)return (v.job_fingerprint===r.job_fingerprint||(!v.job_fingerprint&&r.kind==='family'))&&v.job_url===r.evidence.url&&E.norm(v.title)===E.norm(r.title);
  return v.source_url===r.evidence.url&&E.norm(v.title)===E.norm(r.alias);
 }
 function approve(state,jobs,dict,old=[]){
@@ -44,6 +44,10 @@ function approve(state,jobs,dict,old=[]){
    const source=r.kind==='family'?E.plain(job.description):sourceText(job);
    if(!matches.some(v=>v.verified_quotes.every(q=>q.length>=20&&source.includes(E.plain(q)))&&(r.kind==='career'||v.verified_quotes.length>=2)))continue;
    if(!source.includes(E.plain(r.evidence.quote)))continue;
+   const id=E.fingerprint(job),doc={id:'approval',job_id:id,company:job.company,url:r.evidence.url,text:r.kind==='family'?E.plain('Title: '+job.title+' Department: '+E.dept(job)+' Duties: '+job.description):E.plain(String(job.description||'')+' '+String(job.requirements||'')),duties:E.plain(job.description)};
+   const proposal={kind:r.kind,job_id:id,evidence_id:'approval',family:r.family,level:r.level,quote:r.evidence.quote,corroboration:r.evidence.corroboration};
+   const checked=E.validateDetailed(proposal,new Map([['approval',doc]]),new Map([[id,job]]),r.models[0],r.evidence.checked_at);
+   if(!checked.rule||checked.rule.key!==r.key)continue;
   }else if(!matches.some(v=>v.verified_quotes.some(q=>E.contains(q,r.alias))))continue;
   next.push({...r,approval:{review_id:matches[0].id,origin_model:matches[0].origin_model,judge_model:matches[0].judge_model}});
  }

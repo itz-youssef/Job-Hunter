@@ -113,7 +113,7 @@ function mapOccupation(key){
 // Known ambiguous aliases have overlapping functions in actual listings.
 // Never infer a role from a broad title, even if an occupation database
 // happens to assign it to only one concept.
-const ambiguousAliases=new Set(['infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
+const ambiguousAliases=new Set(['telemarketing agent','infrastructure architect','analytics manager','category manager','pricing specialist','distribution manager','workforce manager','business manager','account manager','program specialist','technical specialist','technical consultant','technical architect','application specialist','application analyst','system analyst','systems analyst','functional consultant','technology associate','associate consultant','process analyst','service manager','delivery manager','commercial manager']);
 const familySet=f=>core.software_parent_families.includes(f)?[f,'software']:[f];
 function build(data){
  const rows=data.occupations;
