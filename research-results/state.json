@@ -275,80 +275,90 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "cross-checked"
+    },
+    {
+      "key": "00bf1bfc8170b1d576c9ad49542c4a0bc0b8deeaff4846898342cc60c53afcab",
+      "kind": "family",
+      "company": "ITWorx",
+      "title": "System Engineering Consultant",
+      "job_fingerprint": "e115619a355171ab03bd0a9fae799f12c9c9e3ac114ee33ea1f2e743a2bd9c79",
+      "family": "devops",
+      "evidence": {
+        "url": "https://careers.itworx.com/job-details/2184",
+        "quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
+        "corroboration": "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows.",
+        "checked_at": "2026-11-30"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ],
   "usage": {
     "month": "2026-11",
-    "search": 76,
-    "day": "2026-11-29",
-    "model": 39,
-    "search_day": 20,
+    "search": 86,
+    "day": "2026-11-30",
+    "model": 19,
+    "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 4,
-        "provider_count": 4,
-        "last_at": 1795949650979
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 3,
+        "provider_count": 3,
+        "last_at": 1796026667716
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 10,
-        "provider_count": 10,
-        "last_at": 1795949884909
-      },
-      "gemini-3.5-flash-lite": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 25,
-        "provider_count": 25,
-        "last_at": 1795949884119
-      },
-      "gemini-3.8-flash": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1795949651519
-      },
-      "gemini-3.6-flash": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1795949907468
-      },
-      "openai/gpt-oss-120b": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
         "day_count": 7,
         "provider_count": 7,
+        "last_at": 1796026860207
+      },
+      "gemini-3.5-flash-lite": {
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 14,
+        "provider_count": 14,
+        "last_at": 1796026820704
+      },
+      "gemini-3.8-flash": {
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796026671538
+      },
+      "gemini-3.6-flash": {
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1796026845866
+      },
+      "openai/gpt-oss-120b": {
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1795949910762
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-11-29",
-        "provider_day": "2026-11-29",
-        "day_count": 8,
-        "provider_count": 8,
+        "day": "2026-11-30",
+        "provider_day": "2026-11-30",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1795940696807
       }
     },
-    "preprocess": 25,
+    "preprocess": 14,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
     "groq_token_reservations": [
-      {
-        "at": 1795940371303,
-        "tokens": 615
-      },
-      {
-        "at": 1795940436313,
-        "tokens": 795
-      },
       {
         "at": 1795940501320,
         "tokens": 782
@@ -376,8 +386,8 @@
     "groq_provider_tpm_observed_at": "2026-11-29T10:58:31.750Z"
   },
   "cursor": 20,
-  "last_attempt": "2026-11-29",
-  "last_completed": "",
+  "last_attempt": "2026-11-30",
+  "last_completed": "2026-11-30",
   "history": [
     {
       "day": "2026-11-25",
@@ -468,9 +478,33 @@
       "validated": 1,
       "changed_family": 4,
       "changed_level": 0
+    },
+    {
+      "day": "2026-11-30",
+      "run_type": "daily",
+      "status": "completed",
+      "model_requests": 19,
+      "validated": 1,
+      "changed_family": 4,
+      "changed_level": 0
     }
   ],
-  "research_cohort": null,
+  "research_cohort": {
+    "day": "2026-11-30",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "names": [
+      "Breadfast",
+      "ITWorx",
+      "Sumerge",
+      "Luciq (formerly Instabug)",
+      "Breadfast Technology",
+      "Link Development",
+      "Fawry",
+      "Siemens",
+      "Deloitte",
+      "BlackStone eIT"
+    ]
+  },
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -1721,22 +1755,288 @@
       },
       "cache_hit": false,
       "reviewed_day": "2026-11-29"
+    },
+    {
+      "id": "c9d0fbf79bc1a395e2bb9aade030fbefcd393aeecc68e3674f2fa11c3398db57",
+      "kind": "career",
+      "company": "Breadfast Technology",
+      "title": "Information Technology Help Desk",
+      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
+      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
+      "job_fingerprint": "42ba2311e9f635120f6bc7c9c4af03c39d04cb91eb3ba379c7c0dd427e35a26f",
+      "proposed": "entry",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery.",
+      "original_corroboration": "",
+      "source": "Information Technology Help Desk @ Breadfast | 4DX Ventures Job Board About Portfolio Team Careers Contact About Portfolio Team Careers Search jobs Explore companies Join talent network Talent My job alerts Information Technology Help Desk Breadfast IT · Full-time Cairo, Cairo Governorate, Egypt Posted on Nov 3, 2026 Apply now Role Objectives: The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery. Roles & Responsibilities: IT Department Assets management. Solving network problems and device issues in our main office and branches. Installing internet networking in our new branc",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "The role primary duties match IT Support. However, there is no explicit job-level wording (e.g., Junior, Entry, Associate) or branded early-career program indicator to substantiate the entry level.",
+      "alternative": "",
+      "verified_quotes": [
+        "The IT Help Desk Specialist is responsible for providing first-line technical support",
+        "Solving network problems and device issues in our main office and branches."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "3d00cb977903f77fa643b39ad75036a7ac77cc2a0e980d13ef4298ee1a5222bf",
+      "kind": "family",
+      "company": "Breadfast",
+      "title": "Food Safety & Quality Technician",
+      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
+      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
+      "job_fingerprint": "d9aac33662ce793feb4c36a9c6288f989da26bae83d6ecec13a0dcee89b42eb1",
+      "proposed": "operations",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
+      "original_corroboration": "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks.",
+      "source": "Title: Food Safety & Quality Technician Department: Duties: w materials, equipment, and finished products. The role conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement. Roles & Responsibilities: Inspection, Testing & Standard Compliance: Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks. Verify product dimensions, weight, appearance, sensory parameters, and functionality, ensuring full alignment with company standards. Follow up on all operational and manufacturing activities to ens",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties are food safety inspections, GMP compliance, and quality record-keeping — core quality assurance work, not general operations. No evidence supports operations family; quality/qa is the stronger fit.",
+      "alternative": "qa",
+      "verified_quotes": [
+        "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
+        "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks."
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "48d24e9770d4f58068b8c1e41858aa53a5eabdf3eff4cfced710cb32f122e23e",
+      "kind": "family",
+      "company": "Sumerge",
+      "title": "Staff System Admin",
+      "source_url": "https://apply.workable.com/j/D9B4951CEC",
+      "job_url": "https://apply.workable.com/j/D9B4951CEC",
+      "job_fingerprint": "b42894e61311b5b8e7a30e265147df969da0363d1c47627df55aff9c17b11c64",
+      "proposed": "systems",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security.",
+      "original_corroboration": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+      "source": "Title: Staff System Admin Department: Information Technology Duties: ement, maintain, and optimize network infrastructure components, ensuring scalability, availability, and compliance with IT standards. · Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security. · Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations. · Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks. · Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Administers and secures IT systems, deploys patches, manages endpoint protection, email platforms, and security tools — core systems administration duties. Department is Information Technology.",
+      "alternative": "",
+      "verified_quotes": [
+        "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+        "Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "a601c53abcbce696e84a4af86b216453de7a3728fd02d9d6216fefd55152502a",
+      "kind": "family",
+      "company": "Breadfast Technology",
+      "title": "Information Technology Specialist II",
+      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
+      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
+      "job_fingerprint": "db8a2acf98944dc3e91a437fa733a075ca886da88d7cb608e39110716c43c2d4",
+      "proposed": "it_support",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Handle more complex technical issues escalated from IT HelpDesk and IT Specialists.",
+      "original_corroboration": "Troubleshoot and resolve advanced hardware, network, and software problems.",
+      "source": "Title: Information Technology Specialist II Department: Duties: 3, 2026 Apply now Role Objectives: The IT Specialist II is responsible for managing and resolving complex technical issues that arise beyond the scope of the IT HelpDesk and junior IT staff. Roles & Responsibilities: Handle more complex technical issues escalated from IT HelpDesk and IT Specialists. Design and implement improvements and updates. Troubleshoot and resolve advanced hardware, network, and software problems. Manage and configure servers, firewalls, and other network infrastructure. Oversee system security and data protection policies and procedures. Provide support for virtualization technologies (e.g., VMware, Hyper-V). Administer cloud-based services and platforms (Google, AWS",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Handles escalated complex technical issues from HelpDesk, troubleshoots advanced hardware/network/software problems, manages servers and firewalls — core IT support specialist duties beyond entry level.",
+      "alternative": "",
+      "verified_quotes": [
+        "Handle more complex technical issues escalated from IT HelpDesk and IT Specialists.",
+        "Troubleshoot and resolve advanced hardware, network, and software problems."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "e012e7ea88990b73b92c4fd2568eb841eb38a4ed111f06bd23b9befe21d26a4a",
+      "kind": "family",
+      "company": "Siemens",
+      "title": "Training and Competence Manager @Siemens Mobility Egypt",
+      "source_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
+      "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
+      "job_fingerprint": "723b631d3a1cca83d928638cb13edefedbab5bb26b293979a87caadaee74c117",
+      "proposed": "hr",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans.",
+      "original_corroboration": "Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training.",
+      "source": "Title: Training and Competence Manager @Siemens Mobility Egypt Department: Duties: ity. What are my responsibilities? Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans. Conduct Risk-Based Training Needs Analysis (RBTNA) and maintain role-based training and competence matrices. Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training. Coordinate competence assessments, verification, certification, and authorization processes. Monitor training progress, competence validity, reassessment requirements, and compliance. Maintain accurate and auditable training and competence records. Coordinate internal trainers, assessors, external training providers,",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Title and duties explicitly cover training strategy, needs analysis, training coordination, competence assessments, and trainer management — core HR learning & development work.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans.",
+        "Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "fc478bf6b7d99b1f76aaf89426fcdc76e7f609515c5da857361c6fc4f7b1e509",
+      "kind": "family",
+      "company": "Sumerge",
+      "title": "FP&A Analyst",
+      "source_url": "https://apply.workable.com/j/6388FCC0E0",
+      "job_url": "https://apply.workable.com/j/6388FCC0E0",
+      "job_fingerprint": "66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
+      "proposed": "finance",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Department: Finance & Accounting",
+      "original_corroboration": "",
+      "source": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Department is Finance & Accounting; duties describe budgeting, forecasting, financial analysis, modeling, and management reporting — core FP&A work within finance.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Finance & Accounting",
+        "Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "f67c4bb1de00b6e9389212e52dc188eeaf2bdb198ea22ed0272a988267bcda11",
+      "kind": "family",
+      "company": "ITWorx",
+      "title": "System Engineering Consultant",
+      "source_url": "https://careers.itworx.com/job-details/2184",
+      "job_url": "https://careers.itworx.com/job-details/2184",
+      "job_fingerprint": "e115619a355171ab03bd0a9fae799f12c9c9e3ac114ee33ea1f2e743a2bd9c79",
+      "proposed": "devops",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
+      "original_corroboration": "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows.",
+      "source": "Title: System Engineering Consultant Department: Duties: Job purpose: Create; maintain; and support infrastructure for customers. Responsible for the automation of the infrastructure and build processes. Act as an internal and external subject matter expert and consultant for complex infrastructure matters. Key responsibilities: Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation. Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows. Validate sizing and capacity through workload analysis and performance testing. Implement Datadog observa",
+      "day": "2026-11-30",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties focus on infrastructure automation (Terraform, Ansible), cloud/container platforms (AWS, Kubernetes, OpenShift), and CI/CD pipelines (GitLab, Argo CD) — core DevOps engineering work.",
+      "alternative": "cloud",
+      "verified_quotes": [
+        "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
+        "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-11-30"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-11-29",
-    "model": "gemini-4-hydrogen",
+    "day": "2026-11-30",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
     "names": [
-      "Ericsson",
-      "Capgemini Egypt",
-      "DXC Technology",
-      "Luxoft Egypt",
-      "Nokia",
-      "SAP",
-      "Orange Egypt",
-      "e& / Etisalat",
-      "Telecom Egypt (WE)",
-      "Paymob"
+      "Breadfast",
+      "ITWorx",
+      "Sumerge",
+      "Luciq (formerly Instabug)",
+      "Breadfast Technology",
+      "Link Development",
+      "Fawry",
+      "Siemens",
+      "Deloitte",
+      "BlackStone eIT"
     ]
   }
 }

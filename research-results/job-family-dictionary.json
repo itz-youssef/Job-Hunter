@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-11-29",
+  "version": "2026-11-30",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -258,6 +258,24 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "cross-checked"
+    },
+    {
+      "key": "00bf1bfc8170b1d576c9ad49542c4a0bc0b8deeaff4846898342cc60c53afcab",
+      "kind": "family",
+      "company": "ITWorx",
+      "title": "System Engineering Consultant",
+      "job_fingerprint": "e115619a355171ab03bd0a9fae799f12c9c9e3ac114ee33ea1f2e743a2bd9c79",
+      "family": "devops",
+      "evidence": {
+        "url": "https://careers.itworx.com/job-details/2184",
+        "quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
+        "corroboration": "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows.",
+        "checked_at": "2026-11-30"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ]
 }
