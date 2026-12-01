@@ -55,7 +55,7 @@ test('invalid links and duplicate listings are not public jobs',()=>{
 });
 test('new web app loads dedicated preference matcher and distinguishes configured status',()=>{
  assert.match(html,/secretj-job-preferences\.js/);
- assert.match(html,/memberPrefsConfigured=value\(5\)\?\.configured===true/);
+ assert.match(html,/const earlyFeed=requests\[5\]\.then\(async data=>\{[\s\S]*?const configured=data\?\.configured===true;[\s\S]*?state\.memberPrefsConfigured=configured;/);
  assert.match(fs.readFileSync('dist/assets/secretj-landing.js','utf8'),/Discover opportunities/);
  assert.match(html,/All detected opportunities/);
 });
@@ -91,7 +91,7 @@ test('search input is debounced rather than synchronously rendering the entire p
  assert.match(html,/clearTimeout\(searchTimer\);\s*searchTimer=setTimeout\(/);
  assert.match(html,/if\(!field\.isConnected \|\| field\.value!==value\)return/);
  assert.match(html,/\},440\);/);
- const handler=html.slice(html.indexOf("document.addEventListener('input',event=>{"),html.indexOf("document.addEventListener('submit',async event=>"));
+ const handler=html.slice(html.lastIndexOf("document.addEventListener('input',event=>{",html.indexOf("if(event.target.id!=='job-search')return;")),html.indexOf("document.addEventListener('submit',async event=>"));
  assert.doesNotMatch(handler,/syncFeedCount\(\);render\(\);/);
 });
 test('feed renders only a bounded number of job cards and offers load more',()=>{

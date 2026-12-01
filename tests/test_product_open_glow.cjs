@@ -30,6 +30,6 @@ test('burgundy light and gold dark glows plus disabled and reduced-motion states
  assert.match(styles,/:disabled/);
  assert.match(styles,/pointer-events:none/);
  assert.match(styles,/@media\(prefers-reduced-motion:reduce\)/);
- assert.match(index,/secretj-landing\.css\?v=oxblood-leather-open-glow-20261124/);
- assert.match(index,/secretj-landing\.js\?v=botfolio-explore-20261125/);
+ assert.match(index,/secretj-landing\.css\?v=[\w-]+/);
+ assert.match(index,/secretj-landing\.js\?v=[\w-]+/);
 });

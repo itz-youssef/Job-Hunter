@@ -37,6 +37,10 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
     assert.ok(layout.heroWidth>layout.mainWidth-110,'desktop hero must use available width '+width);
    }else assert.ok(Math.abs(layout.mainLeft)<2,'mobile workspace starts at viewport edge '+width);
    assert.equal(layout.stacked,width<=640||(width>820&&width<=1100),'editor layout breakpoint '+width);
+   const mark=page.locator('.product .mark img[src="/assets/duck-mark.svg"]');
+   await mark.waitFor({state:'visible'});
+   assert.ok(await mark.evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width<=44),'Duck mark loaded and contained '+width);
+   assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/assets/duck-mark.svg');
    assert.equal(await page.locator('#account').isVisible(),false);
    assert.equal(await page.locator('#cv-name').textContent(),'Not loaded');
    assert.equal(await page.locator('#role-state').textContent(),'No role selected');
@@ -98,6 +102,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
     await page.locator('#home .overview-feature a[href="#tailor"]').click();
     await page.locator('#tailor').waitFor({state:'visible'});
     assert.equal(await page.locator('.duck-overview-hero-art').isVisible(),false);
+    assert.ok(await mark.evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>0),'Duck mark '+theme+' '+width);
     assert.equal(await page.locator('.tailor-steps').isVisible(),theme==='dark');
     const tailor=await page.evaluate(()=>{
      const r=e=>e.getBoundingClientRect(),cards=[...document.querySelectorAll('#tailor .tailor-inputs>.panel')],steps=document.querySelector('.tailor-steps'),native=document.querySelector('.native-panel');

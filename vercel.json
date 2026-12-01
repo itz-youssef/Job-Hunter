@@ -7,6 +7,14 @@
     {
       "source": "/api/test-email",
       "destination": "/api/legacy-email?__legacy_email_route=test"
+    },
+    {
+      "source": "/api/secretj-duck",
+      "destination": "/api/legacy-email?__duck_route=tailor"
+    },
+    {
+      "source": "/api/secretj-duck-provider",
+      "destination": "/api/legacy-email?__duck_route=provider"
     }
   ]
 }

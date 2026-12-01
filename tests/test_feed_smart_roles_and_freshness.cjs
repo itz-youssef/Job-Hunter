@@ -15,10 +15,11 @@ test('job feed roles are generated from saved profile career fields, not fixed h
 });
 
 test('job badge updates on account hydration, filters, search and periodic snapshot refresh',()=>{
- assert.match(html,/state\.memberLoading\?'…'/);
+ assert.match(html,/state\.memberLoading&&!feedAccountReady\?'…':state\.watchFeedLoading&&!state\.watchFeedLoaded\?'…'/);
  assert.match(html,/String\(filterJobs\(validJobs\(\)\)\.length\)/);
  assert.match(html,/state\.memberLoading=false;/);
- assert.match(html,/syncFeedCount\(\);render\(\);/);
+ assert.match(html,/feedAccountReady=true;[\s\S]*?syncFeedCount\(\);render\(sjSilent&&wasReady&&!identityChanged\)/);
+ assert.match(html,/state\.refreshedAt=new Date\(\);\s*syncFeedCount\(\);\s*render\(sjSilent\)/);
  assert.match(html,/syncFeedCount\(\);render\(\);/);
  assert.match(html,/if\(event\.target\.id!=='job-search'\)return/);
  assert.match(html,/searchTimer=setTimeout\([\s\S]*?updateSearchResults\(\);[\s\S]*?\},440\)/);

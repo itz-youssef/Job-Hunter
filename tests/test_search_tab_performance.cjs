@@ -20,7 +20,7 @@ test('back-and-forth tab focus does not trigger immediate expensive account hydr
  assert.match(header,/if\(accountChanged\|\|force\)await loadAvatar/);
 });
 test('typing schedules work without synchronous full rerenders or sorting twice',()=>{
- const handler=home.slice(home.indexOf("document.addEventListener('input',event=>{"),
+ const handler=home.slice(home.lastIndexOf("document.addEventListener('input',event=>{",home.indexOf("if(event.target.id!=='job-search')return;")),
   home.indexOf("document.addEventListener('submit',async event=>"));
  assert.match(handler,/clearTimeout\(searchTimer\)/);
  assert.match(handler,/searchTimer=setTimeout/);
