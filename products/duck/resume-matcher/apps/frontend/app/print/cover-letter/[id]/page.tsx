@@ -6,6 +6,7 @@
  */
 
 import { API_BASE } from '@/lib/api/client';
+import { headers } from 'next/headers';
 import { translate } from '@/lib/i18n/server';
 import { resolveLocale } from '@/lib/i18n/locale';
 
@@ -38,8 +39,10 @@ interface CoverLetterData {
 }
 
 async function fetchCoverLetterData(resumeId: string): Promise<CoverLetterData> {
+  const assertion = process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? (await headers()).get('x-secretj-duck-account') : null;
   const res = await fetch(`${API_BASE}/resumes?resume_id=${encodeURIComponent(resumeId)}`, {
     cache: 'no-store',
+    ...(assertion ? { headers: { 'x-secretj-duck-account': assertion } } : {}),
   });
   if (!res.ok) {
     throw new Error(`Failed to load resume (status ${res.status}).`);
