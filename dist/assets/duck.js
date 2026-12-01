@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id), stages=['interested','applied','assessment','interview','offer','rejected','withdrawn'];
-let uid=null,saved=[],applications=[],busy=false,seq=0,initialJob=new URLSearchParams(location.search).get('job'),catalogPromise=null;
+let uid=null,saved=[],applications=[],busy=false,masterCV=null,seq=0,initialJob=new URLSearchParams(location.search).get('job'),catalogPromise=null;
 const status=(msg,error=false)=>{$('status').textContent=msg;$('status').classList.toggle('error',error);syncTailorPresentation();};
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const scope=s=>'/api/secretj-data?scope='+s;
@@ -17,7 +17,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&profileMenu.open){p
 $('duck-signout').onclick=async()=>{const btn=$('duck-signout');btn.disabled=true;try{await api('/api/secretj-auth?action=logout','POST',{});clearPrivate();try{localStorage.setItem('sj-account-change',Date.now()+':'+Math.random());}catch{}location.replace('/duck.html#home');location.reload();}catch{$('duck-account-error').textContent='Could not sign out. Please try again.';$('duck-account-error').hidden=false;btn.disabled=false;}};
 
 function syncTailorPresentation(){
- const cvReady=!!$('source').value.trim(),descriptionReady=!!$('jd').value.trim(),selected=!!$('tailor-job').value;
+ const cvReady=!!masterCV,descriptionReady=!!$('jd').value.trim(),selected=!!$('tailor-job').value;
  $('cv-preview').dataset.ready=String(cvReady);
  $('role-preview').dataset.ready=String(descriptionReady);
  const roleText=descriptionReady?'Description ready':selected?'Role selected':'No role selected';
@@ -28,8 +28,8 @@ function syncTailorPresentation(){
   if(n===current)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
  }
 }
-for(const field of ['source','jd'])$(field).addEventListener('input',syncTailorPresentation);
-function clearPrivate(){renderHeader(null);$('native-consent').checked=false;seq++;uid=null;saved=[];applications=[];$('member').hidden=true;$('source').value='';$('jd').value='';$('draft').value='';$('cv-name').textContent='Not loaded';$('draft-panel').hidden=true;$('suggestions').replaceChildren();$('ai-consent').checked=false;$('application-list').replaceChildren();$('metrics').replaceChildren();$('track-form').reset();$('tailor-job').replaceChildren(new Option('External job description',''));$('track-job').replaceChildren(new Option('Add manually',''));$('print-cv').textContent='';$('job-link').removeAttribute('href');$('job-link').hidden=true;$('account').textContent='Sign in';$('account').href='/account.html?mode=login&after=duck';syncTailorPresentation();}
+$('jd').addEventListener('input',syncTailorPresentation);
+function clearPrivate(){renderHeader(null);$('native-consent').checked=false;seq++;uid=null;saved=[];applications=[];$('member').hidden=true;masterCV=null;$('jd').value='';$('cv-name').textContent='Not loaded';$('cv-file-details').textContent='';try{sessionStorage.removeItem('secretj_duck_handoff');sessionStorage.removeItem('secretj_duck_active_owner');}catch{}$('application-list').replaceChildren();$('metrics').replaceChildren();$('track-form').reset();$('tailor-job').replaceChildren(new Option('External job description',''));$('track-job').replaceChildren(new Option('Add manually',''));$('job-link').removeAttribute('href');$('job-link').hidden=true;$('account').textContent='Sign in';$('account').href='/account.html?mode=login&after=duck';syncTailorPresentation();}
 async function verify(expected=uid){const d=await api('/api/secretj-auth?action=session');if(!expected||uid!==expected||d.user?.id!==expected){clearPrivate();$('guest').hidden=false;throw Error('Account changed. Sign in again.');}return expected;}
 async function task(fn){if(busy)return;busy=true;const buttons=[...document.querySelectorAll('#member button')];buttons.forEach(b=>b.disabled=true);try{await fn();}catch(e){status(e.message||'Request failed.',true);}finally{busy=false;buttons.forEach(b=>b.disabled=false);}}
 function route(){const requested=location.hash.slice(1),view=['home','tailor','applications'].includes(requested)?requested:'home';document.body.dataset.view=view;for(const x of ['home','tailor','applications'])$(x).hidden=x!==view;for(const a of document.querySelectorAll('aside nav a[href^="#"]')){if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
@@ -49,24 +49,38 @@ function https(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.us
 async function selectJob(){const key=$('tailor-job').value,row=job(key),id=uid,token=++seq;const link=$('job-link');link.hidden=true;link.removeAttribute('href');$('jd').value='';syncTailorPresentation();if(!row)return;const j=row.job_snapshot||{},url=https(j.url);if(url){link.href=url;link.hidden=false;}status('Checking the published job description…');try{if(!catalogPromise)catalogPromise=fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>null);const catalog=await catalogPromise;if(uid!==id||seq!==token||$('tailor-job').value!==key)return;const jobs=catalog?.jobs||catalog?.job_feed||[];const found=Array.isArray(jobs)?jobs.find(x=>String(x.id||x.job_id||x.url||'').toLowerCase()===key.toLowerCase()||(url&&https(x.apply_url||x.url||x.link)===url)):null;const desc=found?.description||found?.summary||found?.details;if(typeof desc==='string'&&desc.trim()&&!$('jd').value){$('jd').value=desc.replace(/<[^>]*>/g,' ').trim().slice(0,12000);}status($('jd').value?'Job description loaded. Review it before tailoring.':'Paste the full job description from the official posting.');}catch{if(uid===id&&seq===token)status('Paste the job description manually.');}}
 $('tailor-job').onchange=selectJob;
 
-$('native-builder').onclick=()=>task(async()=>{
- const id=await verify();if(!$('native-consent').checked)throw Error('Confirm AI processing first.');
- status('Checking original CV builder…');
- const health=await fetch('/duck/matcher/api/v1/health',{credentials:'same-origin',cache:'no-store'});
- let readiness=null;try{readiness=await health.json();}catch{}if(!health.ok||readiness?.status!=='healthy')throw Error('Original Resume Matcher runtime is not available yet. Your saved CV is unchanged.');
- const d=await api(scope('cv'));if(!d.found||!d.file)throw Error('No saved master CV. Upload it in CV Holder first.');
- const f=d.file,bytes=Uint8Array.from(atob(f.base64),x=>x.charCodeAt(0));const form=new FormData();form.append('file',new Blob([bytes],{type:f.mime_type}),f.original_name);
- await verify(id);status('Importing master CV…');
- const r=await fetch('/duck/matcher/api/v1/resumes/upload',{method:'POST',credentials:'same-origin',cache:'no-store',body:form});let result;try{result=await r.json();}catch{throw Error('CV builder is unavailable.');}
- if(!r.ok||result.processing_status!=='ready'||typeof result.resume_id!=='string')throw Error('Original Resume Matcher could not import this CV.');
- await verify(id);sessionStorage.setItem('secretj_duck_handoff',JSON.stringify({resumeId:result.resume_id,description:$('jd').value.trim(),owner:id}));location.assign('/duck/matcher/tailor');
+$('load-cv').onclick=()=>task(async()=>{
+ const id=await verify();masterCV=null;$('cv-name').textContent='Not loaded';$('cv-file-details').textContent='';syncTailorPresentation();
+ status('Loading your master CV…');const d=await api(scope('cv'));await verify(id);
+ const f=d.file;if(!d.found||!f||!f.base64||!f.original_name||!['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(f.mime_type))throw Error('Upload a valid PDF or DOCX in CV Holder first.');
+ masterCV={owner:id,name:f.original_name,mime:f.mime_type,base64:f.base64};
+ $('cv-name').textContent=f.original_name;$('cv-file-details').textContent=(f.mime_type==='application/pdf'?'PDF':'DOCX')+' · Master CV ready. The original file will be preserved.';
+ status('Master CV loaded.');
 });
-
-$('load-cv').onclick=()=>task(async()=>{const id=await verify();status('Reading your saved CV…');const data=await api(scope('cv'));if(!data.found||!data.file)throw Error('No CV saved. Upload one in CV Holder.');const f=data.file,bytes=Uint8Array.from(atob(f.base64),x=>x.charCodeAt(0));const text=await window.SecretJCVParser.extractText(new File([bytes],f.original_name,{type:f.mime_type}));await verify(id);if(!text.trim()||text.length>18000)throw Error('CV text is empty or too long.');$('source').value=text;$('cv-name').textContent=f.original_name;$('draft-panel').hidden=true;status('Master CV loaded. Review the extracted text.');});
-$('tailor-run').onclick=()=>task(async()=>{await verify();const result=DuckEngine.tailor($('source').value,$('jd').value);$('draft').value=result.text;$('match-summary').textContent=result.reordered+' bullet positions changed · '+result.matching.length+' shared job terms. This is a keyword indicator, not an ATS score.';$('draft-panel').hidden=false;$('suggestions').replaceChildren();$('ai-consent').checked=false;status(result.reordered?'Draft ready. Review before exporting.':'No safe bullet reordering found. Edit the draft or request AI suggestions.');});
-$('ai-run').onclick=()=>task(async()=>{const id=await verify();if(!$('ai-consent').checked)throw Error('Confirm AI data sharing first.');const before=$('draft').value,lines=before.split('\n');const input=lines.flatMap((text,index)=>DuckEngine.isBullet(text)?[{index,text}]:[]).slice(0,60);if(!input.length)throw Error('No recognized bullet points. Use bullet markers before each editable line.');status('Requesting AI suggestions…');const data=await api('/api/secretj-duck','POST',{expected_user_id:id,consent:true,bullets:input,description:$('jd').value});await verify(id);if($('draft').value!==before)throw Error('Draft changed. Generate suggestions again.');const output=DuckEngine.validateSuggestions(lines,data.suggestions);const container=$('suggestions');container.replaceChildren();for(const s of output){const item=node('div',undefined,'suggestion'),accept=node('button','Apply suggestion','btn');accept.type='button';item.append(node('strong','Suggested wording'),node('p','Before: '+s.original),node('p','After: '+s.text),accept);accept.onclick=()=>{const current=$('draft').value.split('\n');if(current[s.index]!==s.original){status('Draft changed. Generate suggestions again.',true);return;}current[s.index]=s.text;$('draft').value=current.join('\n');accept.disabled=true;accept.textContent='Applied';};container.append(item);}status(output.length?'Review every proposed change before applying.':'No safe suggestions returned.');});
-$('export').onclick=()=>task(async()=>{await verify();if(!$('draft').value.trim())throw Error('Draft is empty.');$('print-cv').textContent=$('draft').value;window.addEventListener('afterprint',()=>{$('print-cv').textContent='';},{once:true});window.print();});
-$('download').onclick=()=>task(async()=>{await verify();if(!$('draft').value.trim())throw Error('Draft is empty.');const url=URL.createObjectURL(new Blob([$('draft').value],{type:'text/plain;charset=utf-8'}));const a=node('a');a.href=url;a.download='tailored-cv.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('native-builder').onclick=()=>task(async()=>{
+ const id=await verify(),cv=masterCV,description=$('jd').value.trim();
+ if(!cv||cv.owner!==id)throw Error('Load your master CV first.');
+ if(description.length<50||description.length>12000)throw Error('Paste a complete job description (50–12,000 characters).');
+ if(!$('native-consent').checked)throw Error('Confirm AI processing first.');
+ const fields=[$('jd'),$('tailor-job'),$('native-consent')];fields.forEach(x=>x.disabled=true);
+ try{
+  try{sessionStorage.removeItem('secretj_duck_handoff');}catch{throw Error('Enable session storage to use the CV editor.');}
+  status('Checking CV generation service…');
+  const health=await fetch('/duck/matcher/api/v1/health',{credentials:'same-origin',cache:'no-store'});
+  let readiness=null;try{readiness=await health.json();}catch{}
+  if(!health.ok||readiness?.status!=='healthy')throw Error('CV generation is temporarily unavailable. Your master CV is unchanged.');
+  await verify(id);
+  const bytes=Uint8Array.from(atob(cv.base64),x=>x.charCodeAt(0)),form=new FormData();
+  form.append('file',new Blob([bytes],{type:cv.mime}),cv.name);
+  status('Preparing your CV for the target role…');
+  const r=await fetch('/duck/matcher/api/v1/resumes/upload',{method:'POST',credentials:'same-origin',cache:'no-store',body:form});
+  let result;try{result=await r.json();}catch{throw Error('CV generation is temporarily unavailable.');}
+  if(!r.ok||result.processing_status!=='ready'||typeof result.resume_id!=='string')throw Error('Your CV could not be prepared. Check that the PDF or DOCX has selectable text and try again.');
+  await verify(id);
+  sessionStorage.setItem('secretj_duck_handoff',JSON.stringify({resumeId:result.resume_id,description,owner:id,autoGenerate:true}));
+  status('Generating your tailored CV…');location.assign('/duck/matcher/tailor');
+ }finally{fields.forEach(x=>x.disabled=false);}
+});
 window.addEventListener('hashchange',route);window.addEventListener('storage',e=>{if(e.key==='sj-account-change'){clearPrivate();location.reload();}if(e.key==='jh-theme')try{theme();}catch{}});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid)verify().catch(()=>{});});
 async function init(){route();try{const d=await api('/api/secretj-auth?action=session');if(!d.user){$('guest').hidden=false;status('Sign in to open your workspace.');return;}uid=d.user.id;const id=uid;renderHeader(d.user);void loadHeaderAvatar();await Promise.all([loadSaved(id),loadApplications(id)]);if(uid!==id)return;$('member').hidden=false;$('guest').hidden=true;status('');if(initialJob&&job(initialJob)){if(location.hash==='#applications'){$('track-job').value=initialJob;$('track-job').onchange();}else{$('tailor-job').value=initialJob;await selectJob();}}}catch(e){clearPrivate();$('guest').hidden=false;status(e.message,true);}}init();
 })();
