@@ -9,9 +9,14 @@ function fixture({unsigned=401,shared=false,vercelStatus=200}={}){
   calls.push({url:u,method,body});
   const response=(data,status=200)=>new Response(JSON.stringify(data),{status});
   if(u.hostname==='duck-fixture.code.run'){
+   if(opts.headers?.['x-secretj-duck-account']){
+    assert.match(opts.headers['x-secretj-duck-account'],/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/);
+    return response({data:[]});
+   }
    assert.equal(opts.headers,undefined);
    return u.pathname.endsWith('/health')?response({status:'healthy'}):response({},unsigned);
   }
+  if(u.hostname==='jobhunter-youssef.yoyoyasso19.workers.dev')return response({},401);
   if(u.hostname==='api.vercel.com'){
    assert.equal(u.searchParams.get('teamId'),'team_kKgm3sH2SX2V8jGQhu8j8qCs');
    assert.equal(opts.headers.Authorization,'Bearer '+env.VERCEL_TOKEN);
