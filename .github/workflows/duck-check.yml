@@ -2,12 +2,14 @@ name: Duck workspace checks
 on:
   pull_request:
     paths:
-      - 'dist/**'
+      - 'dist/duck.html'
+      - 'dist/assets/duck*.js'
+      - 'dist/assets/duck.css'
       - 'api/secretj-duck.js'
       - 'api/secretj-data.js'
       - 'lib/secretj/duck-prompt.js'
       - 'tests/test_duck.cjs'
-      - 'tests/duck-browser.cjs'
+      - 'scripts/duck-browser.cjs'
       - '.github/workflows/duck-check.yml'
 permissions:
   contents: read
@@ -23,4 +25,4 @@ jobs:
       - run: node --test tests/test_duck.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: node tests/duck-browser.cjs
+      - run: node scripts/duck-browser.cjs
