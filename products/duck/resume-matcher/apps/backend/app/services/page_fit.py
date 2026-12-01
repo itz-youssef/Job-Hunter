@@ -14,6 +14,7 @@ from pdfminer.pdfpage import PDFPage
 from app.ai_budget import AIOperationDeadlineExceeded
 from app.config import settings
 from app.pdf import PRINT_ERROR_SELECTOR, render_resume_pdf
+from app.secretj_context import scoped_key
 from app.schemas.models import PageFitSettings
 from app.services.bullet_selector import PageMeasureError
 
@@ -43,17 +44,17 @@ class RenderDraftStore:
 
     def put(self, data: dict[str, Any]) -> str:
         token = uuid4().hex
-        self._items[token] = (self._clock() + self._ttl, data)
+        self._items[scoped_key(token)] = (self._clock() + self._ttl, data)
         self._evict()
         return token
 
     def get(self, token: str) -> dict[str, Any] | None:
         self._evict()
-        item = self._items.get(token)
+        item = self._items.get(scoped_key(token))
         return item[1] if item else None
 
     def discard(self, token: str) -> None:
-        self._items.pop(token, None)
+        self._items.pop(scoped_key(token), None)
 
 
 render_drafts = RenderDraftStore()
