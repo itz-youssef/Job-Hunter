@@ -1,9 +1,26 @@
 """Keep upstream parsing, tailoring and retry logic; route completion calls
 through Secret J's existing Groq key and shared atomic provider ledger."""
 import os
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 import httpx
 from app.secretj_context import require_account, sign_assertion
+
+class GatewayBadRequest(ValueError):
+    """A rejected completion request, without exposing upstream payloads."""
+
+
+def gateway_response(data):
+    """Minimal OpenAI completion envelope used by the upstream extractors.
+
+    The existing extractors support dictionaries for choices and messages.
+    Keep the full choice dictionaries (including finish reason and reasoning
+    fields); no text, token counts or structured output is rewritten.
+    """
+    if not isinstance(data, dict) or not isinstance(data.get("choices"), list) or not data["choices"]:
+        raise ValueError("Secret J AI gateway returned an invalid completion")
+    return SimpleNamespace(**data)
+
 
 async def complete_via_secretj(**kwargs):
     origin = os.getenv("SECRETJ_DUCK_PROVIDER_ORIGIN", "")
@@ -22,7 +39,8 @@ async def complete_via_secretj(**kwargs):
     timeout = min(90, float(timeout)) if isinstance(timeout, (int, float)) else 90
     async with httpx.AsyncClient(timeout=max(1, timeout), trust_env=False, follow_redirects=False) as client:
         response = await client.post(origin.rstrip("/") + "/api/secretj-duck-provider", json=payload, headers={"x-secretj-duck-llm": token})
+        if response.status_code == 400:
+            raise GatewayBadRequest("Secret J shared AI request rejected (400)")
         if response.status_code != 200:
             raise ValueError("Secret J shared AI capacity unavailable (" + str(response.status_code) + ")")
-        from litellm import ModelResponse
-        return ModelResponse(**response.json())
+        return gateway_response(response.json())

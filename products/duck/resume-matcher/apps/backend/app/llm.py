@@ -28,6 +28,7 @@ from app.config import (
 from app.crypto import keyed_digest
 from app.host_guard import LOOPBACK_HOSTS
 from app.redaction import redact_credentials
+from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
 
 if TYPE_CHECKING:
     from litellm import Router
@@ -76,6 +77,19 @@ def __getattr__(name: str) -> Any:
 #: The user's coding agent does the AI work through the CLI or MCP tools; the
 #: app itself makes no model calls.
 AGENT_PROVIDER = "agent"
+
+# The integrated gateway already pins GPT-OSS 120B and enforces a 32768-token
+# cap. Do not load the multi-provider registry merely to query these fixed
+# capabilities: the production container has a 512 MiB memory limit.
+def _secretj_fixed_model(model_name: str) -> bool:
+    return SECRETJ_TENANT_MODE and model_name == "groq/openai/gpt-oss-120b"
+
+
+def _bad_request_type():
+    if SECRETJ_TENANT_MODE:
+        from app.secretj_provider import GatewayBadRequest
+        return GatewayBadRequest
+    return _litellm().BadRequestError
 
 
 class AgentModeError(RuntimeError):
@@ -498,7 +512,7 @@ async def _route_acompletion(config: LLMConfig, transport: Any, **kwargs: Any) -
         return await chatgpt_acompletion(config.model, **kwargs)
     try:
         return await transport.acompletion(**kwargs)
-    except _litellm().BadRequestError as e:
+    except _bad_request_type() as e:
         if "max_tokens" not in kwargs or not _is_max_tokens_unsupported(e):
             raise
         logging.warning(
@@ -1236,7 +1250,7 @@ async def check_llm_health(
             kwargs["api_version"] = api_version
         _apply_reasoning_effort(config, kwargs, config.reasoning_effort, 64)
 
-        response = await _route_acompletion(config, _litellm(), **kwargs)
+        response = await _route_acompletion(config, None if SECRETJ_TENANT_MODE else _litellm(), **kwargs)
         content = _extract_choice_text(response.choices[0])
         if not content:
             # LLM-003: Empty response (even after reasoning_content / thinking
@@ -1396,6 +1410,8 @@ def _supports_json_mode(model_name: str) -> bool:
     Args:
         model_name: LiteLLM-formatted model name (from get_model_name).
     """
+    if _secretj_fixed_model(model_name):
+        return True
     # Ollama supports JSON mode natively via format="json" even when
     # models aren't in LiteLLM's registry (custom, quantized, etc.)
     if model_name.startswith(("ollama/", "ollama_chat/")):
@@ -1470,6 +1486,8 @@ def get_safe_max_tokens(
         Safe token count, clamped correctly and always >= 1.
     """
     safe_requested = max(1, requested)
+    if _secretj_fixed_model(model_name):
+        return min(safe_requested, 32768)
 
     try:
         info = _litellm().get_model_info(model=model_name)
@@ -1585,7 +1603,7 @@ def _supports_temperature(
     Returns:
         True if the model supports the given temperature, False otherwise.
     """
-    if temperature is None:
+    if temperature is None or _secretj_fixed_model(model_name):
         return True
 
     # Ollama models are often not in LiteLLM's registry (custom/local),
@@ -2043,7 +2061,7 @@ async def complete_json(
                 continue
             raise
 
-        except _litellm().BadRequestError as e:
+        except _bad_request_type() as e:
             # JSON-012b: some OpenAI-compatible servers (e.g. LM Studio) report
             # response_format support via the registry but reject
             # {"type": "json_object"} with a 400 (issue #857). The Router does
