@@ -79,7 +79,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await summary.click();await dropdown.waitFor({state:'visible'});
    assert.ok(await dropdown.locator('a').first().isVisible());
    assert.equal(await dropdown.locator('#duck-admin-link').isVisible(),false,'member admin link stays hidden');
-   assert.deepEqual(await dropdown.locator('a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/duck.html','/account.html?view=preferences']);
+   assert.deepEqual(await dropdown.locator('a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/account.html?view=preferences']);
    await page.mouse.move(1,1);
    assert.equal(await dropdown.isVisible(),true,'pointer leave must not close '+width);
    await summary.click();assert.equal(await dropdown.isVisible(),false);

@@ -36,3 +36,10 @@ test('product navigation is CSS-hover powered without requiring desktop clicks',
  assert.doesNotMatch(landing,/<summary>Our Products/);
  assert.match(home,/productsTrigger && matchMedia/);
 });
+
+test('Duck is absent from account dropdowns while product navigation remains',()=>{
+ const menus=[[landing,'class="sj-land-dropdown sj-land-profile-dropdown"'],[home,'class="sj-account-menu"'],[account,'class="profile-dropdown"'],[fs.readFileSync('dist/duck.html','utf8'),'class="duck-account-dropdown"'],[fs.readFileSync('dist/botfolio.html','utf8'),'class="bf-account-dropdown"']];
+ for(const [source,marker] of menus){const start=source.indexOf(marker);assert.ok(start>=0,marker);const end=source.indexOf('</details>',start);assert.ok(end>start,marker);const menu=source.slice(start,end);assert.doesNotMatch(menu,/href="\/duck\.html(?:[#?][^"]*)?"/,marker);assert.match(menu,/view=saved/);assert.match(menu,/view=preferences/);}
+ assert.match(landing,/href="\/duck\.html#home"/);
+ assert.match(home,/class="duck-nav-link" href="\/duck\.html"/);
+});
