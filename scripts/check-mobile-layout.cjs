@@ -44,7 +44,7 @@ for(const width of [320,375,760,768,899,900,1024,1440,1920,2560]){
    return {wrapper:r(wrapper).width,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,widths,heights,order:cards.map(c=>c.querySelector('h3').textContent.trim()),contained:cards.every(c=>r(c).left>=0&&r(c).right<=innerWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+1};
   });
   const expected=width>=900?3:width>760?2:1;
-  if(Math.abs(geometry.wrapper-Math.min(1520,width))>1||geometry.columns!==expected||geometry.widths.length!==3||Math.max(...geometry.widths)-Math.min(...geometry.widths)>1||Math.max(...geometry.heights)-Math.min(...geometry.heights)>1||geometry.order.join('|')!=='Job Hunter ↗|Botfolio ✦|Duck'||!geometry.contained||geometry.overflow)failures.push({home_product_dimensions:width,theme,...geometry});
+  if(Math.abs(geometry.wrapper-Math.min(1520,width))>1||geometry.columns!==expected||geometry.widths.length!==3||Math.max(...geometry.widths)-Math.min(...geometry.widths)>1||Math.max(...geometry.heights)-Math.min(...geometry.heights)>1||geometry.order.join('|')!=='Job Hunter|Botfolio|Duck'||!geometry.contained||geometry.overflow)failures.push({home_product_dimensions:width,theme,...geometry});
  }
 }
 // Verify the brand never turns into an inverse-color tile on real browsers.
