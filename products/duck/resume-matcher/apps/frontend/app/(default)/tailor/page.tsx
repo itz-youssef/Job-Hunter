@@ -79,6 +79,7 @@ export default function TailorPage() {
       if (!raw) return;
       sessionStorage.removeItem('secretj_duck_handoff');
       const value = JSON.parse(raw);
+      if (value.owner !== sessionStorage.getItem('secretj_duck_active_owner')) return;
       if (typeof value.description === 'string') setJobDescription(value.description);
       if (typeof value.resumeId === 'string') duckMasterId.current = value.resumeId;
     } catch { /* default original workflow remains available */ }
