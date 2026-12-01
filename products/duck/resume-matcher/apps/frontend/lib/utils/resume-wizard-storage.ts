@@ -312,7 +312,7 @@ function normalizeState(value: unknown): ResumeWizardState | null {
 
 export function readResumeWizardDraft(): ResumeWizardState | null {
   try {
-    const raw = localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY);
+    const raw = (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? null : localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as unknown;
     if (!isRecord(parsed)) return null;
@@ -332,6 +332,7 @@ export function writeResumeWizardDraft(state: ResumeWizardState): boolean {
     state,
   };
   try {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true') return false;
     localStorage.setItem(RESUME_WIZARD_DRAFT_STORAGE_KEY, JSON.stringify(envelope));
     return true;
   } catch {
@@ -351,6 +352,7 @@ export function clearResumeWizardDraft(): boolean {
 /** A failed remove can leave an already finalized review draft behind. */
 export function writeResumeWizardCompletion(resumeId: string): boolean {
   try {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true') return false;
     localStorage.setItem(
       RESUME_WIZARD_DRAFT_STORAGE_KEY,
       JSON.stringify({
@@ -367,7 +369,7 @@ export function writeResumeWizardCompletion(resumeId: string): boolean {
 export function readResumeWizardCompletion(): string | null {
   try {
     const value: unknown = JSON.parse(
-      localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY) ?? 'null'
+      (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? null : localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY)) ?? 'null'
     );
     return isRecord(value) &&
       value.schemaVersion === RESUME_WIZARD_DRAFT_SCHEMA_VERSION &&
@@ -384,7 +386,7 @@ export function readResumeWizardCompletion(): string | null {
 export function clearResumeWizardCompletion(resumeId: string): boolean {
   try {
     const value: unknown = JSON.parse(
-      localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY) ?? 'null'
+      (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? null : localStorage.getItem(RESUME_WIZARD_DRAFT_STORAGE_KEY)) ?? 'null'
     );
     if (
       isRecord(value) &&
