@@ -1,0 +1,26 @@
+name: Duck workspace checks
+on:
+  pull_request:
+    paths:
+      - 'dist/**'
+      - 'api/secretj-duck.js'
+      - 'api/secretj-data.js'
+      - 'lib/secretj/duck-prompt.js'
+      - 'tests/test_duck.cjs'
+      - 'tests/duck-browser.cjs'
+      - '.github/workflows/duck-check.yml'
+permissions:
+  contents: read
+jobs:
+  duck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/test_duck.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/duck-browser.cjs
