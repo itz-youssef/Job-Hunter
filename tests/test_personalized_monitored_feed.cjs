@@ -84,7 +84,7 @@ test('feed pagination remains deterministic and rejects invalid offsets',async()
 });
 test('website personal feed is sourced exclusively from the watch feed, with global catalog review and search',()=>{
  const html=fs.readFileSync('dist/index.html','utf8');
- assert.match(html,/loadMatchingFeed\(userId,sequence\)/);
+ assert.match(html,/loadMatchingFeed\(userId,sequence,sjSilent\)/);
  assert.match(html,/\/api\/secretj-native-status\?action=feed&offset=/);
  assert.match(html,/return state\.watchFeedLoaded\?state\.watchFeed\.filter\(publicJob\):\[\]/);
  assert.match(html,/if\(state\.reviewExcluded\|\|String\(state\.query\|\|''\)\.trim\(\)\|\|/);

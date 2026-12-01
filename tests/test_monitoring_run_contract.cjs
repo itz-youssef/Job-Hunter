@@ -32,7 +32,7 @@ test('hosted dashboard fetches real independent workflow runs without a browser 
 
 test('actual run parsing ignores skipped fallback events and non-main branches', () => {
   const start = inlineJS.indexOf('  // Narrow queries avoid losing infrequent core runs');
-  const end = inlineJS.indexOf('  async function refresh(silent=false)', start);
+  const end = inlineJS.indexOf('  async function refresh(silent=false,sjSilent=false)', start);
   assert(start >= 0 && end > start);
   const ctx = {};
   vm.createContext(ctx);

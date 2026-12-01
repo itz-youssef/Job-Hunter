@@ -21,12 +21,12 @@ test('model functions are absent from compatibility gate',()=>{
 });
 test('both monitoring paths qualify without AI before storing or sending',()=>{
  const code=fs.readFileSync('lib/secretj/native-preference-monitor.js','utf8');
- assert.match(code,/await qualifyJobs\(selected,latest\[0\],env,fetchImpl\)/);
- assert.match(code,/await qualifyJobs\(selected,user\)/);
- assert.match(code,/await reservePeriodic\(users,result\.jobs,env\)/);
+ assert.match(code,/await qualifyJobs\(selected,latest\[0\],env,fetchImpl,current\.factsByJob\)/);
+ assert.match(code,/await qualifyJobs\(selected,user,env,undefined,factsByJob\)/);
+ assert.match(code,/await reservePeriodic\(users,result\.jobs,env,prepared\?\.factsByJob\)/);
  assert.match(code,/payload=watchPayload\(sig,verified\.accepted\)/);
  assert.match(code,/const row=\{user_id:user\.id,signature:sig,preference_time:user\.preferences_updated_at\|\|null,jobs:payload\}/);
- assert.match(code,/if\(payload===undefined\)\{[\s\S]*?verified=await qualifyJobs\(selected,user\);[\s\S]*?payload=watchPayload\(sig,verified\.accepted\)/);
+ assert.match(code,/if\(payload===undefined\)\{[\s\S]*?verified=await qualifyJobs\(selected,user,env,undefined,factsByJob\);[\s\S]*?payload=watchPayload\(sig,verified\.accepted\)/);
  assert.match(code,/qualification_status'='accepted'/);
  assert.doesNotMatch(code,/qualification\.aiReview\(/);
  assert.doesNotMatch(code,/sj_ai_qualification_cache/);

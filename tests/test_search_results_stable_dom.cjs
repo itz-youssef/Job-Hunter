@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('dist/index.html','utf8');
 test('search keeps mounted input and filter controls while updating only results',()=>{
- const start=html.indexOf("document.addEventListener('input',event=>{");
+ const start=html.lastIndexOf("document.addEventListener('input',event=>{",html.indexOf("if(event.target.id!=='job-search')return;"));
  const end=html.indexOf("document.addEventListener('submit',async event=>",start);
  const handler=html.slice(start,end);
  assert.match(handler,/state\.query=value/);
