@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import __version__
 from app.ai_budget import operation_error_content
 from app.config import settings
+from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
 from app.database import DatabaseBusyError, db
 from app.host_guard import HostGuardMiddleware
 from app.pdf import close_pdf_renderer
@@ -51,6 +52,16 @@ _configure_application_logging()
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Application lifespan manager."""
+    if SECRETJ_TENANT_MODE:
+        from app.secretj_context import signing_secret
+        signing_secret()
+        if not settings.database_url or settings.database_schema != "duck_integration":
+            raise RuntimeError("Dedicated Duck PostgreSQL storage must be configured")
+        # The upstream standalone migrations, key store and global queue are
+        # deliberately not run against an account-independent database.
+        yield
+        await close_pdf_renderer()
+        return
     # Startup
     settings.data_dir.mkdir(parents=True, exist_ok=True)
     if settings.database_url:
@@ -144,6 +155,10 @@ app.add_middleware(
 )
 # Added last so it runs first: reject requests for hosts this app does not serve.
 app.add_middleware(HostGuardMiddleware, allowed_hosts=settings.effective_allowed_hosts)
+
+if SECRETJ_TENANT_MODE:
+    from app.secretj_middleware import SecretJAccountMiddleware
+    app.add_middleware(SecretJAccountMiddleware)
 
 # Include routers
 app.include_router(health_router, prefix="/api/v1")
