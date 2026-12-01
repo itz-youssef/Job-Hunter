@@ -15,7 +15,7 @@ function config(env){
  if(!['true','false'].includes(env.DUCK_ADMIN_PILOT))throw Error('Invalid admin pilot setting');
  return Object.freeze({SECRETJ_DUCK_RUNTIME_ORIGIN:origin.origin,SECRETJ_DUCK_SIGNING_SECRET:env.SECRETJ_DUCK_SIGNING_SECRET,SECRETJ_DUCK_ORIGINAL_ENABLED:env.DUCK_ADMIN_PILOT,SECRETJ_DUCK_MEMBER_ENABLED:'false'});
 }
-async function sync(env,request=fetch,report=console.log){
+async function sync(env,request=fetch,report=console.log,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
  const values=config(env);
  const cfBase='https://api.cloudflare.com/client/v4/accounts/'+env.CLOUDFLARE_ACCOUNT_ID+'/workers/scripts/'+WORKER;
  const vercelBase='https://api.vercel.com/v10/projects/'+VERCEL_PROJECT+'/env';
@@ -67,18 +67,48 @@ async function sync(env,request=fetch,report=console.log){
  }
  const after=await vercel('GET',{decrypt:'false'});
  if(!Array.isArray(after.envs)||KEYS.some(key=>!after.envs.some(v=>v.key===key&&['sensitive','secret'].includes(v.type)&&v.target?.length===1&&v.target[0]==='production')))throw Error('Vercel production secret metadata verification failed');
- // Bulk merge patch is restricted to our allowlist; other Worker bindings survive.
- const payload={secrets:Object.fromEntries(KEYS.map(name=>[name,{name,type:'secret_text',text:values[name]}]))};
- const changed=await cf('PATCH','/secrets-bulk',payload);
- if(changed.success!==true)throw Error('Cloudflare secret synchronization failed');
+ // Use the single-secret deploy API (the same endpoint used by
+ // wrangler secret put). Unlike a metadata-only check, require the
+ // serving Worker to observe the new bindings before declaring success.
+ // Disable public member access first; enable the admin pilot last.
+ const order=['SECRETJ_DUCK_MEMBER_ENABLED','SECRETJ_DUCK_RUNTIME_ORIGIN','SECRETJ_DUCK_SIGNING_SECRET','SECRETJ_DUCK_ORIGINAL_ENABLED'];
+ for(const name of order){
+  const changed=await cf('PUT','/secrets',{name,type:'secret_text',text:values[name]});
+  if(changed.success!==true)throw Error('Cloudflare secret deployment failed: '+name);
+  report(name+': Cloudflare secret installed');
+ }
  const verified=await cf('GET','/secrets');
  if(verified.success!==true||!Array.isArray(verified.result)||KEYS.some(key=>!verified.result.some(v=>v.name===key&&v.type==='secret_text')))throw Error('Cloudflare secret metadata verification failed');
- if(values.SECRETJ_DUCK_ORIGINAL_ENABLED==='true'){
-  const site='https://jobhunter-youssef.yoyoyasso19.workers.dev';
-  let result;try{result=await request(site+'/duck/matcher/api/v1/health',{signal:AbortSignal.timeout(20000),redirect:'error'});}catch{throw Error('Website pilot verification unavailable');}
-  if(result.status!==401)throw Error('Website pilot auth check HTTP '+result.status);
-  report('Cloudflare pilot rejects unsigned website access.');
+ const site='https://jobhunter-youssef.yoyoyasso19.workers.dev';
+ const expected=values.SECRETJ_DUCK_ORIGINAL_ENABLED==='true'?401:503;
+ let last='no response';
+ for(let attempt=0;attempt<7;attempt++){
+  if(attempt)await wait(10000);
+  let response;
+  try{
+   const url=new URL(site+'/duck/matcher/api/v1/health');
+   url.searchParams.set('_sync_check',String(attempt)+'-'+Date.now());
+   response=await request(url,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(10000),redirect:'error'});
+  }catch{last='network/redirect/timeout';report('Website propagation attempt '+(attempt+1)+': '+last);continue;}
+  let reason='unclassified response';
+  try{
+   const body=await response.json();
+   if(body.error==='Original CV builder is not released yet.')reason='pilot flag not active';
+   else if(body.error==='Duck runtime unavailable')reason='runtime origin or configuration unavailable';
+   else if(body.error==='Sign in to continue')reason='authentication required';
+  }catch{reason='non-JSON response';}
+  last='HTTP '+response.status+' ('+reason+')';
+  report('Website propagation attempt '+(attempt+1)+': '+last);
+  if(response.status===expected&&reason===(expected===401?'authentication required':'pilot flag not active')){
+   report('Live Cloudflare pilot state verified; anonymous access remains blocked.');
+   break;
+  }
+  // Never treat an unexpected successful or unauthorized disclosure as propagation.
+  if(response.status>=200&&response.status<300)throw Error('Website exposed unexpected anonymous success; do not release Duck');
+  if(attempt===6)throw Error('Live website pilot verification failed: '+last);
  }
+ // Also fail if the last attempt was a network error.
+ if(last!=='HTTP '+expected+' ('+(expected===401?'authentication required':'pilot flag not active')+')')throw Error('Live website pilot verification failed: '+last);
  report('Duck configuration synchronized. Members remain disabled; Vercel requires a new production deployment.');
 }
 if(require.main===module)sync(process.env).catch(e=>{console.error('::error::'+String(e.message).replace(/[\r\n]/g,' '));process.exitCode=1;});
