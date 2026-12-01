@@ -296,57 +296,57 @@
     }
   ],
   "usage": {
-    "month": "2026-11",
-    "search": 86,
-    "day": "2026-11-30",
-    "model": 19,
+    "month": "2026-12",
+    "search": 10,
+    "day": "2026-12-01",
+    "model": 17,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1796026667716
-      },
-      "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
-        "day_count": 7,
-        "provider_count": 7,
-        "last_at": 1796026860207
-      },
-      "gemini-3.5-flash-lite": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
-        "day_count": 14,
-        "provider_count": 14,
-        "last_at": 1796026820704
-      },
-      "gemini-3.8-flash": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796026671538
+        "last_at": 1796112976905
+      },
+      "nvidia/nemotron-3-ultra-550b-a55b:free": {
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
+        "day_count": 9,
+        "provider_count": 9,
+        "last_at": 1796113223365
+      },
+      "gemini-3.5-flash-lite": {
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
+        "day_count": 14,
+        "provider_count": 14,
+        "last_at": 1796113222371
+      },
+      "gemini-3.8-flash": {
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796113066908
       },
       "gemini-3.6-flash": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1796026845866
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
+        "day_count": 6,
+        "provider_count": 6,
+        "last_at": 1796113229987
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
         "day_count": 0,
         "provider_count": 0,
         "last_at": 1795949910762
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-11-30",
-        "provider_day": "2026-11-30",
+        "day": "2026-12-01",
+        "provider_day": "2026-12-01",
         "day_count": 0,
         "provider_count": 0,
         "last_at": 1795940696807
@@ -358,36 +358,15 @@
       "provider_day": "2026-11-25",
       "count": 14
     },
-    "groq_token_reservations": [
-      {
-        "at": 1795940501320,
-        "tokens": 782
-      },
-      {
-        "at": 1795940566324,
-        "tokens": 610
-      },
-      {
-        "at": 1795940631353,
-        "tokens": 711
-      },
-      {
-        "at": 1795940696377,
-        "tokens": 662
-      },
-      {
-        "at": 1795949910762,
-        "tokens": 1068
-      }
-    ],
+    "groq_token_reservations": [],
     "groq_provider_reset_at": "2026-11-29T10:59:58.150Z",
     "groq_provider_reset_observed_at": "2026-11-29T10:58:31.750Z",
     "groq_provider_tpm_reset_at": "2026-11-29T10:58:50.755Z",
     "groq_provider_tpm_observed_at": "2026-11-29T10:58:31.750Z"
   },
-  "cursor": 20,
-  "last_attempt": "2026-11-30",
-  "last_completed": "2026-11-30",
+  "cursor": 30,
+  "last_attempt": "2026-12-01",
+  "last_completed": "2026-12-01",
   "history": [
     {
       "day": "2026-11-25",
@@ -487,24 +466,18 @@
       "validated": 1,
       "changed_family": 4,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-01",
+      "run_type": "daily",
+      "status": "completed",
+      "model_requests": 17,
+      "validated": 0,
+      "changed_family": 4,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-11-30",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Breadfast",
-      "ITWorx",
-      "Sumerge",
-      "Luciq (formerly Instabug)",
-      "Breadfast Technology",
-      "Link Development",
-      "Fawry",
-      "Siemens",
-      "Deloitte",
-      "BlackStone eIT"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -2021,11 +1994,125 @@
       },
       "cache_hit": false,
       "reviewed_day": "2026-11-30"
+    },
+    {
+      "id": "5b9ee72d70bee791b7a8ef03a0b6a17f2231622c17c43c6aa29561d4a4416098",
+      "kind": "family",
+      "company": "BlackStone eIT",
+      "title": "Outsystems Developer ( Lead )",
+      "source_url": "https://apply.workable.com/j/477D5C8853",
+      "job_url": "https://apply.workable.com/j/477D5C8853",
+      "job_fingerprint": "45b2d6bdad2093e5678905e7e52c3191afeab4184d348ebdacc4730ca2595b4e",
+      "proposed": "software",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices.",
+      "original_corroboration": "Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de",
+      "source": "Title: Outsystems Developer ( Lead ) Department: Technical Team Duties: BlackStone eIT is looking for a talented Outsystems Lead/Senior Developer to elevate our development teams. In this pivotal role, you will be at the forefront of our Outsystems projects, driving initiatives crucial to our clients' success while mentoring junior developers and collaborating closely with business stakeholders. 📌 Key Responsibilities: Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices. Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de",
+      "day": "2026-12-01",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties focus on developing and delivering software applications using Outsystems alongside technical leadership, fitting the software family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop and deliver high-quality Outsystems applications in alignment with business requirements.",
+        "Provide technical leadership and mentorship to development teams, promoting best practices."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-01"
+    },
+    {
+      "id": "914501746099e79be955a9674437467f12cf0e723b3af691b836b3f259acf8a3",
+      "kind": "family",
+      "company": "Sumerge",
+      "title": "Staff System Admin",
+      "source_url": "https://apply.workable.com/j/D9B4951CEC",
+      "job_url": "https://apply.workable.com/j/D9B4951CEC",
+      "job_fingerprint": "b42894e61311b5b8e7a30e265147df969da0363d1c47627df55aff9c17b11c64",
+      "proposed": "systems",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+      "original_corroboration": "Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive",
+      "source": "Title: Staff System Admin Department: Information Technology Duties: ement, maintain, and optimize network infrastructure components, ensuring scalability, availability, and compliance with IT standards. · Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security. · Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations. · Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks. · Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive",
+      "day": "2026-12-01",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties focus on administering and maintaining IT systems, endpoint protection, and IT infrastructure, aligning well with the systems family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+        "Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-01"
+    },
+    {
+      "id": "82265352a2ea28e3f00c0ccce8d684e2de5f107b5edd555b690f06d3ce2ac179",
+      "kind": "family",
+      "company": "Sumerge",
+      "title": "FP&A Analyst",
+      "source_url": "https://apply.workable.com/j/6388FCC0E0",
+      "job_url": "https://apply.workable.com/j/6388FCC0E0",
+      "job_fingerprint": "66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
+      "proposed": "finance",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Department: Finance & Accounting",
+      "original_corroboration": "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
+      "source": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
+      "day": "2026-12-01",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties center around financial planning, budgeting, forecasting, and analysis within the Finance & Accounting department.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Finance & Accounting",
+        "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-01"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-11-30",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-01",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Breadfast",
       "ITWorx",

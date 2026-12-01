@@ -3,9 +3,9 @@
   "mode": "shadow",
   "run_type": "daily",
   "production_unchanged": true,
-  "updated_at": "2026-11-30T08:21:07.533Z",
-  "cairo_day": "2026-11-30",
-  "preferred_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated_at": "2026-12-01T08:20:32.810Z",
+  "cairo_day": "2026-12-01",
+  "preferred_model": "gemini-4-hydrogen",
   "architecture": "independent-judge-fallback-v11",
   "first_slot": {
     "identity": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -18,7 +18,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -26,7 +26,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -34,7 +34,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -42,7 +42,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -50,7 +50,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -58,16 +58,34 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
       },
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
+      },
+      {
+        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "stage": "family",
+        "outcome": "success",
+        "tier": "normal",
+        "format_retry": false
+      },
+      {
+        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "stage": "family",
+        "outcome": "success",
+        "tier": "normal",
+        "format_retry": false
       }
     ],
     "unavailable_models": []
@@ -90,79 +108,51 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-4-hydrogen",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-4-hydrogen",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
-        "code": "provider-http-503",
+        "code": "request-timeout",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.8-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
-        "code": "provider-http-503",
+        "code": "request-timeout",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-3.6-flash",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
@@ -197,120 +187,81 @@
     "model": "gemini-3.5-flash-lite",
     "planned": 14,
     "completed": 14,
-    "excerpts_used": 5,
-    "fallback": 9,
+    "excerpts_used": 8,
+    "fallback": 7,
     "requests": 14
   },
   "companies_total": 60,
   "companies_reviewed": 10,
   "companies_with_evidence": 10,
-  "live_sources": 17,
-  "job_documents": 32,
-  "proposals": 8,
-  "rejected": 7,
-  "validated": 1,
+  "live_sources": 14,
+  "job_documents": 31,
+  "proposals": 6,
+  "rejected": 6,
+  "validated": 0,
   "failed_batches": 0,
   "models_used": [
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "gemini-4-hydrogen",
-    "gemini-3.6-flash"
+    "gemini-3.6-flash",
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
   ],
-  "model_requests": 19,
+  "model_requests": 17,
   "search_credits": 10,
   "semantic_validation": {
     "version": "semantic-process-v2",
-    "eligible": 7,
-    "selected": 7,
-    "reviewed": 7,
+    "eligible": 3,
+    "selected": 3,
+    "reviewed": 3,
     "recovered": 0,
-    "requests": 3,
+    "requests": 1,
     "cache_hits": 0,
     "core_complete": true,
     "review_allowed": true,
-    "initial_rejected": 7,
+    "initial_rejected": 6,
     "policy": "all-eligible",
-    "proposals_total": 8,
-    "hard_blocked": 1,
+    "proposals_total": 6,
+    "hard_blocked": 3,
     "unreviewed": 0,
     "reviews": [
       {
-        "id": "c9d0fbf79bc1a395e2bb9aade030fbefcd393aeecc68e3674f2fa11c3398db57",
-        "kind": "career",
-        "company": "Breadfast Technology",
-        "title": "Information Technology Help Desk",
-        "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-        "job_fingerprint": "42ba2311e9f635120f6bc7c9c4af03c39d04cb91eb3ba379c7c0dd427e35a26f",
-        "proposed": "entry",
+        "id": "5b9ee72d70bee791b7a8ef03a0b6a17f2231622c17c43c6aa29561d4a4416098",
+        "kind": "family",
+        "company": "BlackStone eIT",
+        "title": "Outsystems Developer ( Lead )",
+        "source_url": "https://apply.workable.com/j/477D5C8853",
+        "job_url": "https://apply.workable.com/j/477D5C8853",
+        "job_fingerprint": "45b2d6bdad2093e5678905e7e52c3191afeab4184d348ebdacc4730ca2595b4e",
+        "proposed": "software",
         "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
-        "initial_reason": "missing-career-level-signal",
-        "original_quote": "The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery.",
-        "original_corroboration": "",
-        "source": "Information Technology Help Desk @ Breadfast | 4DX Ventures Job Board About Portfolio Team Careers Contact About Portfolio Team Careers Search jobs Explore companies Join talent network Talent My job alerts Information Technology Help Desk Breadfast IT · Full-time Cairo, Cairo Governorate, Egypt Posted on Nov 3, 2026 Apply now Role Objectives: The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery. Roles & Responsibilities: IT Department Assets management. Solving network problems and device issues in our main office and branches. Installing internet networking in our new branc",
-        "day": "2026-11-30",
+        "initial_reason": "missing-job-family-anchor",
+        "original_quote": "Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices.",
+        "original_corroboration": "Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de",
+        "source": "Title: Outsystems Developer ( Lead ) Department: Technical Team Duties: BlackStone eIT is looking for a talented Outsystems Lead/Senior Developer to elevate our development teams. In this pivotal role, you will be at the forefront of our Outsystems projects, driving initiatives crucial to our clients' success while mentoring junior developers and collaborating closely with business stakeholders. 📌 Key Responsibilities: Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices. Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de",
+        "day": "2026-12-01",
         "review_version": "semantic-process-v2",
         "judge_model": "gemini-3.6-flash",
         "judge_slot": "gemini-4-hydrogen",
-        "verdict": "uncertain",
+        "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "The role primary duties match IT Support. However, there is no explicit job-level wording (e.g., Junior, Entry, Associate) or branded early-career program indicator to substantiate the entry level.",
+        "explanation": "Primary duties focus on developing and delivering software applications using Outsystems alongside technical leadership, fitting the software family.",
         "alternative": "",
         "verified_quotes": [
-          "The IT Help Desk Specialist is responsible for providing first-line technical support",
-          "Solving network problems and device issues in our main office and branches."
+          "Develop and deliver high-quality Outsystems applications in alignment with business requirements.",
+          "Provide technical leadership and mentorship to development teams, promoting best practices."
         ],
         "checks": {
           "primary_work": "pass",
           "classification_fit": "pass",
-          "evidence_sufficiency": "fail",
+          "evidence_sufficiency": "pass",
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-11-30"
+        "reviewed_day": "2026-12-01"
       },
       {
-        "id": "3d00cb977903f77fa643b39ad75036a7ac77cc2a0e980d13ef4298ee1a5222bf",
-        "kind": "family",
-        "company": "Breadfast",
-        "title": "Food Safety & Quality Technician",
-        "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-        "job_fingerprint": "d9aac33662ce793feb4c36a9c6288f989da26bae83d6ecec13a0dcee89b42eb1",
-        "proposed": "operations",
-        "origin_model": "gemini-4-hydrogen",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
-        "original_corroboration": "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks.",
-        "source": "Title: Food Safety & Quality Technician Department: Duties: w materials, equipment, and finished products. The role conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement. Roles & Responsibilities: Inspection, Testing & Standard Compliance: Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks. Verify product dimensions, weight, appearance, sensory parameters, and functionality, ensuring full alignment with company standards. Follow up on all operational and manufacturing activities to ens",
-        "day": "2026-11-30",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Primary duties are food safety inspections, GMP compliance, and quality record-keeping — core quality assurance work, not general operations. No evidence supports operations family; quality/qa is the stronger fit.",
-        "alternative": "qa",
-        "verified_quotes": [
-          "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
-          "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks."
-        ],
-        "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-11-30"
-      },
-      {
-        "id": "48d24e9770d4f58068b8c1e41858aa53a5eabdf3eff4cfced710cb32f122e23e",
+        "id": "914501746099e79be955a9674437467f12cf0e723b3af691b836b3f259acf8a3",
         "kind": "family",
         "company": "Sumerge",
         "title": "Staff System Admin",
@@ -318,25 +269,25 @@
         "job_url": "https://apply.workable.com/j/D9B4951CEC",
         "job_fingerprint": "b42894e61311b5b8e7a30e265147df969da0363d1c47627df55aff9c17b11c64",
         "proposed": "systems",
-        "origin_model": "gemini-3.6-flash",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
-        "initial_reason": "corroboration-missing-family-anchor",
-        "original_quote": "Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security.",
-        "original_corroboration": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+        "initial_reason": "missing-job-family-anchor",
+        "original_quote": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+        "original_corroboration": "Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive",
         "source": "Title: Staff System Admin Department: Information Technology Duties: ement, maintain, and optimize network infrastructure components, ensuring scalability, availability, and compliance with IT standards. · Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security. · Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations. · Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks. · Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive",
-        "day": "2026-11-30",
+        "day": "2026-12-01",
         "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
         "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "Administers and secures IT systems, deploys patches, manages endpoint protection, email platforms, and security tools — core systems administration duties. Department is Information Technology.",
+        "explanation": "Primary duties focus on administering and maintaining IT systems, endpoint protection, and IT infrastructure, aligning well with the systems family.",
         "alternative": "",
         "verified_quotes": [
           "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
-          "Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security."
+          "Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations."
         ],
         "checks": {
           "primary_work": "pass",
@@ -345,86 +296,10 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-11-30"
+        "reviewed_day": "2026-12-01"
       },
       {
-        "id": "a601c53abcbce696e84a4af86b216453de7a3728fd02d9d6216fefd55152502a",
-        "kind": "family",
-        "company": "Breadfast Technology",
-        "title": "Information Technology Specialist II",
-        "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
-        "job_fingerprint": "db8a2acf98944dc3e91a437fa733a075ca886da88d7cb608e39110716c43c2d4",
-        "proposed": "it_support",
-        "origin_model": "gemini-3.6-flash",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Handle more complex technical issues escalated from IT HelpDesk and IT Specialists.",
-        "original_corroboration": "Troubleshoot and resolve advanced hardware, network, and software problems.",
-        "source": "Title: Information Technology Specialist II Department: Duties: 3, 2026 Apply now Role Objectives: The IT Specialist II is responsible for managing and resolving complex technical issues that arise beyond the scope of the IT HelpDesk and junior IT staff. Roles & Responsibilities: Handle more complex technical issues escalated from IT HelpDesk and IT Specialists. Design and implement improvements and updates. Troubleshoot and resolve advanced hardware, network, and software problems. Manage and configure servers, firewalls, and other network infrastructure. Oversee system security and data protection policies and procedures. Provide support for virtualization technologies (e.g., VMware, Hyper-V). Administer cloud-based services and platforms (Google, AWS",
-        "day": "2026-11-30",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Handles escalated complex technical issues from HelpDesk, troubleshoots advanced hardware/network/software problems, manages servers and firewalls — core IT support specialist duties beyond entry level.",
-        "alternative": "",
-        "verified_quotes": [
-          "Handle more complex technical issues escalated from IT HelpDesk and IT Specialists.",
-          "Troubleshoot and resolve advanced hardware, network, and software problems."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-11-30"
-      },
-      {
-        "id": "e012e7ea88990b73b92c4fd2568eb841eb38a4ed111f06bd23b9befe21d26a4a",
-        "kind": "family",
-        "company": "Siemens",
-        "title": "Training and Competence Manager @Siemens Mobility Egypt",
-        "source_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
-        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
-        "job_fingerprint": "723b631d3a1cca83d928638cb13edefedbab5bb26b293979a87caadaee74c117",
-        "proposed": "hr",
-        "origin_model": "gemini-3.6-flash",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans.",
-        "original_corroboration": "Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training.",
-        "source": "Title: Training and Competence Manager @Siemens Mobility Egypt Department: Duties: ity. What are my responsibilities? Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans. Conduct Risk-Based Training Needs Analysis (RBTNA) and maintain role-based training and competence matrices. Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training. Coordinate competence assessments, verification, certification, and authorization processes. Monitor training progress, competence validity, reassessment requirements, and compliance. Maintain accurate and auditable training and competence records. Coordinate internal trainers, assessors, external training providers,",
-        "day": "2026-11-30",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Title and duties explicitly cover training strategy, needs analysis, training coordination, competence assessments, and trainer management — core HR learning & development work.",
-        "alternative": "",
-        "verified_quotes": [
-          "Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans.",
-          "Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-11-30"
-      },
-      {
-        "id": "fc478bf6b7d99b1f76aaf89426fcdc76e7f609515c5da857361c6fc4f7b1e509",
+        "id": "82265352a2ea28e3f00c0ccce8d684e2de5f107b5edd555b690f06d3ce2ac179",
         "kind": "family",
         "company": "Sumerge",
         "title": "FP&A Analyst",
@@ -432,25 +307,25 @@
         "job_url": "https://apply.workable.com/j/6388FCC0E0",
         "job_fingerprint": "66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
         "proposed": "finance",
-        "origin_model": "gemini-3.6-flash",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "missing-duty-signal",
         "original_quote": "Department: Finance & Accounting",
-        "original_corroboration": "",
+        "original_corroboration": "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
         "source": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
-        "day": "2026-11-30",
+        "day": "2026-12-01",
         "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
         "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "Department is Finance & Accounting; duties describe budgeting, forecasting, financial analysis, modeling, and management reporting — core FP&A work within finance.",
+        "explanation": "Primary duties center around financial planning, budgeting, forecasting, and analysis within the Finance & Accounting department.",
         "alternative": "",
         "verified_quotes": [
           "Department: Finance & Accounting",
-          "Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
+          "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
         ],
         "checks": {
           "primary_work": "pass",
@@ -459,84 +334,44 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-11-30"
-      },
-      {
-        "id": "f67c4bb1de00b6e9389212e52dc188eeaf2bdb198ea22ed0272a988267bcda11",
-        "kind": "family",
-        "company": "ITWorx",
-        "title": "System Engineering Consultant",
-        "source_url": "https://careers.itworx.com/job-details/2184",
-        "job_url": "https://careers.itworx.com/job-details/2184",
-        "job_fingerprint": "e115619a355171ab03bd0a9fae799f12c9c9e3ac114ee33ea1f2e743a2bd9c79",
-        "proposed": "devops",
-        "origin_model": "gemini-4-hydrogen",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
-        "original_corroboration": "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows.",
-        "source": "Title: System Engineering Consultant Department: Duties: Job purpose: Create; maintain; and support infrastructure for customers. Responsible for the automation of the infrastructure and build processes. Act as an internal and external subject matter expert and consultant for complex infrastructure matters. Key responsibilities: Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation. Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows. Validate sizing and capacity through workload analysis and performance testing. Implement Datadog observa",
-        "day": "2026-11-30",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Duties focus on infrastructure automation (Terraform, Ansible), cloud/container platforms (AWS, Kubernetes, OpenShift), and CI/CD pipelines (GitLab, Argo CD) — core DevOps engineering work.",
-        "alternative": "cloud",
-        "verified_quotes": [
-          "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
-          "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-11-30"
+        "reviewed_day": "2026-12-01"
       }
     ]
   },
   "rejected_proposals_log": [
     {
-      "company": "Breadfast",
+      "company": "ITWorx",
       "kind": "family",
-      "actual_model": "gemini-4-hydrogen",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-11-30",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "corroboration-not-supported-by-duties",
+      "day": "2026-12-01",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "operations",
-        "job_title": "Food Safety & Quality Technician",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-        "evidence_id": "job-d9aac33662ce793feb4c36a9c6288f989da26bae83d6ecec13a0dcee89b42eb1",
-        "quote": "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
-        "corroboration": "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks."
+        "family": "devops",
+        "job_title": "System Engineering Consultant",
+        "job_url": "https://careers.itworx.com/job-details/2184",
+        "evidence_id": "job-e115619a355171ab03bd0a9fae799f12c9c9e3ac114ee33ea1f2e743a2bd9c79",
+        "quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
+        "corroboration": "Develop GitLab CI/CD pipelines and Argo CD deployment workflows. Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments."
       },
       "evidence": {
-        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-        "job_title": "Food Safety & Quality Technician",
+        "url": "https://careers.itworx.com/job-details/2184",
+        "job_url": "https://careers.itworx.com/job-details/2184",
+        "job_title": "System Engineering Consultant",
         "quote_found": true,
-        "source_excerpt": "Title: Food Safety & Quality Technician Department: Duties: w materials, equipment, and finished products. The role conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement. Roles & Responsibilities: Inspection, Testing & Standard Compliance: Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks. Verify product dimensions, weight, appearance, sensory parameters, and functionality, ensuring full alignment with company standards. Follow up on all operational and manufacturing activities to ens"
-      },
-      "semantic_review_id": "3d00cb977903f77fa643b39ad75036a7ac77cc2a0e980d13ef4298ee1a5222bf",
-      "semantic_decision": "human-review"
+        "source_excerpt": "Title: System Engineering Consultant Department: Duties: Job purpose: Create; maintain; and support infrastructure for customers. Responsible for the automation of the infrastructure and build processes. Act as an internal and external subject matter expert and consultant for complex infrastructure matters. Key responsibilities: Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation. Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows. Validate sizing and capacity through workload analysis and performance testing. Implement Datadog observa"
+      }
     },
     {
       "company": "Sumerge",
       "kind": "family",
-      "actual_model": "gemini-3.6-flash",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-duty-signal",
-      "day": "2026-11-30",
+      "day": "2026-12-01",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -546,7 +381,7 @@
         "job_url": "https://apply.workable.com/j/6388FCC0E0",
         "evidence_id": "job-66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
         "quote": "Department: Finance & Accounting",
-        "corroboration": ""
+        "corroboration": "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
       },
       "evidence": {
         "url": "https://apply.workable.com/j/6388FCC0E0",
@@ -555,16 +390,16 @@
         "quote_found": true,
         "source_excerpt": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
       },
-      "semantic_review_id": "fc478bf6b7d99b1f76aaf89426fcdc76e7f609515c5da857361c6fc4f7b1e509",
+      "semantic_review_id": "82265352a2ea28e3f00c0ccce8d684e2de5f107b5edd555b690f06d3ce2ac179",
       "semantic_decision": "human-review"
     },
     {
       "company": "Sumerge",
       "kind": "family",
-      "actual_model": "gemini-3.6-flash",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "corroboration-missing-family-anchor",
-      "day": "2026-11-30",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "missing-job-family-anchor",
+      "day": "2026-12-01",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -573,8 +408,8 @@
         "job_title": "Staff System Admin",
         "job_url": "https://apply.workable.com/j/D9B4951CEC",
         "evidence_id": "job-b42894e61311b5b8e7a30e265147df969da0363d1c47627df55aff9c17b11c64",
-        "quote": "Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security.",
-        "corroboration": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks."
+        "quote": "Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks.",
+        "corroboration": "Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive"
       },
       "evidence": {
         "url": "https://apply.workable.com/j/D9B4951CEC",
@@ -583,72 +418,16 @@
         "quote_found": true,
         "source_excerpt": "Title: Staff System Admin Department: Information Technology Duties: ement, maintain, and optimize network infrastructure components, ensuring scalability, availability, and compliance with IT standards. · Collaborate with the System Administration team to approve and deploy updates, patches, and configuration changes that enhance system performance and security. · Ensure smooth operation of all IT systems — including endpoint protection, print services, and email platforms — through regular monitoring and performance evaluations. · Administer and secure IT systems to maintain optimal reliability, resilience, and alignment with organizational security frameworks. · Deploy and operate security tools to detect, analyze, and remediate vulnerabilities across dive"
       },
-      "semantic_review_id": "48d24e9770d4f58068b8c1e41858aa53a5eabdf3eff4cfced710cb32f122e23e",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Breadfast Technology",
-      "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-career-level-signal",
-      "day": "2026-11-30",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "entry",
-        "family": "",
-        "job_title": "Information Technology Help Desk",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-        "evidence_id": "job-42ba2311e9f635120f6bc7c9c4af03c39d04cb91eb3ba379c7c0dd427e35a26f",
-        "quote": "The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery.",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-        "job_title": "Information Technology Help Desk",
-        "quote_found": true,
-        "source_excerpt": "Information Technology Help Desk @ Breadfast | 4DX Ventures Job Board About Portfolio Team Careers Contact About Portfolio Team Careers Search jobs Explore companies Join talent network Talent My job alerts Information Technology Help Desk Breadfast IT · Full-time Cairo, Cairo Governorate, Egypt Posted on Nov 3, 2026 Apply now Role Objectives: The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery. Roles & Responsibilities: IT Department Assets management. Solving network problems and device issues in our main office and branches. Installing internet networking in our new branc"
-      },
-      "semantic_review_id": "c9d0fbf79bc1a395e2bb9aade030fbefcd393aeecc68e3674f2fa11c3398db57",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Breadfast Technology",
-      "kind": "family",
-      "actual_model": "gemini-3.6-flash",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-11-30",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "it_support",
-        "job_title": "Information Technology Specialist II",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
-        "evidence_id": "job-db8a2acf98944dc3e91a437fa733a075ca886da88d7cb608e39110716c43c2d4",
-        "quote": "Handle more complex technical issues escalated from IT HelpDesk and IT Specialists.",
-        "corroboration": "Troubleshoot and resolve advanced hardware, network, and software problems."
-      },
-      "evidence": {
-        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855990-information-technology-specialist-ii",
-        "job_title": "Information Technology Specialist II",
-        "quote_found": true,
-        "source_excerpt": "Title: Information Technology Specialist II Department: Duties: 3, 2026 Apply now Role Objectives: The IT Specialist II is responsible for managing and resolving complex technical issues that arise beyond the scope of the IT HelpDesk and junior IT staff. Roles & Responsibilities: Handle more complex technical issues escalated from IT HelpDesk and IT Specialists. Design and implement improvements and updates. Troubleshoot and resolve advanced hardware, network, and software problems. Manage and configure servers, firewalls, and other network infrastructure. Oversee system security and data protection policies and procedures. Provide support for virtualization technologies (e.g., VMware, Hyper-V). Administer cloud-based services and platforms (Google, AWS"
-      },
-      "semantic_review_id": "a601c53abcbce696e84a4af86b216453de7a3728fd02d9d6216fefd55152502a",
+      "semantic_review_id": "914501746099e79be955a9674437467f12cf0e723b3af691b836b3f259acf8a3",
       "semantic_decision": "human-review"
     },
     {
       "company": "Siemens",
       "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "actual_model": "gemini-3.6-flash",
+      "voting_slot": "gemini-4-hydrogen",
       "reason": "career-job-scope-not-explicit",
-      "day": "2026-11-30",
+      "day": "2026-12-01",
       "proposal": {
         "kind": "career",
         "alias": "",
@@ -657,7 +436,7 @@
         "job_title": "Depot Workshop Equipment 'DWE' Electrical Technician @Siemens Mobility Egypt",
         "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/526261",
         "evidence_id": "job-8edea22008832b3d5f0be5c89e21f1ed1a53e7d45c93c1f9b4a24dfc20302265",
-        "quote": "Employer career level: Mid-level Professional. Siemens Mobility (SMO) is the world’s leading provider of mobility solutions that enable the efficient, safe, and environmentally friendly transport of people and goods—helping to improve the quality of everyday life for millions worldwide.",
+        "quote": "Employer career level: Mid-level Professional.",
         "corroboration": ""
       },
       "evidence": {
@@ -669,31 +448,57 @@
       }
     },
     {
-      "company": "Siemens",
+      "company": "BlackStone eIT",
       "kind": "family",
-      "actual_model": "gemini-3.6-flash",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-11-30",
+      "day": "2026-12-01",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "hr",
-        "job_title": "Training and Competence Manager @Siemens Mobility Egypt",
-        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
-        "evidence_id": "job-723b631d3a1cca83d928638cb13edefedbab5bb26b293979a87caadaee74c117",
-        "quote": "Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans.",
-        "corroboration": "Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training."
+        "family": "erp",
+        "job_title": "Oracle Fusion Financials Functional Lead",
+        "job_url": "https://apply.workable.com/j/DB4E13CB8C",
+        "evidence_id": "job-d6ba830184efcd17a4113ede6cfaf7a8d48c5427ee0fe76adcd4964eb1c73aee",
+        "quote": "Title: Oracle Fusion Financials Functional Lead Department: Technical Team Duties: rements and applicable MD.050/MD.070 inputs. · TE.040 finance test scenarios/evidence and TE.130 UAT acceptance support. · Cutover, opening-balance, production-validation and hypercare reconciliation support.",
+        "corroboration": "Candidate Success Profile The preferred candidate is not only a configurator. They should be able to lead senior Finance stakeholders, defend fit-to-standard choices, understand accounting consequences, manage cross-module dependencies, and personally drive the controls, data reconciliation and acceptance required for a safe go-live."
       },
       "evidence": {
-        "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
-        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527579",
-        "job_title": "Training and Competence Manager @Siemens Mobility Egypt",
+        "url": "https://apply.workable.com/j/DB4E13CB8C",
+        "job_url": "https://apply.workable.com/j/DB4E13CB8C",
+        "job_title": "Oracle Fusion Financials Functional Lead",
         "quote_found": true,
-        "source_excerpt": "Title: Training and Competence Manager @Siemens Mobility Egypt Department: Duties: ity. What are my responsibilities? Develop, implement, and maintain the project Training & Competence Management strategy, processes, and plans. Conduct Risk-Based Training Needs Analysis (RBTNA) and maintain role-based training and competence matrices. Plan and coordinate initial, recurrent, and refresher training, including OEM/EPC, Train-the-Trainer, and on-the-job training. Coordinate competence assessments, verification, certification, and authorization processes. Monitor training progress, competence validity, reassessment requirements, and compliance. Maintain accurate and auditable training and competence records. Coordinate internal trainers, assessors, external training providers,"
+        "source_excerpt": "Title: Oracle Fusion Financials Functional Lead Department: Technical Team Duties: rements and applicable MD.050/MD.070 inputs. · TE.040 finance test scenarios/evidence and TE.130 UAT acceptance support. · Cutover, opening-balance, production-validation and hypercare reconciliation support. Candidate Success Profile The preferred candidate is not only a configurator. They should be able to lead senior Finance stakeholders, defend fit-to-standard choices, understand accounting consequences, manage cross-module dependencies, and personally drive the controls, data reconciliation and acceptance required for a safe go-live. Role Boundaries / Interfaces · EPM planning/consolidation is owned by the EPM Consultant, although this role must manage Finance-EPM dependencies. · Projec"
+      }
+    },
+    {
+      "company": "BlackStone eIT",
+      "kind": "family",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "missing-job-family-anchor",
+      "day": "2026-12-01",
+      "proposal": {
+        "kind": "family",
+        "alias": "",
+        "level": "",
+        "family": "software",
+        "job_title": "Outsystems Developer ( Lead )",
+        "job_url": "https://apply.workable.com/j/477D5C8853",
+        "evidence_id": "job-45b2d6bdad2093e5678905e7e52c3191afeab4184d348ebdacc4730ca2595b4e",
+        "quote": "Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices.",
+        "corroboration": "Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de"
       },
-      "semantic_review_id": "e012e7ea88990b73b92c4fd2568eb841eb38a4ed111f06bd23b9befe21d26a4a",
+      "evidence": {
+        "url": "https://apply.workable.com/j/477D5C8853",
+        "job_url": "https://apply.workable.com/j/477D5C8853",
+        "job_title": "Outsystems Developer ( Lead )",
+        "quote_found": true,
+        "source_excerpt": "Title: Outsystems Developer ( Lead ) Department: Technical Team Duties: BlackStone eIT is looking for a talented Outsystems Lead/Senior Developer to elevate our development teams. In this pivotal role, you will be at the forefront of our Outsystems projects, driving initiatives crucial to our clients' success while mentoring junior developers and collaborating closely with business stakeholders. 📌 Key Responsibilities: Develop and deliver high-quality Outsystems applications in alignment with business requirements. Provide technical leadership and mentorship to development teams, promoting best practices. Work with clients and stakeholders to gather requirements and translate them into technical specifications. Ensure the successful execution of the software de"
+      },
+      "semantic_review_id": "5b9ee72d70bee791b7a8ef03a0b6a17f2231622c17c43c6aa29561d4a4416098",
       "semantic_decision": "human-review"
     }
   ],
@@ -707,44 +512,19 @@
     "conflicts": 0
   },
   "usage": {
-    "day": "2026-11-30",
-    "model_requests_today": 19,
+    "day": "2026-12-01",
+    "model_requests_today": 17,
     "model_request_limit": 124,
     "emergency_request_limit": 157,
-    "groq_next_token_release_at": "2026-11-30T08:19:31.303Z",
+    "groq_next_token_release_at": "2026-11-30T08:21:41.320Z",
     "preprocessing_requests_today": 14,
     "per_model": {
       "gemini-4-hydrogen": {
-        "used_today": 3,
-        "provider_day_used": 3,
-        "system_used": 3,
-        "limit": 18,
-        "provider_day": "2026-11-30",
-        "nightly_reserve": 10,
-        "legacy_debit": 0,
-        "provider_legacy_debit": 0,
-        "reset_policy": "provider-calendar",
-        "remaining": 15,
-        "benchmark_remaining": 5,
-        "budget_block": null,
-        "system_limit_reached": false,
-        "emergency_limit": 19,
-        "emergency_remaining": 1,
-        "emergency_used": 0,
-        "provider_request_limit": 20,
-        "estimated_provider_headroom": 17,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T08:00:00.000Z",
-        "provider_reset_at": "2026-12-01T08:00:00.000Z",
-        "system_reset_at": "2026-12-01T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T08:00:00.000Z"
-      },
-      "gemini-3.8-flash": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-11-30",
+        "provider_day": "2026-12-01",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -758,68 +538,93 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T08:00:00.000Z",
-        "provider_reset_at": "2026-12-01T08:00:00.000Z",
-        "system_reset_at": "2026-12-01T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T08:00:00.000Z",
+        "provider_reset_at": "2026-12-02T08:00:00.000Z",
+        "system_reset_at": "2026-12-02T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T08:00:00.000Z"
       },
-      "gemini-3.6-flash": {
-        "used_today": 8,
-        "provider_day_used": 8,
-        "system_used": 8,
+      "gemini-3.8-flash": {
+        "used_today": 1,
+        "provider_day_used": 1,
+        "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-11-30",
+        "provider_day": "2026-12-01",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 10,
-        "benchmark_remaining": 0,
+        "remaining": 17,
+        "benchmark_remaining": 7,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 19,
         "emergency_remaining": 1,
         "emergency_used": 0,
         "provider_request_limit": 20,
-        "estimated_provider_headroom": 12,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T08:00:00.000Z",
-        "provider_reset_at": "2026-12-01T08:00:00.000Z",
-        "system_reset_at": "2026-12-01T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T08:00:00.000Z"
+        "estimated_provider_headroom": 19,
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T08:00:00.000Z",
+        "provider_reset_at": "2026-12-02T08:00:00.000Z",
+        "system_reset_at": "2026-12-02T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T08:00:00.000Z"
       },
-      "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "used_today": 7,
-        "provider_day_used": 7,
-        "system_used": 7,
-        "limit": 40,
-        "provider_day": "2026-11-30",
+      "gemini-3.6-flash": {
+        "used_today": 6,
+        "provider_day_used": 6,
+        "system_used": 6,
+        "limit": 18,
+        "provider_day": "2026-12-01",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 33,
-        "benchmark_remaining": 23,
+        "remaining": 12,
+        "benchmark_remaining": 2,
+        "budget_block": null,
+        "system_limit_reached": false,
+        "emergency_limit": 19,
+        "emergency_remaining": 1,
+        "emergency_used": 0,
+        "provider_request_limit": 20,
+        "estimated_provider_headroom": 14,
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T08:00:00.000Z",
+        "provider_reset_at": "2026-12-02T08:00:00.000Z",
+        "system_reset_at": "2026-12-02T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T08:00:00.000Z"
+      },
+      "nvidia/nemotron-3-ultra-550b-a55b:free": {
+        "used_today": 9,
+        "provider_day_used": 9,
+        "system_used": 9,
+        "limit": 40,
+        "provider_day": "2026-12-01",
+        "nightly_reserve": 10,
+        "legacy_debit": 0,
+        "provider_legacy_debit": 0,
+        "reset_policy": "provider-calendar",
+        "remaining": 31,
+        "benchmark_remaining": 21,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 50,
-        "estimated_provider_headroom": 43,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T00:00:00.000Z",
-        "provider_reset_at": "2026-12-01T00:00:00.000Z",
-        "system_reset_at": "2026-12-01T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T00:00:00.000Z"
+        "estimated_provider_headroom": 41,
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T00:00:00.000Z",
+        "provider_reset_at": "2026-12-02T00:00:00.000Z",
+        "system_reset_at": "2026-12-02T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T00:00:00.000Z"
       },
       "@cf/zai-org/glm-4.7-flash": {
         "used_today": 0,
         "provider_day_used": 0,
         "system_used": 0,
         "limit": 20,
-        "provider_day": "2026-11-30",
+        "provider_day": "2026-12-01",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -835,18 +640,18 @@
         "estimated_provider_headroom": null,
         "estimated_neurons_reserved": 0,
         "neuron_system_limit": 8000,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T00:00:00.000Z",
-        "provider_reset_at": "2026-12-01T00:00:00.000Z",
-        "system_reset_at": "2026-12-01T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T00:00:00.000Z",
+        "provider_reset_at": "2026-12-02T00:00:00.000Z",
+        "system_reset_at": "2026-12-02T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T00:00:00.000Z"
       },
       "openai/gpt-oss-120b": {
         "used_today": 0,
         "provider_day_used": 0,
         "system_used": 0,
         "limit": 30,
-        "provider_day": "2026-11-30",
+        "provider_day": "2026-12-01",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -860,21 +665,21 @@
         "emergency_used": 0,
         "provider_request_limit": 1000,
         "estimated_provider_headroom": 1000,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T00:00:00.000Z",
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T00:00:00.000Z",
         "provider_reset_at": "2026-11-29T10:59:58.150Z",
         "provider_reset_observed_at": "2026-11-29T10:58:31.750Z",
         "provider_tpm_reset_at": "2026-11-29T10:58:50.755Z",
         "provider_tpm_observed_at": "2026-11-29T10:58:31.750Z",
-        "system_reset_at": "2026-12-01T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T00:00:00.000Z"
+        "system_reset_at": "2026-12-02T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T00:00:00.000Z"
       },
       "gemini-3.5-flash-lite": {
         "used_today": 14,
         "provider_day_used": 14,
         "system_used": 14,
         "limit": 200,
-        "provider_day": "2026-11-30",
+        "provider_day": "2026-12-01",
         "nightly_reserve": 20,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -888,25 +693,25 @@
         "emergency_used": 0,
         "provider_request_limit": 500,
         "estimated_provider_headroom": 486,
-        "cairo_reset_at": "2026-11-30T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-01T08:00:00.000Z",
-        "provider_reset_at": "2026-12-01T08:00:00.000Z",
-        "system_reset_at": "2026-12-01T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-01T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-01T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-02T08:00:00.000Z",
+        "provider_reset_at": "2026-12-02T08:00:00.000Z",
+        "system_reset_at": "2026-12-02T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-02T08:00:00.000Z"
       }
     },
-    "groq_tokens_rolling_24h": 3833,
+    "groq_tokens_rolling_24h": 0,
     "groq_token_limit": 75000,
     "groq_token_nightly_reserve": 60000,
     "search_credits_today": 10,
-    "search_credits_month": 86
+    "search_credits_month": 10
   },
   "comparison": {
-    "catalog_jobs": 2314,
+    "catalog_jobs": 2317,
     "changed_level": 0,
     "changed_family": 4,
-    "baseline_unknown": 1359,
-    "shadow_unknown": 1355,
+    "baseline_unknown": 1358,
+    "shadow_unknown": 1354,
     "changes": [
       {
         "company": "Capgemini Egypt",
@@ -1008,10 +813,10 @@
     "version": "a6143e3589dfd8b6bc19081c65324dd0caf5e16647b1c2a7fc55b8d5bfdf19d5",
     "approved": 1,
     "routing": {
-      "both": 310,
-      "family_only": 940,
-      "career_only": 103,
-      "neither": 961
+      "both": 312,
+      "family_only": 936,
+      "career_only": 104,
+      "neither": 965
     }
   }
 }
