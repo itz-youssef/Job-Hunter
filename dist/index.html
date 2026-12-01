@@ -252,6 +252,7 @@ a:hover{color:var(--ink)}
 <link rel="stylesheet" href="/assets/secretj-job-feed-editorial.css?v=nonblocking-feed-20261127">
 <link rel="stylesheet" href="/assets/secretj-mobile-workspace.css?v=compact-header-1">
 <link rel="stylesheet" href="/assets/secretj-cv-holder.css?v=reference-1">
+<link rel="stylesheet" href="/assets/secretj-account-tools-menu.css?v=home-parity-2-20261201">
 <style>.duck-nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:inherit;text-decoration:none;font-weight:700}.duck-nav-link:hover{background:var(--panel)}.sj-landing #products>.sj-land-width{width:min(1520px,100%)}.sj-landing #products .sj-land-product-grid{grid-auto-rows:1fr;align-items:stretch}@media(min-width:900px){.sj-landing .sj-land-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head>
 <body>
 <div id="sj-startup-loader" class="sj-startup-loader" role="status" aria-live="polite">
@@ -1645,6 +1646,18 @@ a:hover{color:var(--ink)}
     if(background&&renderedPage===state.page&&(document.hidden||root.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea,button,a,summary,[contenteditable]')||document.querySelector('dialog[open]')||root.querySelector('details[open]')||state.page==='profile'&&profileDirty)){backgroundRenderPending=true;return;}
     backgroundRenderPending=false;
     if(renderedPage!==state.page)profileDirty=false;
+    const accountTools=state.page==='cv'||state.page==='profile';
+    document.body?.classList?.toggle('sj-account-tools',accountTools);
+    if(renderedPage!==state.page&&(accountTools||renderedPage==='cv'||renderedPage==='profile')){
+      const menu=el('#sj-profile-menu');
+      if(menu?.querySelector){
+        menu.open=false;
+        for(const [view,homeLabel,legacyLabel] of [['overview','Dashboard','Account overview'],['documents','CV & photo','CV and photo'],['preferences','Settings & alerts','Alerts and settings']]){
+          const item=menu.querySelector('a[href="/account.html?view='+view+'"]');
+          if(item)item.textContent=accountTools?homeLabel:legacyLabel;
+        }
+      }
+    }
     document.body?.classList?.toggle('sj-editorial-home',state.page==='home'||state.page==='hunter');
     document.body?.classList?.toggle('jh-workspace',['jobs','saved','companies','alerts'].includes(state.page));
     document.body?.classList?.toggle('jh-feed',state.page==='jobs');
@@ -1790,6 +1803,11 @@ a:hover{color:var(--ink)}
       sidebar.addEventListener('click',event=>{if(mobileLayout.matches&&event.target.closest('button[data-page],a[href]'))setMobileMenu(false);});
       document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobileToggle.getAttribute('aria-expanded')==='true'){setMobileMenu(false);mobileToggle.focus();}});
     }
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||!document.body.classList.contains('sj-account-tools'))return;
+      const menu=el('#sj-profile-menu');
+      if(menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}
+    });
     document.addEventListener('input', event=>{if(event.target.closest('#profile-form'))profileDirty=true;});
     document.addEventListener('focusout',()=>{if(backgroundRenderPending)setTimeout(()=>{if(backgroundRenderPending)render(true);},0);});
     let syncTimer;
