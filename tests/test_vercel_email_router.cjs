@@ -9,13 +9,15 @@ const invoke=async(handler,req)=>{
  const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v;},end(s){this.body=JSON.parse(s);}};
  await handler(req,res);return {status:res.statusCode,headers:res.headers,body:res.body};
 };
-test('only twelve deployed functions; old public endpoints use explicit internal rewrites',()=>{
+test('only twelve deployed functions; legacy and Duck public endpoints use explicit internal rewrites',()=>{
  const functions=fs.readdirSync('api').filter(f=>/\.(js|ts|mjs|cjs|py)$/.test(f));
  assert.equal(functions.length,12);
  assert.ok(functions.includes('secretj-botfolio.js'));
  assert.deepEqual(config.rewrites,[
  {source:'/api/email-destination',destination:'/api/legacy-email?__legacy_email_route=destination'},
- {source:'/api/test-email',destination:'/api/legacy-email?__legacy_email_route=test'}
+ {source:'/api/test-email',destination:'/api/legacy-email?__legacy_email_route=test'},
+ {source:'/api/secretj-duck',destination:'/api/legacy-email?__duck_route=tailor'},
+ {source:'/api/secretj-duck-provider',destination:'/api/legacy-email?__duck_route=provider'}
  ]);
 });
 test('both rewritten routes preserve original handler status, body, headers, auth and methods',async()=>{
@@ -41,4 +43,18 @@ test('both rewritten routes preserve original handler status, body, headers, aut
    assert.equal(r.status,404);
   }
  }finally{global.fetch=oldFetch;for(const k of Object.keys(process.env))if(!(k in before))delete process.env[k];Object.assign(process.env,before);}
+});
+
+ test('Duck rewrites preserve handler rejection status and authentication; mixed routes fail closed',async()=>{
+  const handlers={tailor:require('../lib/secretj/duck-ai-handler'),provider:require('../lib/secretj/duck-provider-handler')};
+  for(const [route,handler] of Object.entries(handlers)){
+    for(const method of ['GET','POST']){
+      const req={method,query:{__duck_route:route},headers:{host:'example.com',origin:'https://example.com'},env:{SECRETJ_DUCK_ORIGINAL_ENABLED:'true',SECRETJ_DUCK_SIGNING_SECRET:'fixture-test-secret-01234567890123456789'},body:{}};
+      const original=await invoke(handler,req),routed=await invoke(router,req);
+      assert.equal(routed.status,original.status);assert.deepEqual(routed.body,original.body);assert.deepEqual(routed.headers,original.headers);assert.ok(routed.status>=400);
+    }
+  }
+  for(const query of [{__duck_route:'unknown'},{__duck_route:['tailor','provider']},{__duck_route:'provider',__legacy_email_route:'test'}]){
+    assert.equal((await invoke(router,{method:'POST',query,headers:{},body:{}})).status,404);
+  }
 });

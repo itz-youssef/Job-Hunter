@@ -30,7 +30,7 @@ test('Duck has responsive and print styles and account-scoped integration',()=>{
 });
 
 test('Duck uses existing Groq secret, shared budget and rejects fabricated numeric claims',async()=>{
- const core=require('../lib/secretj/core'),handler=require('../api/secretj-duck'),B=require('../lib/secretj/botfolio');
+ const core=require('../lib/secretj/core'),handler=require('../lib/secretj/duck-ai-handler'),B=require('../lib/secretj/botfolio');
  const calls=[],uid='duck-test-user',previous=global.fetch;
  core.setQueryForTests(async(sql,args)=>{
   calls.push({sql,args});

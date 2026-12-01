@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
-const edge=require('../lib/secretj/duck-runtime-proxy'),provider=require('../api/secretj-duck-provider');
+const edge=require('../lib/secretj/duck-runtime-proxy'),provider=require('../lib/secretj/duck-provider-handler');
 const id='e07bb2d6-a213-45d0-ab23-e5051967a616',secret='test-signing-secret-'.repeat(4);
 test('edge signs account identity and provider rejects member assertions',()=>{
  const token=edge.assertion(id,secret,1000);

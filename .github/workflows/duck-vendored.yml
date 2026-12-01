@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - 'products/duck/**'
-      - 'api/secretj-duck-provider.js'
+      - 'lib/secretj/duck-provider-handler.js'
+      - 'api/legacy-email.js'
+      - 'vercel.json'
       - 'lib/secretj/duck-runtime-proxy.js'
       - 'tests/test_duck_tenant.cjs'
       - 'scripts/test_duck_tenant.py'
