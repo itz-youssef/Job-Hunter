@@ -38,12 +38,17 @@ async function sync(env,request=fetch,report=console.log){
  const now=Math.floor(Date.now()/1000);
  const raw=Buffer.from(JSON.stringify({aud:'secretj-duck-v1',sub:'00000000-0000-4000-8000-000000000315',purpose:'member',iat:now,exp:now+120})).toString('base64url');
  const signed=raw+'.'+createHmac('sha256',values.SECRETJ_DUCK_SIGNING_SECRET).update(raw).digest('base64url');
- let signedData;
+ let result,signedData;
  try{
-  const result=await request(values.SECRETJ_DUCK_RUNTIME_ORIGIN+'/duck/matcher/api/v1/resumes/list?include_master=true',{headers:{'x-secretj-duck-account':signed},signal:AbortSignal.timeout(30000),redirect:'error'});
-  if(result.status!==200)throw Error();
-  signedData=await result.json();
- }catch{throw Error('Signed runtime/database preflight failed; check Northflank signing key and database connection');}
+  result=await request(values.SECRETJ_DUCK_RUNTIME_ORIGIN+'/duck/matcher/api/v1/resumes/list?include_master=true',{headers:{'x-secretj-duck-account':signed},signal:AbortSignal.timeout(30000),redirect:'error'});
+ }catch{throw Error('Signed native request failed before HTTP response (network, timeout or redirect); inspect Northflank deployment logs');}
+ if(result.status===401)throw Error('Signed native request HTTP 401: Northflank rejected the assertion. Verify the identical signing secret in GitHub and Northflank and the runtime clock.');
+ if(result.status===400)throw Error('Signed native request HTTP 400: check the Northflank ALLOWED_HOSTS and upstream forwarded host.');
+ if(result.status===403)throw Error('Signed native request HTTP 403: check the deployed tenant middleware and endpoint allowlist.');
+ if(result.status>=500)throw Error('Signed native request HTTP '+result.status+': inspect Northflank backend logs; check dedicated Neon DIRECT (non-pooler) URL, schema initialization and runtime resources.');
+ if(result.status!==200)throw Error('Signed native request unexpected HTTP '+result.status+'; verify the native API route.');
+ try{signedData=await result.json();}catch{throw Error('Signed native request HTTP 200 but response is not JSON; check Next.js routing.');}
+
  if(!Array.isArray(signedData.data)||signedData.data.length!==0)throw Error('Synthetic tenant read failed isolation check');
  report('Signed native database read verified for empty synthetic tenant.');
 
