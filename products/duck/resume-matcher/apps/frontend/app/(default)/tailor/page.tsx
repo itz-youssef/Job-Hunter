@@ -70,6 +70,19 @@ export default function TailorPage() {
   const countedResumes = useRef(new Set<string>());
   const confirmationBusy = useRef(false);
   const [jobDescription, setJobDescription] = useState('');
+  // Secret J: one-time handoff from Duck's existing CV Holder and Saved Jobs.
+  const duckMasterId = useRef<string | null>(null);
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK !== 'true') return;
+    try {
+      const raw = sessionStorage.getItem('secretj_duck_handoff');
+      if (!raw) return;
+      sessionStorage.removeItem('secretj_duck_handoff');
+      const value = JSON.parse(raw);
+      if (typeof value.description === 'string') setJobDescription(value.description);
+      if (typeof value.resumeId === 'string') duckMasterId.current = value.resumeId;
+    } catch { /* default original workflow remains available */ }
+  }, []);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [masterResumeId, setMasterResumeId] = useState<string | null>(null);
@@ -169,6 +182,7 @@ export default function TailorPage() {
         const ready = rows.filter((r) => r.is_master && r.processing_status === 'ready');
         const storedId = localStorage.getItem('master_resume_id');
         const initial =
+          ready.find((r) => r.resume_id === duckMasterId.current) ??
           ready.find((r) => r.is_default_master) ??
           ready.find((r) => r.resume_id === storedId) ??
           ready[0];
