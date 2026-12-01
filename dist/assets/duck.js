@@ -41,7 +41,7 @@ $('native-builder').onclick=()=>task(async()=>{
   resumeId=result.resume_id;
  }
  await verify(id);
- sessionStorage.setItem('secretj_duck_handoff',JSON.stringify({resumeId,description}));
+ sessionStorage.setItem('secretj_duck_handoff',JSON.stringify({resumeId,description,owner:id}));
  location.assign('/duck/matcher/tailor');
 });
 $('load-cv').onclick=()=>task(async()=>{const id=await verify();status('Reading your saved CV…');const data=await api(scope('cv'));if(!data.found||!data.file)throw Error('No CV saved. Upload one in CV Holder.');const f=data.file,bytes=Uint8Array.from(atob(f.base64),x=>x.charCodeAt(0));const text=await window.SecretJCVParser.extractText(new File([bytes],f.original_name,{type:f.mime_type}));await verify(id);if(!text.trim()||text.length>18000)throw Error('CV text is empty or too long.');$('source').value=text;$('cv-name').textContent=f.original_name;$('draft-panel').hidden=true;status('Master CV loaded. Review the extracted text.');});
