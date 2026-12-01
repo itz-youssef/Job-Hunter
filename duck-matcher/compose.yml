@@ -1,0 +1,32 @@
+# Full, unmodified backend and renderer; frontend receives only a small handoff patch.
+services:
+  resume-matcher:
+    build:
+      context: ./upstream
+    environment:
+      FRONTEND_BASE_URL: http://resume-matcher:3000
+      ALLOWED_HOSTS: resume-matcher,localhost,127.0.0.1
+      LLM_PROVIDER: groq
+      LLM_MODEL: openai/gpt-oss-120b
+      LLM_API_KEY: ${GROQ_API_KEY:?provide privately on the host}
+      LOG_LEVEL: WARNING
+    volumes:
+      - matcher-owner-data:/app/backend/data
+    restart: unless-stopped
+  gateway:
+    build:
+      context: .
+      dockerfile: Gateway.Dockerfile
+    environment:
+      DUCK_MATCHER_SIGNING_SECRET: ${DUCK_MATCHER_SIGNING_SECRET:?required}
+      DUCK_MATCHER_OWNER_ID: ${DUCK_MATCHER_OWNER_ID:?required}
+      SECRETJ_ORIGIN: ${SECRETJ_ORIGIN:?required}
+      DUCK_MATCHER_ORIGIN: ${DUCK_MATCHER_ORIGIN:?required}
+    ports:
+      - "127.0.0.1:4100:4100"
+    depends_on:
+      resume-matcher:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  matcher-owner-data:

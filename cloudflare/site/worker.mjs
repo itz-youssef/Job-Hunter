@@ -8,6 +8,7 @@ import authHandler from '../../api/secretj-auth.js';
 import botfolioHandler from '../../api/secretj-botfolio.js';
 import dataHandler from '../../api/secretj-data.js';
 import duckHandler from '../../api/secretj-duck.js';
+import matcherHandler from '../../api/secretj-matcher.js';
 import adminHandler from '../../api/secretj-admin.js';
 import healthHandler from '../../api/secretj-health.js';
 import linkedinHandler from '../../api/secretj-linkedin.js';
@@ -35,6 +36,7 @@ const handlers = new Map([
   ['/api/secretj-botfolio',botfolioHandler],
   ['/api/secretj-data',dataHandler],
   ['/api/secretj-duck',duckHandler],
+  ['/api/secretj-matcher',matcherHandler],
   ['/api/secretj-admin',adminHandler],
   ['/api/secretj-health',healthHandler],
   ['/api/secretj-linkedin',linkedinHandler],

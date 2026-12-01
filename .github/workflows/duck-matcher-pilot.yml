@@ -1,0 +1,30 @@
+name: Original Resume Matcher pilot
+on:
+  pull_request:
+    paths:
+      - 'duck-matcher/**'
+      - 'api/secretj-matcher.js'
+      - 'lib/secretj/duck-matcher-ticket.js'
+      - 'tests/test_duck_matcher.cjs'
+permissions:
+  contents: read
+jobs:
+  integration-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/test_duck_matcher.cjs
+      - run: node --check duck-matcher/gateway.cjs
+      - name: Verify full pinned upstream checkout and frontend handoff patch
+        run: |
+          git clone --no-checkout https://github.com/srbhr/Resume-Matcher.git duck-matcher/upstream
+          git -C duck-matcher/upstream checkout --detach 959e4587dab33d7ff849d822b8182e11e7669dfc
+          node duck-matcher/patch-upstream.cjs
+          test -f duck-matcher/upstream/Dockerfile
+          test -f duck-matcher/upstream/LICENSE
+          test -f duck-matcher/upstream/apps/backend/app/pdf.py
+          git -C duck-matcher/upstream diff --check
