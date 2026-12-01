@@ -11,6 +11,7 @@ import json
 import time
 from collections.abc import AsyncIterator, Iterator
 from contextlib import contextmanager
+from app.secretj_context import scoped_key
 
 _REGISTRY: dict[str, dict[str, str]] = {}
 _MAX_ENTRIES = 256
@@ -25,6 +26,8 @@ _POLL_SECONDS = 0.25
 def tracked_progress(progress_id: str | None, stage: str) -> Iterator[dict[str, str]]:
     """Yield the stage dict for one operation, registered when an id is given."""
     progress = {"stage": stage}
+    if progress_id:
+        progress_id = scoped_key(progress_id)
     if progress_id:
         while len(_REGISTRY) >= _MAX_ENTRIES:
             _REGISTRY.pop(next(iter(_REGISTRY)))
@@ -49,6 +52,7 @@ def _forget(progress_id: str, progress: dict[str, str]) -> None:
 
 async def progress_events(progress_id: str, max_seconds: float) -> AsyncIterator[str]:
     """Server-sent events: one ``data`` line per new stage, then ``done``."""
+    progress_id = scoped_key(progress_id)
     deadline = time.monotonic() + max_seconds
     registration_deadline = time.monotonic() + _REGISTRATION_WAIT_SECONDS
     last_stage: str | None = None
