@@ -5,7 +5,10 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
   const u=new URL(req.url,'http://localhost');
   const reply=d=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(d));};
   if(u.pathname==='/api/secretj-auth')return reply({ok:true,user:{id:'duck-test',email:'test@example.com'}});
+  if(u.pathname==='/duck/matcher/api/v1/resumes/upload')return reply({resume_id:'native-resume',processing_status:'ready'});
+  if(u.pathname==='/duck/matcher/tailor'){res.setHeader('Content-Type','text/html');return res.end('<html><body>Native builder fixture</body></html>');}
   if(u.pathname==='/api/secretj-data'){
+   if(u.searchParams.get('scope')==='cv')return reply({ok:true,found:true,file:{original_name:'example.pdf',mime_type:'application/pdf',base64:'JVBERi0='}});
    if(u.searchParams.get('scope')==='saved')return reply({ok:true,jobs:[{job_key:'test-role',job_snapshot:{title:'React developer',company:'Example'}}]});
    if(u.searchParams.get('scope')==='applications')return reply({ok:true,applications:[{job_key:'test-role',company:'Example',title:'React developer',stage:'applied',notes:''}]});
   }
@@ -22,11 +25,14 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'/duck.html#tailor');await page.locator('#member').waitFor({state:'visible'});
-   await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
    await page.locator('#jd').fill('React components developer');
-   await page.locator('#tailor-run').click();
-   await page.locator('#draft-panel').waitFor({state:'visible'});
-   assert.match(await page.locator('#draft').inputValue(),/- Built React components\n- Used Python/);
+   await page.locator('#native-consent').check();
+   assert.equal(await page.locator('#tailor-run').isVisible(),false);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tailor overflow '+width);
+   await Promise.all([page.waitForURL('**/duck/matcher/tailor'),page.locator('#native-builder').click()]);
+   const handoff=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('secretj_duck_handoff')));
+   assert.deepEqual(handoff,{resumeId:'native-resume',description:'React components developer',owner:'duck-test'});
+   await page.goto(base+'/duck.html#applications');await page.locator('#member').waitFor({state:'visible'});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tailor overflow '+width);
    await page.locator('aside a[href="#applications"]').click();await page.locator('#applications').waitFor({state:'visible'});
    assert.match(await page.locator('#application-list').innerText(),/React developer/);
