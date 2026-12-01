@@ -1,0 +1,34 @@
+name: Vendored Duck integration checks
+on:
+  pull_request:
+    paths:
+      - 'products/duck/**'
+      - 'api/secretj-duck-provider.js'
+      - 'lib/secretj/duck-runtime-proxy.js'
+      - 'tests/test_duck_tenant.cjs'
+      - 'scripts/test_duck_tenant.py'
+      - '.github/workflows/duck-vendored.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: node --test tests/test_duck_tenant.cjs
+      - run: python scripts/test_duck_tenant.py
+      - run: python -m compileall -q products/duck/resume-matcher/apps/backend/app
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build complete original engine, Next frontend and Chromium renderer
+        run: docker build --build-arg NEXT_PUBLIC_SECRETJ_DUCK=true --build-arg NEXT_PUBLIC_API_URL=/duck/matcher -t secretj-duck-ci products/duck/resume-matcher

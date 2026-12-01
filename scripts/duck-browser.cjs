@@ -6,6 +6,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
   const reply=d=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(d));};
   if(u.pathname==='/api/secretj-auth')return reply({ok:true,user:{id:'duck-test',email:'test@example.com'}});
   if(u.pathname==='/api/secretj-data'){
+   if(u.searchParams.get('scope')==='avatar')return reply({ok:true,found:true,file:{mime_type:'image/png',base64:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2sAAAAASUVORK5CYII='}});
    if(u.searchParams.get('scope')==='saved')return reply({ok:true,jobs:[{job_key:'test-role',job_snapshot:{title:'React developer',company:'Example'}}]});
    if(u.searchParams.get('scope')==='applications')return reply({ok:true,applications:[{job_key:'test-role',company:'Example',title:'React developer',stage:'applied',notes:''}]});
   }
@@ -22,6 +23,14 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'/duck.html#tailor');await page.locator('#member').waitFor({state:'visible'});
+   await page.locator('#duck-profile-photo').waitFor({state:'visible'});
+   assert.equal(await page.locator('#account').isVisible(),false);
+   const menu=page.locator('#duck-profile-menu'),summary=menu.locator('summary');
+   await summary.hover();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
+   assert.ok(await page.locator('.duck-account-dropdown a').first().isVisible());
+   await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('open'),null);
+   await summary.click();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
+   await page.locator('#jd').click();assert.equal(await menu.getAttribute('open'),null);
    await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
    await page.locator('#jd').fill('React components developer');
    await page.locator('#tailor-run').click();
