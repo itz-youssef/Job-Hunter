@@ -52,6 +52,17 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    const footer=page.locator('.duck-footer');
    assert.ok(await footer.isVisible(),'shared footer '+width);
    assert.equal(await footer.locator('nav').count(),3);
+   assert.equal(await footer.locator('.duck-footer-linkedin').getAttribute('href'),'https://www.linkedin.com/company/secretj/home/');
+   assert.equal(await footer.locator('a[href="/?section=products#home"]').count(),1);
+   assert.equal(await footer.locator('a[href="/?section=how#hunter"]').count(),1);
+   assert.equal(await footer.locator('a[href="/?section=about#home"]').count(),1);
+   const chrome=await page.evaluate(()=>{
+    const brand=document.querySelector('.duck-header .brand').getBoundingClientRect(),f=document.querySelector('.duck-footer'),r=f.getBoundingClientRect(),g=f.querySelector('.duck-footer-grid'),links=[...f.querySelectorAll('a')];
+    return {brandLeft:brand.left,footerHeight:r.height,footerWidth:r.width,gridColumns:getComputedStyle(g).gridTemplateColumns.split(' ').length,contained:links.every(a=>{const b=a.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})};
+   });
+   assert.ok(chrome.brandLeft<=21&&chrome.brandLeft>=10,'edge-aligned brand '+width);
+   assert.ok(chrome.contained&&Math.abs(chrome.footerWidth-width)<=1&&chrome.gridColumns===(width<=820?2:4),'footer responsive geometry '+width);
+   assert.ok(chrome.footerHeight<(width<=820?500:330),'compact footer '+width+' '+JSON.stringify(chrome));
    const neutral=async()=>page.evaluate(()=>{
     const css=getComputedStyle(document.documentElement);
     return ['--bg','--panel','--text','--muted','--border','--button','--button-text'].every(k=>{
@@ -62,10 +73,19 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    });
    assert.ok(await neutral(),'neutral palette '+width);
    const menu=page.locator('#duck-profile-menu'),summary=menu.locator('summary');
-   await summary.hover();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
-   assert.ok(await page.locator('.duck-account-dropdown a').first().isVisible());
+   const dropdown=page.locator('.duck-account-dropdown');
+   await summary.hover();
+   assert.equal(await dropdown.isVisible(),false,'hover must not open '+width);
+   await summary.click();await dropdown.waitFor({state:'visible'});
+   assert.ok(await dropdown.locator('a').first().isVisible());
+   assert.equal(await dropdown.locator('#duck-admin-link').isVisible(),false,'member admin link stays hidden');
+   assert.deepEqual(await dropdown.locator('a:visible').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/duck.html','/account.html?view=preferences']);
+   await page.mouse.move(1,1);
+   assert.equal(await dropdown.isVisible(),true,'pointer leave must not close '+width);
+   await summary.click();assert.equal(await dropdown.isVisible(),false);
+   await summary.focus();await page.keyboard.press('Enter');await dropdown.waitFor({state:'visible'});
    await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('open'),null);
-   await summary.click();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
+   await summary.click();await dropdown.waitFor({state:'visible'});
    await page.locator('#jd').click();assert.equal(await menu.getAttribute('open'),null);
    await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'2');
@@ -99,11 +119,27 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
     assert.equal(overview.stacked,!wide,'overview card grid '+theme+' '+width);
     assert.ok(!overview.overflow&&overview.layouts.every(l=>l.contained&&l.svg&&(theme==='dark'&&wide?l.side:l.above)),'overview reference geometry '+theme+' '+width);
     assert.ok(await footer.isVisible(),'overview footer '+theme+' '+width);
+    assert.equal(await footer.evaluate(e=>getComputedStyle(e).backgroundColor),theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)');
     await page.locator('#home .overview-feature a[href="#tailor"]').click();
     await page.locator('#tailor').waitFor({state:'visible'});
     assert.equal(await page.locator('.duck-overview-hero-art').isVisible(),false);
     assert.ok(await mark.evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>0),'Duck mark '+theme+' '+width);
     assert.equal(await page.locator('.tailor-steps').isVisible(),theme==='dark');
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await summary.hover();assert.equal(await dropdown.isVisible(),false);
+    await summary.click();await dropdown.waitFor({state:'visible'});
+    const popup=await dropdown.evaluate(e=>{
+     const s=getComputedStyle(e),r=e.getBoundingClientRect(),a=e.querySelector('a'),as=getComputedStyle(a),trigger=e.previousElementSibling.getBoundingClientRect();
+     return {bg:s.backgroundColor,border:s.borderTopColor,radius:s.borderRadius,shadow:s.boxShadow,width:r.width,left:r.left,right:r.right,bottom:r.bottom,gap:r.top-trigger.bottom,color:as.color,font:as.fontSize,weight:as.fontWeight,signout:getComputedStyle(e.querySelector('#duck-signout')).color,row:a.getBoundingClientRect().height};
+    });
+    assert.equal(popup.bg,theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)');
+    assert.equal(popup.border,theme==='dark'?'rgb(52, 52, 52)':'rgb(220, 220, 220)');
+    assert.equal(popup.color,theme==='dark'?'rgb(245, 245, 245)':'rgb(17, 17, 17)');
+    assert.equal(popup.radius,'13px');assert.match(popup.shadow,/rgba\(0, 0, 0, 0\.13[0-9]*\).*0px 18px 50px 0px/);assert.equal(popup.font,'13px');assert.equal(popup.weight,'700');assert.equal(popup.signout,'rgb(180, 65, 65)');
+    assert.ok(popup.left>=0&&popup.right<=width+1&&popup.bottom<=900&&Math.abs(popup.width-225)<=1&&Math.abs(popup.gap-8)<=1&&popup.row>=43,'profile geometry '+theme+' '+width);
+    await dropdown.locator('a').first().hover();
+    assert.equal(await dropdown.locator('a').first().evaluate(e=>getComputedStyle(e).backgroundColor),theme==='dark'?'rgb(18, 18, 18)':'rgb(245, 244, 242)');
+    await page.keyboard.press('Escape');assert.equal(await dropdown.isVisible(),false);
     const tailor=await page.evaluate(()=>{
      const r=e=>e.getBoundingClientRect(),cards=[...document.querySelectorAll('#tailor .tailor-inputs>.panel')],steps=document.querySelector('.tailor-steps'),native=document.querySelector('.native-panel');
      const contained=cards.every(c=>[...c.querySelectorAll('svg,textarea,select,button,.tailor-state')].every(e=>r(e).left>=r(c).left-1&&r(e).right<=r(c).right+1&&r(e).top>=r(c).top-1&&r(e).bottom<=r(c).bottom+1));
@@ -120,5 +156,13 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    }
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
+  const touch=await browser.newPage({viewport:{width:320,height:360},isMobile:true,hasTouch:true});
+  await touch.goto(base+'/duck.html#home');
+  await touch.locator('#duck-profile-photo').waitFor({state:'visible'});
+  const trigger=touch.locator('#duck-profile-menu summary'),popup=touch.locator('.duck-account-dropdown');
+  await trigger.tap();await popup.waitFor({state:'visible'});
+  assert.ok(await popup.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&e.scrollHeight>e.clientHeight;}),'short touch viewport scroll containment');
+  await trigger.tap();assert.equal(await popup.isVisible(),false);
+  await touch.close();
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
