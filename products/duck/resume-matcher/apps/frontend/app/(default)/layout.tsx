@@ -16,7 +16,15 @@ export default function DefaultLayout({ children }: { children: React.ReactNode 
             <MotionProvider>
               <EffectsProvider>
                 <BlockDissolveProvider>
-                  <main className="min-h-screen flex flex-col">{children}</main>
+                  <main className="min-h-screen flex flex-col">
+                    {process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' && (
+                      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b" style={{background:'#f7f5ef',color:'#30291d'}}>
+                        <a href="/duck.html" className="font-bold">Secret J. / Duck</a>
+                        <nav className="flex flex-wrap gap-4 text-sm"><a href="/duck.html#applications">Application tracker</a><a href="/#saved">Saved jobs</a><a href="/#cv">CV Holder</a></nav>
+                      </div>
+                    )}
+                    {children}
+                  </main>
                 </BlockDissolveProvider>
               </EffectsProvider>
             </MotionProvider>
