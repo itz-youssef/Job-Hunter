@@ -12,7 +12,8 @@ async function body(req){let n=0;const chunks=[];for await(const chunk of req){n
 function session(req){const cookie=String(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='));return T.verify(cookie?.slice(COOKIE.length+1),secret,'session',owner);}
 function headersFor(req){const out={...req.headers};for(const k of ['cookie','authorization','connection','proxy-authorization','proxy-connection','upgrade','te','trailer','transfer-encoding','forwarded','x-forwarded-for','x-forwarded-host','x-forwarded-proto'])delete out[k];out.host=upstream.host;if(out.origin)out.origin=upstream.origin;return out;}
 function proxy(req,res,url){
- const upstreamReq=http.request(new URL(url.pathname+url.search,upstream),{method:req.method,headers:headersFor(req),timeout:280000},r=>{
+ const target=new URL(upstream);target.pathname=url.pathname;target.search=url.search;
+ const upstreamReq=http.request(target,{method:req.method,headers:headersFor(req),timeout:280000},r=>{
   const headers={...r.headers};for(const k of ['set-cookie','connection','transfer-encoding','keep-alive','upgrade'])delete headers[k];
   headers['cache-control']='private, no-store';headers['referrer-policy']='no-referrer';headers['x-content-type-options']='nosniff';
   if(headers.location){try{const target=new URL(headers.location,upstream);if(target.origin===upstream.origin)headers.location=target.pathname+target.search+target.hash;}catch{}}
@@ -50,7 +51,7 @@ async function launch(req,res){
 }
 http.createServer(async(req,res)=>{
  try{const url=new URL(req.url,publicOrigin);
-  if(url.origin!==publicOrigin)return send(res,400,'Invalid URL.');
+  if(url.origin!==publicOrigin||!req.url.startsWith('/')||req.url.startsWith('//'))return send(res,400,'Invalid URL.');
   if(url.pathname==='/__duck/launch')return await launch(req,res);
   if(!session(req))return send(res,401,'Open the private Resume Matcher pilot from Secret J Duck.');
   if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers.origin!==publicOrigin)return send(res,403,'Origin not permitted.');
