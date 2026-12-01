@@ -19,12 +19,37 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
  let browser;
  try{
   browser=await chromium.launch({headless:true});const base='http://127.0.0.1:'+server.address().port;
-  for(const width of [320,375,768,1024,1440]){
+  for(const width of [320,375,640,768,820,821,1024,1440,1920,2560,3440]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'/duck.html#tailor');await page.locator('#member').waitFor({state:'visible'});
    await page.locator('#duck-profile-photo').waitFor({state:'visible'});
+   const layout=await page.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    const shell=rect('.shell'),main=rect('#workspace'),aside=rect('.shell > aside'),hero=rect('.hero');
+    const panels=Array.from(document.querySelectorAll('#tailor .tiles > .panel')).map(e=>e.getBoundingClientRect());
+    return {shellLeft:shell.left,shellRight:shell.right,mainLeft:main.left,mainRight:main.right,asideRight:aside.right,heroLeft:hero.left,heroRight:hero.right,heroWidth:hero.width,mainWidth:main.width,stacked:Math.abs(panels[0].left-panels[1].left)<2};
+   });
+   assert.ok(Math.abs(layout.shellLeft)<2 && Math.abs(layout.shellRight-width)<2,'shell must fill viewport '+width);
+   assert.ok(Math.abs(layout.mainRight-width)<2,'workspace must fill available width '+width);
+   if(width>820){
+    assert.ok(Math.abs(layout.mainLeft-layout.asideRight)<2,'desktop sidebar adjacency '+width);
+    assert.ok(layout.heroWidth>layout.mainWidth-110,'desktop hero must use available width '+width);
+   }else assert.ok(Math.abs(layout.mainLeft)<2,'mobile workspace starts at viewport edge '+width);
+   assert.equal(layout.stacked,width<=640||(width>820&&width<=1100),'editor layout breakpoint '+width);
    assert.equal(await page.locator('#account').isVisible(),false);
+   const footer=page.locator('.duck-footer');
+   assert.ok(await footer.isVisible(),'shared footer '+width);
+   assert.equal(await footer.locator('nav').count(),3);
+   const neutral=async()=>page.evaluate(()=>{
+    const css=getComputedStyle(document.documentElement);
+    return ['--bg','--panel','--text','--muted','--border','--button','--button-text'].every(k=>{
+     let h=css.getPropertyValue(k).trim().slice(1);
+     if(h.length===3)h=h.split('').map(x=>x+x).join('');
+     return h.length===6&&h.slice(0,2)===h.slice(2,4)&&h.slice(2,4)===h.slice(4,6);
+    });
+   });
+   assert.ok(await neutral(),'neutral palette '+width);
    const menu=page.locator('#duck-profile-menu'),summary=menu.locator('summary');
    await summary.hover();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
    assert.ok(await page.locator('.duck-account-dropdown a').first().isVisible());
@@ -42,6 +67,12 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tracker overflow '+width);
    await page.locator('#theme').click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dark theme overflow '+width);
+   assert.ok(await neutral(),'alternate neutral theme '+width);
+   assert.ok(await footer.isVisible(),'tracker footer '+width);
+   await footer.locator('a[href="#home"]').click();
+   await page.locator('#home').waitFor({state:'visible'});
+   assert.ok(await footer.isVisible(),'overview footer '+width);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overview overflow '+width);
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
  }finally{if(browser)await browser.close();server.close();}

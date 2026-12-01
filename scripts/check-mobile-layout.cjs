@@ -116,6 +116,7 @@ for(const width of [320,375,768,1440,1920]){
 }
 
 // The Job Feed redesign has its own isolated visual and responsive contract.
+// The shared workspace background intentionally shows through transparent hero surfaces.
 for(const width of [320,375,768,1024,1440,1920,2560]){
  for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:900});
@@ -133,7 +134,7 @@ for(const width of [320,375,768,1024,1440,1920,2560]){
    return {aligned,scroll:document.documentElement.scrollWidth,heroBg:getComputedStyle(hero).backgroundColor,art:getComputedStyle(hero,'::before').backgroundImage,title:getComputedStyle(title).textTransform,radius:getComputedStyle(panel).borderRadius,active:getComputedStyle(document.querySelector('#navigation button.active')).backgroundColor,metrics:[...hero.querySelectorAll('.feed-metric strong')].map(e=>e.textContent),columns:getComputedStyle(row).gridTemplateColumns.split(' ').length,contained:[hero,panel,...panel.querySelectorAll('input,select,button')].every(inside)};
   });
   const dark=theme==='dark';
-  if(design.scroll>width+1||!design.contained||!design.aligned||design.heroBg!==(dark?'rgb(14, 14, 14)':'rgb(233, 232, 230)')||!design.art.includes('radial-gradient')||design.title!=='uppercase'||design.radius!=='0px'||design.active!==(dark?'rgb(255, 255, 255)':'rgb(17, 17, 17)')||design.metrics.length!==2||design.metrics.some(x=>!/^\d+$/.test(x))||design.columns!==(width<=430?1:width<=750?2:3))failures.push({job_feed_editorial:width,theme,...design});
+  if(design.scroll>width+1||!design.contained||!design.aligned||design.heroBg!=='rgba(0, 0, 0, 0)'||!design.art.includes('radial-gradient')||design.title!=='uppercase'||design.radius!=='0px'||design.active!==(dark?'rgb(255, 255, 255)':'rgb(17, 17, 17)')||design.metrics.length!==2||design.metrics.some(x=>!/^\d+$/.test(x))||design.columns!==(width<=430?1:width<=750?2:3))failures.push({job_feed_editorial:width,theme,...design});
   const search=page.locator('#job-search');
   await search.fill('unlikely-job-feed-test-query-99999');
   await page.waitForFunction(()=>document.getElementById('feed-match-count')?.textContent==='0');
@@ -146,6 +147,7 @@ for(const width of [320,375,768,1024,1440,1920,2560]){
 }
 
 // Mobile header precedes all navigation, and every job tab is immediately available.
+// Duck replaces the old in-workspace Resume route; exercise its actual link.
 for(const width of [320,375,430,600,750]){
  for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:812});
@@ -163,14 +165,14 @@ for(const width of [320,375,430,600,750]){
   });
   if(layout.headerTop>2||layout.headerBottom>layout.sideTop+1||layout.sideBottom>layout.mainTop+1||layout.mainTop>300||layout.scroll>width+1||layout.tabs!==4||!layout.contained||!layout.shortcutsHidden||!layout.profileVisible)failures.push({compact_mobile_header:width,theme,...layout});
   await toggle.click();
-  if(await toggle.getAttribute('aria-expanded')!=='true'||!await page.locator('#navigation [data-page="resume"]').isVisible()||!await page.locator('#account-link').isVisible())failures.push({mobile_menu_open:width,theme});
+  if(await toggle.getAttribute('aria-expanded')!=='true'||!await page.locator('#navigation a.duck-nav-link[href="/duck.html"]').isVisible()||!await page.locator('#account-link').isVisible())failures.push({mobile_menu_open:width,theme});
   await page.keyboard.press('Escape');
-  if(await toggle.getAttribute('aria-expanded')!=='false'||await page.locator('#navigation [data-page="resume"]').isVisible())failures.push({mobile_menu_close:width,theme});
+  if(await toggle.getAttribute('aria-expanded')!=='false'||await page.locator('#navigation a.duck-nav-link[href="/duck.html"]').isVisible())failures.push({mobile_menu_close:width,theme});
   await page.locator('#navigation [data-page="saved"]').click();
   await page.waitForFunction(()=>document.getElementById('page-label').textContent==='Saved Jobs');
   await page.setViewportSize({width:1440,height:900});
   await page.waitForFunction(()=>document.getElementById('sj-workspace-sidebar').parentElement.classList.contains('layout'));
-  if(await toggle.isVisible()||!await page.locator('#navigation [data-page="resume"]').isVisible())failures.push({desktop_restoration:width,theme});
+  if(await toggle.isVisible()||!await page.locator('#navigation a.duck-nav-link[href="/duck.html"]').isVisible())failures.push({desktop_restoration:width,theme});
  }
 }
 
@@ -185,7 +187,7 @@ for(const width of [320,375,768,1440]){
    await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&document.body.classList.contains('jh-editorial'),theme);
    await page.locator('#main-content .feed-metrics').waitFor({state:'visible'});
    const data=await page.evaluate(()=>{const hero=document.querySelector('#main-content>.section-top'),s=getComputedStyle(hero);return {scroll:document.documentElement.scrollWidth,bg:s.backgroundColor,art:getComputedStyle(hero,'::before').backgroundImage,title:getComputedStyle(hero.querySelector('h1')).textTransform,remove:!!document.querySelector('#main-content [data-remove]')};});
-   if(data.scroll>width+1||data.bg!==(theme==='dark'?'rgb(14, 14, 14)':'rgb(233, 232, 230)')||!data.art.includes('radial-gradient')||data.title!=='uppercase'||data.remove)failures.push({companion:route,width,theme,...data});
+   if(data.scroll>width+1||data.bg!=='rgba(0, 0, 0, 0)'||!data.art.includes('radial-gradient')||data.title!=='uppercase'||data.remove)failures.push({companion:route,width,theme,...data});
    const surfaces=await page.evaluate(()=>[...document.querySelectorAll('#main-content .sj-editorial-summary :is(div,p,strong),#main-content p.tiny')].map(e=>getComputedStyle(e).backgroundColor));
    if(surfaces.some(bg=>bg!=='rgba(0, 0, 0, 0)'))failures.push({editorial_text_background:route,width,theme,surfaces});
    if(route==='companies'){
@@ -219,7 +221,7 @@ for(const width of [375,1440]){
   });
   if(props.left<0||props.right>width+1||Math.abs(props.width-225)>1||props.radius!=='13px'||props.bg!==(theme==='dark'?'rgb(13, 13, 13)':'rgb(255, 255, 255)')||props.font!=='13px'||props.weight!=='700'||props.linkHeight<43||props.email!=='none'||props.signout!==(theme==='dark'?'rgb(255, 156, 156)':'rgb(180, 65, 65)'))failures.push({jobhunter_menu_style:theme,width,...props});
   const links=await dropdown.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-  if(JSON.stringify(links)!==JSON.stringify(['overview','profile','documents','saved','applications','preferences','admin'].map(v=>'/account.html?view='+v)))failures.push({jobhunter_menu_links:links});
+  if(JSON.stringify(links)!==JSON.stringify(['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/duck.html','/account.html?view=preferences','/account.html?view=admin']))failures.push({jobhunter_menu_links:links});
   // The mobile dropdown intentionally overlays the heading's center.
   // Click a genuinely uncovered, non-interactive page point instead.
   const outside=await page.evaluate(()=>{
@@ -329,7 +331,7 @@ for(const w of [320,375,390,430,600,768,900,1024,1280,1440,1920,2560,3840]){
    const blocks=[...grid.children].map(n=>n.getBoundingClientRect()),links=[...el.querySelectorAll('a')].map(a=>({label:a.textContent.trim(),href:a.getAttribute('href')}));
    return {width:r.width,left:r.left,right:r.right,mainLeft:main.left,mainRight:main.right,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,background:getComputedStyle(el).backgroundColor,contained:blocks.every(b=>b.left>=r.left-1&&b.right<=r.right+1),links,legacyHidden:getComputedStyle(document.querySelector('.bf-footer')).display==='none',social:el.querySelector('.bf-footer-linkedin')?.getAttribute('aria-label')};
   });
-  if(!foot.contained||Math.abs(foot.left-foot.mainLeft)>1||Math.abs(foot.right-foot.mainRight)>1||foot.columns!==(foot.width>=1040?4:foot.width>=380?2:1)||foot.background!==(theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)')||!foot.legacyHidden||foot.links.length!==10||!foot.social||!foot.links.some(x=>x.href==='/terms.html')||!foot.links.some(x=>x.href==='/privacy.html'))failures.push({botfolio_footer:w,theme,...foot});
+  if(!foot.contained||Math.abs(foot.left-foot.mainLeft)>1||Math.abs(foot.right-foot.mainRight)>1||foot.columns!==(foot.width>=1040?4:foot.width>=380?2:1)||foot.background!==(theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)')||!foot.legacyHidden||foot.links.length!==11||foot.links.filter(x=>x.href==='/duck.html'&&x.label==='Duck · Beta').length!==1||!foot.social||!foot.links.some(x=>x.href==='/terms.html')||!foot.links.some(x=>x.href==='/privacy.html'))failures.push({botfolio_footer:w,theme,...foot});
   if([375,1440].includes(w))await page.locator('.bf-intro-footer').screenshot({path:'botfolio-footer-'+theme+'-'+w+'.png',animations:'disabled'});
   for(const view of ['home','botfolio','create','guides']){
    await page.locator('.bf-sidebar nav [data-bf-view="'+view+'"]').click();
@@ -383,7 +385,7 @@ for(const w of [375,1440]){
  await page.locator('#bf-profile-menu summary').click();
  await page.locator('.bf-account-dropdown').waitFor({state:'visible'});
  const links=await page.locator('#bf-profile-menu .bf-account-dropdown a:visible').allTextContents();
- if(links.join('|')!=='Dashboard|My profile|CV & photo|Saved jobs|Applications|Settings & alerts|Admin console')failures.push({botfolio_account_links:w,links});
+ if(links.join('|')!=='Dashboard|My profile|CV & photo|Saved jobs|Duck|Settings & alerts|Admin console')failures.push({botfolio_account_links:w,links});
  const menuRect=await page.locator('.bf-account-dropdown').boundingBox();
  if(!menuRect||menuRect.x<0||menuRect.x+menuRect.width>w+1)failures.push({botfolio_account_overflow:w,menuRect});
  await page.locator('#bf-account-link').click();
