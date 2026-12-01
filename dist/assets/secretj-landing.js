@@ -64,7 +64,7 @@
        <a class="sj-land-logo" href="#home" data-navigate="home" aria-label="Secret J home">
         <img src="/assets/secretj-mark.svg" alt="">Secret J.</a>
        <nav id="sj-land-links" class="sj-land-links" aria-label="Main website navigation">
-         <div class="sj-land-products-menu"><button type="button" class="sj-land-products-trigger" aria-haspopup="true" aria-expanded="false">Our Products</button><div class="sj-land-dropdown sj-land-products-dropdown"><button type="button" data-navigate="hunter">Job Hunter <span class="sj-land-dropdown-note">Live ↗</span></button><a href="/botfolio.html">Botfolio <span class="sj-land-dropdown-note">Beta ↗</span></a><a href="/duck.html"><span><img src="/assets/duck-mark.svg" width="20" height="20" alt="" style="vertical-align:middle;margin-right:6px">Duck</span> <span class="sj-land-dropdown-note">Beta</span></a></div></div>
+         <div class="sj-land-products-menu"><button type="button" class="sj-land-products-trigger" aria-haspopup="true" aria-expanded="false">Our Products</button><div class="sj-land-dropdown sj-land-products-dropdown"><button type="button" data-navigate="hunter"><span><svg data-product-logo="jobhunter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:6px;"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M10 13h4v3h-4z"/></svg>Job Hunter</span> <span class="sj-land-dropdown-note">Live ↗</span></button><a href="/botfolio.html"><span><svg data-product-logo="botfolio" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:6px;"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3M2 12v4M22 12v4M9 16h6"/><circle cx="9" cy="12" r=".7"/><circle cx="15" cy="12" r=".7"/></svg>Botfolio</span> <span class="sj-land-dropdown-note">Beta ↗</span></a><a href="/duck.html"><span><img src="/assets/duck-mark.svg" width="20" height="20" alt="" style="vertical-align:middle;margin-right:6px">Duck</span> <span class="sj-land-dropdown-note">Beta</span></a></div></div>
          <button type="button" data-navigate="jobs">Find Jobs</button>
          <button type="button" data-home-scroll="companies">Explore Companies</button>
          <button type="button" data-home-scroll="how">How It Works</button>
@@ -91,13 +91,13 @@
        <div class="sj-land-product-grid">
         <article class="sj-land-product">
          <div class="sj-land-product-meta"><span>01 / AVAILABLE NOW</span><span class="sj-land-product-state">LIVE</span></div>
-         <div><span class="sj-land-eyebrow">JOB DISCOVERY</span><h3>Job Hunter ↗</h3>
+         <div><span class="sj-land-eyebrow">JOB DISCOVERY</span><h3>Job Hunter <svg data-product-logo="jobhunter" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;width:.84em;height:.84em;"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M10 13h4v3h-4z"/></svg></h3>
           <p>Discover roles from monitored company career pages, choose your preferences, save opportunities, and get optional email alerts for matches.</p></div>
          <div class="sj-land-product-actions"><button type="button" data-navigate="hunter" class="sj-land-btn dark">Explore Job Hunter ↗</button><button type="button" data-navigate="jobs" class="sj-land-btn sj-land-product-open">Open Job Hunter ↗</button></div>
         </article>
         <article class="sj-land-product pending">
          <div class="sj-land-product-meta"><span>02 / AI PORTFOLIO</span><span class="sj-land-product-state">BETA</span></div>
-         <div><span class="sj-land-eyebrow">YOUR WORK, PRESENTED</span><h3>Botfolio ✦</h3>
+         <div><span class="sj-land-eyebrow">YOUR WORK, PRESENTED</span><h3>Botfolio <svg data-product-logo="botfolio" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;width:.84em;height:.84em;"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3M2 12v4M22 12v4M9 16h6"/><circle cx="9" cy="12" r=".7"/><circle cx="15" cy="12" r=".7"/></svg></h3>
           <p>Turn your CV into a conversational AI portfolio. Create a shareable chatbot and embed it in your professional website.</p></div>
          <div class="sj-land-product-actions"><a href="/botfolio.html#home" class="sj-land-btn dark">Explore Botfolio ↗</a><a href="/botfolio.html#botfolio" class="sj-land-btn sj-land-product-open">Open Botfolio ↗</a></div>
         </article>
@@ -174,8 +174,8 @@
          </div>
          <div class="sj-land-footer-links"><strong>OUR PRODUCTS</strong>
            <button type="button" data-home-scroll="products">All Products</button>
-           <button type="button" data-navigate="hunter">Job Hunter · Live</button>
-           <a href="/botfolio.html">Botfolio · Beta</a>
+           <button type="button" data-navigate="hunter"><svg data-product-logo="jobhunter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:6px;"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M10 13h4v3h-4z"/></svg>Job Hunter · Live</button>
+           <a href="/botfolio.html"><svg data-product-logo="botfolio" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:6px;"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3M2 12v4M22 12v4M9 16h6"/><circle cx="9" cy="12" r=".7"/><circle cx="15" cy="12" r=".7"/></svg>Botfolio · Beta</a>
            <a href="/duck.html"><img src="/assets/duck-mark.svg" width="18" height="18" alt="" style="vertical-align:middle;margin-right:6px">Duck · Beta</a>
            <button type="button" data-home-scroll="how">How Job Hunter Works</button>
          </div>
