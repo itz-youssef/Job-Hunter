@@ -481,6 +481,10 @@ async def _route_acompletion(config: LLMConfig, transport: Any, **kwargs: Any) -
     rejects it. When the 400 says exactly that, retry once with
     ``max_completion_tokens``; every other error propagates unchanged.
     """
+    from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
+    if SECRETJ_TENANT_MODE:
+        from app.secretj_provider import complete_via_secretj
+        return await complete_via_secretj(**kwargs)
     if not config.endpoint_confirmed:
         raise ValueError(
             "The API key is not confirmed for the saved Base URL. "
@@ -877,6 +881,9 @@ def get_llm_config() -> LLMConfig:
     field explicitly (empty string persisted by the PUT handler) will not
     have it restored.
     """
+    from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
+    if SECRETJ_TENANT_MODE:
+        return LLMConfig(provider="groq", model="openai/gpt-oss-120b", api_key="secretj-gateway", reasoning_effort="low")
     stored = load_config_file()
     provider = stored.get("provider", settings.llm_provider)
     model = stored.get("model", settings.llm_model)
@@ -1117,7 +1124,8 @@ def get_router(config: LLMConfig | None = None) -> tuple[Router | None, LLMConfi
             "Agent mode is on: Resume Matcher makes no AI calls. "
             "Ask your coding agent to do this instead."
         )
-    if config.provider in ("claude_cli", "chatgpt"):
+    from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
+    if SECRETJ_TENANT_MODE or config.provider in ("claude_cli", "chatgpt"):
         return None, config
 
     key = _config_fingerprint(config)
