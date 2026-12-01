@@ -6,10 +6,11 @@ import { MotionProvider } from '@/components/common/motion-provider';
 import { EffectsProvider } from '@/lib/context/effects-context';
 import { BlockDissolveProvider } from '@/components/effects/block-dissolve-provider';
 import { LazyToaster } from '@/components/ui/lazy-toaster';
+import { SecretJBoundary } from '@/components/common/secretj-boundary';
 
 export default function DefaultLayout({ children }: { children: React.ReactNode }) {
   return (
-    <StatusCacheProvider>
+    <SecretJBoundary><StatusCacheProvider>
       <LanguageProvider>
         <ResumePreviewProvider>
           <LocalizedErrorBoundary>
@@ -32,6 +33,6 @@ export default function DefaultLayout({ children }: { children: React.ReactNode 
         </ResumePreviewProvider>
         <LazyToaster />
       </LanguageProvider>
-    </StatusCacheProvider>
+    </StatusCacheProvider></SecretJBoundary>
   );
 }
