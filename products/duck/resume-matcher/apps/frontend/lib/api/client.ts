@@ -31,7 +31,8 @@ function resolveRuntimeApiBase(apiBase: string): string {
   if (typeof window !== 'undefined' || !apiBase.startsWith('/')) {
     return apiBase;
   }
-  return `${INTERNAL_API_ORIGIN}${apiBase}`;
+  const backendPath = process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? apiBase.replace(/^\/duck\/matcher(?=\/)/, '') : apiBase;
+  return `${INTERNAL_API_ORIGIN}${backendPath}`;
 }
 
 export const API_URL = normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_PUBLIC_API_URL);
