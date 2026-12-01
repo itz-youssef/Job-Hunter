@@ -91,8 +91,8 @@ for(const width of [320,375,768,900,1024,1440,2560]){
   await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
   await page.reload();
   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
-  const header=await page.locator('#sj-landing').evaluate(e=>({first:e.firstElementChild.tagName,topline:e.querySelectorAll('.sj-land-topline').length,offset:e.querySelector('.sj-land-nav').getBoundingClientRect().top-e.getBoundingClientRect().top}));
-  if(header.first!=='HEADER'||header.topline!==0||Math.abs(header.offset)>1)failures.push({home_header_topline:width,theme,...header});
+  const header=await page.locator('#sj-landing').evaluate(e=>({first:e.firstElementChild.tagName,topline:e.querySelectorAll('.sj-land-topline').length,taglinePresent:e.textContent.includes('Tools for your next career move'),offset:e.querySelector('.sj-land-nav').getBoundingClientRect().top-e.getBoundingClientRect().top}));
+  if(header.first!=='HEADER'||header.topline!==0||header.taglinePresent||Math.abs(header.offset)>1)failures.push({home_header_topline:width,theme,...header});
   const trigger=page.locator('.sj-land-products-trigger'),popup=page.locator('.sj-land-products-dropdown');
   if(!await trigger.isVisible())await page.locator('[data-home-menu]').click();
   if(width<=900)await trigger.click();else await trigger.hover();
