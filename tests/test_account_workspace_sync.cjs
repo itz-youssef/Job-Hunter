@@ -33,7 +33,7 @@ function harness(){
       return {ok:true,json:async()=>result};
     }
   };
-  const expose='globalThis.app={state,hydrateMember,profilePage,cvPage,resumePage,jobsPage,memberEmailAlertsPage,sendEmailTest,getProfile:()=>profile,getCV:()=>cvEntry};';
+  const expose='globalThis.app={state,hydrateMember,profilePage,cvPage,jobsPage,memberEmailAlertsPage,sendEmailTest,getProfile:()=>profile,getCV:()=>cvEntry};';
   vm.runInNewContext(script.replace("  if(document.readyState==='loading')",expose+"\n  if(document.readyState==='loading')"),context);
   return {app:context.app,model,requests};
 }
@@ -43,7 +43,7 @@ test('profile, avatar, CV and saved jobs hydrate from the signed-in account on C
   assert.match(app.getProfile().photo,/base64,YWJjZA==$/);
   assert.match(app.cvPage(),/one.pdf/);
   assert.match(app.jobsPage(true),/Saved role/);
-  assert.match(app.resumePage(),/Python/);
+  assert.match(app.profilePage(),/Python/);
   model.name='Updated account';model.cvName='revised.pdf';
   await app.hydrateMember();
   assert.match(app.profilePage(),/Updated account/);

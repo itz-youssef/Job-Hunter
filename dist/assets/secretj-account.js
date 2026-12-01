@@ -133,15 +133,16 @@ async function signedIn(user,{newAccount=false}={}) {
   const after=new URLSearchParams(location.search).get('after');
   const goHome=after==='home';
   const goBotfolio=after==='botfolio';
-  const returnToProduct=()=>{if(goHome)location.assign('/');else if(goBotfolio)location.assign('/botfolio.html');};
+  const goDuck=after==='duck';
+  const returnToProduct=()=>{if(goHome)location.assign('/');else if(goBotfolio)location.assign('/botfolio.html');else if(goDuck)location.assign('/duck.html');};
   if(newAccount){
     // Trigger onboarding only after the server has successfully created the
     // new account (including verification for OTP signups).
     const displayed=window.SecretJWelcomeTour?.showForNewAccount?.(user.id,()=>{
       returnToProduct();
     });
-    if((goHome||goBotfolio)&&!displayed)returnToProduct();
-  }else if(goHome||goBotfolio)returnToProduct();
+    if((goHome||goBotfolio||goDuck)&&!displayed)returnToProduct();
+  }else if(goHome||goBotfolio||goDuck)returnToProduct();
 }
 let isRegistration=false;
 let loginChallenge=null;
@@ -185,6 +186,7 @@ function formField(field,label,record={},textarea=false) {
     `<input name="${name}" value="${v}" maxlength="500" autocomplete="off">`}</label>`;
 }
 async function showView(view,{reuse=false}={}) {
+  if(view==='applications'){location.assign('/duck.html#applications');return;}
   if(view==='admin' && state.user?.role!=='admin')view='overview';
   const root=$('#account-content');
   const previous=state.view;
@@ -205,7 +207,6 @@ async function showView(view,{reuse=false}={}) {
     view==='documents'?'Loading your CV and photo…':
     view==='profile'?'Loading your profile…':
     view==='saved'?'Loading saved opportunities…':
-    view==='applications'?'Loading your applications…':
     'Preparing your dashboard…',view==='profile'?4:3);
   root.setAttribute('aria-busy','true');
   // Render member views off-DOM so a slower response cannot overwrite the
@@ -216,7 +217,6 @@ async function showView(view,{reuse=false}={}) {
     if(view==='overview')await overview(target);
     else if(view==='profile')await profile(target);
     else if(view==='saved')await saved(target);
-    else if(view==='applications')await applications(target);
     else if(view==='preferences')await preferences(target);
     else if(view==='documents')await documents(target);
     else if(view==='admin')return await admin(root);
@@ -234,8 +234,8 @@ async function showView(view,{reuse=false}={}) {
   finally{if(request===accountViewRequest)root.removeAttribute('aria-busy');}
 }
 async function overview(root) {
-  const [savedData,apps,cv,profileData]=await Promise.all([
-    api(dataUrl('saved')),api(dataUrl('applications')),
+  const [savedData,cv,profileData]=await Promise.all([
+    api(dataUrl('saved')),
     api(dataUrl('cv')),api(dataUrl('profile'))
   ]);
   root.sjProfile=profileData.profile;
@@ -245,7 +245,6 @@ async function overview(root) {
     <p class="muted">Everything here is private to your Secret J account. The job-scanning system remains shared across all users.</p>
     <div class="summary">
       <div class="stat"><strong>${savedData.jobs.length}</strong><small>Saved opportunities</small></div>
-      <div class="stat"><strong>${apps.applications.length}</strong><small>Tracked applications</small></div>
       <div class="stat"><strong>${cv.found?'1':'0'}</strong><small>Cloud CV</small></div>
     </div>
     <div class="notice"><strong>Keep discovering:</strong> the existing Job Hunter scanner checks official companies centrally.
@@ -323,7 +322,7 @@ function jobCard(row){
     <small>Saved ${esc(new Date(row.saved_at).toLocaleDateString())}</small></div>
     <div class="item-actions">
       ${validLink!=='#'?`<a class="btn secondary" href="${esc(validLink)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>`:''}
-      <button class="btn subtle" data-app-from="${esc(row.job_key)}" data-company="${esc(j.company||'')}" data-title="${esc(j.title||'')}">Track</button>
+      <a class="btn subtle" href="/duck.html?job=${encodeURIComponent(row.job_key)}#applications">Track in Duck</a><a class="btn subtle" href="/duck.html?job=${encodeURIComponent(row.job_key)}#tailor">Tailor CV</a>
       <button class="btn danger" data-remove-saved="${esc(row.job_key)}">Remove</button>
     </div></div>`;
 }
@@ -333,25 +332,6 @@ async function saved(root) {
     <p class="muted">Your bookmarks follow your account across devices.</p>
     <div class="cards">${data.jobs.length?data.jobs.map(jobCard).join(''):'<p>No cloud-saved jobs yet. Browse the job feed and select Save job.</p>'}</div>
     <div class="actions"><a class="btn secondary" href="/#jobs">Open job feed ↗</a></div>`;
-}
-const STAGES=['interested','applied','assessment','interview','offer','rejected','withdrawn'];
-async function applications(root){
-  const data=await api(dataUrl('applications'));
-  root.innerHTML=`<h2>Application tracker</h2><p class="muted">Manage your applications and interview stages privately.</p>
-    <form id="application-form" class="grid">
-      <label>Job ID or URL<input name="key" required placeholder="https://careers.example/job/123" maxlength="500"></label>
-      <label>Company<input name="company" maxlength="180"></label>
-      <label class="wide">Job title<input name="title" maxlength="220"></label>
-      <label class="wide">Notes<textarea name="notes" maxlength="6000"></textarea></label>
-      <button class="btn wide" type="submit">Add application</button>
-    </form>
-    <h3>Your applications (${data.applications.length})</h3>
-    <div class="cards">${data.applications.map(a=>`<div class="item">
-      <div><strong>${esc(a.title||a.job_key)}</strong><small>${esc(a.company||'')} · ${esc(a.stage)}</small></div>
-      <div class="item-actions">
-        <select aria-label="Application stage" data-stage="${esc(a.job_key)}">${STAGES.map(x=>`<option value="${x}" ${x===a.stage?'selected':''}>${x}</option>`).join('')}</select>
-        <button class="btn danger" data-remove-application="${esc(a.job_key)}">Remove</button>
-      </div></div>`).join('')||'<p>No applications recorded yet.</p>'}</div>`;
 }
 async function preferences(root){
   const [data,emailState]=await Promise.all([
@@ -646,8 +626,6 @@ $('#account-content').addEventListener('submit',async event=>{
         setTimeout(poll,2000);
       }
       return;
-    }else if(form.id==='application-form'){
-      await api(dataUrl('applications'),'POST',values);
     }
     banner('Saved securely to your account.');
     await showView(state.view);
@@ -712,14 +690,6 @@ $('#account-content').addEventListener('click',async event=>{
     }
     if(b.hasAttribute('data-remove-saved')){
       await api(dataUrl('saved')+'&key='+encodeURIComponent(b.dataset.removeSaved),'DELETE');
-    }else if(b.hasAttribute('data-app-from')){
-      await api(dataUrl('applications'),'POST',{
-        key:b.dataset.appFrom,company:b.dataset.company,title:b.dataset.title,stage:'interested'
-      });
-      banner('Added to application tracker.');
-      return showView('applications');
-    }else if(b.hasAttribute('data-remove-application')){
-      await api(dataUrl('applications')+'&key='+encodeURIComponent(b.dataset.removeApplication),'DELETE');
     }else if(b.hasAttribute('data-delete-avatar')){
       if(!confirm('Remove your account photo?'))return;
       await api(dataUrl('avatar'),'DELETE');
@@ -747,16 +717,11 @@ $('#account-content').addEventListener('click',async event=>{
 });
 $('#account-content').addEventListener('change',async event=>{
   const input=event.target;
-  const tracked=input.matches('[data-stage]')||
-    (input.id==='cv-upload'||input.id==='avatar-upload')&&Boolean(input.files?.[0]);
+  const tracked=(input.id==='cv-upload'||input.id==='avatar-upload')&&Boolean(input.files?.[0]);
   if(tracked)setAccountProgress(true,
     input.id==='cv-upload'?'Uploading and processing your CV…':
-    input.id==='avatar-upload'?'Preparing your profile photo…':'Updating application status…');
+    'Preparing your profile photo…');
   try{
-    if(input.matches('[data-stage]')){
-      await api(dataUrl('applications'),'PUT',{key:input.dataset.stage,stage:input.value});
-      banner('Application stage updated.');return;
-    }
     if(input.id==='cv-upload'&&input.files[0]){
       const file=input.files[0];
       if(file.size>786432)throw Error('CV limit: 768 KB');

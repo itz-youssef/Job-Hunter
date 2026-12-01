@@ -200,6 +200,9 @@ module.exports=async function handler(req,res){
       return core.reply(res,201,{ok:true});
     }
     if(scope==='applications'){
+      // Duck passes the account it verified before acting; reject a changed session.
+      const expected=req.method==='DELETE'?req.query?.expected_user_id:body.expected_user_id;
+      if(expected!==undefined&&expected!==userId)throw core.fail(403,'Account changed. Reload your workspace.');
       if(req.method==='GET'){
         const rows=await core.query('SELECT id,job_key,company,title,stage,notes,applied_at,updated_at FROM public.sj_applications WHERE user_id=$1 ORDER BY updated_at DESC LIMIT 300',[userId]);
         return core.reply(res,200,{ok:true,applications:rows});

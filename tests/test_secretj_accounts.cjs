@@ -210,8 +210,10 @@ test('account page includes complete forms but no database credentials',()=>{
   const h=fs.readFileSync('dist/account.html','utf8');
   const js=fs.readFileSync('dist/assets/secretj-account.js','utf8');
   assert.match(h,/SECRET <span>J\./);
-  for(const x of ['profile','saved','applications','preferences','documents','admin'])
+  for(const x of ['profile','saved','preferences','documents','admin'])
     assert.ok(h.includes('data-view="'+x+'"'));
+  assert.doesNotMatch(h,/data-view="applications"/);
+  assert.match(js,/\/duck\.html#applications/);
   assert.ok(js.includes("'/api/secretj-auth"));
   assert.ok(js.includes("'/api/secretj-data"));
   assert.ok(js.includes("'/api/secretj-admin"));
