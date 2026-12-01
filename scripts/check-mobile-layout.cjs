@@ -30,6 +30,23 @@ for(const width of [320,768,1440,2560]){
   if(title.label!=='Duck'||!title.loaded||!title.contained||title.scroll>width+1)failures.push({duck_brand:width,theme,...title});
  }
 }
+// Home product dimensions only: keep existing order and responsive column count.
+for(const width of [320,375,760,768,899,900,1024,1440,1920,2560]){
+ for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8765/#home');
+  await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
+  await page.reload();
+  await page.locator('#products .sj-land-product').first().waitFor({state:'visible'});
+  const geometry=await page.locator('#products').evaluate(section=>{
+   const wrapper=section.querySelector('.sj-land-width'),grid=section.querySelector('.sj-land-product-grid'),cards=[...grid.children];
+   const r=e=>e.getBoundingClientRect(),widths=cards.map(c=>r(c).width),heights=cards.map(c=>r(c).height);
+   return {wrapper:r(wrapper).width,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,widths,heights,order:cards.map(c=>c.querySelector('h3').textContent.trim()),contained:cards.every(c=>r(c).left>=0&&r(c).right<=innerWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+1};
+  });
+  const expected=width>=900?3:width>760?2:1;
+  if(Math.abs(geometry.wrapper-Math.min(1520,width))>1||geometry.columns!==expected||geometry.widths.length!==3||Math.max(...geometry.widths)-Math.min(...geometry.widths)>1||Math.max(...geometry.heights)-Math.min(...geometry.heights)>1||geometry.order.join('|')!=='Job Hunter ↗|Botfolio ✦|Duck'||!geometry.contained||geometry.overflow)failures.push({home_product_dimensions:width,theme,...geometry});
+ }
+}
 // Verify the brand never turns into an inverse-color tile on real browsers.
 // Include both page headers, both themes, and narrow/wide pointer viewports.
 const hoverFailures=[];
