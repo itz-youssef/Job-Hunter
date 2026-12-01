@@ -1,6 +1,7 @@
 'use strict';
 // Only Duck configuration is synchronized. No secret values, response bodies,
 // or authorization headers are logged. Never run against pull-request code.
+const {createHmac}=require('node:crypto');
 const KEYS=Object.freeze(['SECRETJ_DUCK_RUNTIME_ORIGIN','SECRETJ_DUCK_SIGNING_SECRET','SECRETJ_DUCK_ORIGINAL_ENABLED','SECRETJ_DUCK_MEMBER_ENABLED']);
 const VERCEL_PROJECT='prj_TBobvLQvaNUHOgdk3GtDGnR8QDyO';
 const VERCEL_TEAM='team_kKgm3sH2SX2V8jGQhu8j8qCs';
@@ -30,9 +31,22 @@ async function sync(env,request=fetch,report=console.log){
   if(res.status!==expected)throw Error('Northflank preflight unexpected HTTP '+res.status);
   if(expected===200){let data;try{data=await res.json();}catch{throw Error('Invalid runtime health response');}if(data.status!=='healthy')throw Error('Runtime is not healthy');}
  }
- // All checks happen before either platform is modified.
+ // Verify the runtime actually recognizes the shared key and can read its
+ // dedicated database. Fixed synthetic tenant; no actual member files touched.
  await runtime('/duck/matcher/api/v1/health',200);
  await runtime('/duck/matcher/api/v1/resumes/list',401);
+ const now=Math.floor(Date.now()/1000);
+ const raw=Buffer.from(JSON.stringify({aud:'secretj-duck-v1',sub:'00000000-0000-4000-8000-000000000315',purpose:'member',iat:now,exp:now+120})).toString('base64url');
+ const signed=raw+'.'+createHmac('sha256',values.SECRETJ_DUCK_SIGNING_SECRET).update(raw).digest('base64url');
+ let signedData;
+ try{
+  const result=await request(values.SECRETJ_DUCK_RUNTIME_ORIGIN+'/duck/matcher/api/v1/resumes/list?include_master=true',{headers:{'x-secretj-duck-account':signed},signal:AbortSignal.timeout(30000),redirect:'error'});
+  if(result.status!==200)throw Error();
+  signedData=await result.json();
+ }catch{throw Error('Signed runtime/database preflight failed; check Northflank signing key and database connection');}
+ if(!Array.isArray(signedData.data)||signedData.data.length!==0)throw Error('Synthetic tenant read failed isolation check');
+ report('Signed native database read verified for empty synthetic tenant.');
+
  const c=await cf('GET','/secrets');
  if(c.success!==true||!Array.isArray(c.result))throw Error('Cloudflare secret metadata unavailable');
  const before=await vercel('GET',{decrypt:'false'});
@@ -54,6 +68,12 @@ async function sync(env,request=fetch,report=console.log){
  if(changed.success!==true)throw Error('Cloudflare secret synchronization failed');
  const verified=await cf('GET','/secrets');
  if(verified.success!==true||!Array.isArray(verified.result)||KEYS.some(key=>!verified.result.some(v=>v.name===key&&v.type==='secret_text')))throw Error('Cloudflare secret metadata verification failed');
+ if(values.SECRETJ_DUCK_ORIGINAL_ENABLED==='true'){
+  const site='https://jobhunter-youssef.yoyoyasso19.workers.dev';
+  let result;try{result=await request(site+'/duck/matcher/api/v1/health',{signal:AbortSignal.timeout(20000),redirect:'error'});}catch{throw Error('Website pilot verification unavailable');}
+  if(result.status!==401)throw Error('Website pilot auth check HTTP '+result.status);
+  report('Cloudflare pilot rejects unsigned website access.');
+ }
  report('Duck configuration synchronized. Members remain disabled; Vercel requires a new production deployment.');
 }
 if(require.main===module)sync(process.env).catch(e=>{console.error('::error::'+String(e.message).replace(/[\r\n]/g,' '));process.exitCode=1;});
