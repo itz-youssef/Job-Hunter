@@ -1,0 +1,3 @@
+Resume Matcher — https://github.com/srbhr/Resume-Matcher
+Apache License 2.0. Original copyright and attribution remain with the upstream authors.
+Duck adaptations: translated _bullet_order from apps/backend/app/services/improver.py (blob 616318a5a16d421574c562067e09437c081650ac) to JavaScript in dist/assets/duck-engine.js; adapted IMPROVE_RESUME_PROMPT_NUDGE from apps/backend/app/prompts/templates.py (blob 1e569f6e6064e1b274bc191c0fae27a4bd4ea300) in lib/secretj/duck-prompt.js. The rest of Duck is Secret J's implementation. This is not a full upstream server or template engine. Original license is reproduced in LICENSE.
