@@ -1691,4 +1691,18 @@ class Database:
 
 
 # Global database instance
-db = Database()
+# Secret J integration: retain the upstream Database implementation, but
+# resolve its facade from the authenticated request context.
+from contextvars import ContextVar
+from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
+
+tenant_db = ContextVar("secretj_duck_database", default=None)
+
+class _TenantDatabase:
+    def __getattr__(self, name):
+        storage = tenant_db.get()
+        if storage is None:
+            raise RuntimeError("Missing authenticated Duck database context")
+        return getattr(storage, name)
+
+db = _TenantDatabase() if SECRETJ_TENANT_MODE else Database()
