@@ -14,6 +14,42 @@ else if(scope==='applications')data.applications=[{job_key:'https://example.com/
 else data.found=false;
 await route.fulfill({json:data});});
 let failures=[];for(const w of [320,375,390,430,768,1024,1440]){await page.setViewportSize({width:w,height:812});for(const path of ['/#home','/#hunter','/#jobs','/#companies','/#alerts','/#radar','/#resume','/#cv','/#profile','/#saved','/account.html?view=overview','/account.html?view=saved','/account.html?view=admin','/account.html?view=preferences','/account.html?view=documents','/account.html?view=applications','/account.html?view=profile','/manage-companies.html']){await page.goto('http://127.0.0.1:8765'+path);await page.waitForTimeout(250);let result=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&getComputedStyle(e).position!=='absolute'&&!e.closest('nav')}).slice(0,5).map(e=>e.tagName+'.'+e.className)}));if(result.scroll>w+1)failures.push({w,path,...result});} }
+// CV Holder reference: real metadata, two themes, responsive cards and existing actions.
+let cvFixture={original_name:'Test_CV.pdf',mime_type:'application/pdf',base64:Buffer.from('%PDF-1.4\n'+ ' '.repeat(124*1024-9)).toString('base64')},cvDeletes=0;
+const cvRoute=async route=>{
+ if(route.request().method()==='DELETE'){cvDeletes++;cvFixture=null;}
+ await route.fulfill({json:cvFixture?{ok:true,found:true,file:cvFixture}:{ok:true,found:false}});
+};
+await page.route('**/api/secretj-data?scope=cv',cvRoute);
+for(const width of [320,375,768,980,1024,1440,1920,2560]){
+ for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8765/#cv');
+  await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
+  await page.reload();
+  const cv=page.locator('.cv-reference');
+  await cv.locator('[data-cv-preview]').waitFor({state:'visible'});
+  const result=await cv.evaluate(e=>{
+   const r=x=>x.getBoundingClientRect(),rect=r(e),cards=[...e.querySelectorAll('.cv-ref-card,.cv-ref-art')];
+   return {columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,background:getComputedStyle(e.querySelector('.cv-ref-hero')).backgroundColor,contained:cards.every(c=>r(c).left>=rect.left-1&&r(c).right<=rect.right+1),buttons:[...e.querySelectorAll('.cv-ref-actions>*')].every(b=>r(b).left>=r(e.querySelector('.cv-ref-file')).left&&r(b).right<=r(e.querySelector('.cv-ref-file')).right+1),overflow:document.documentElement.scrollWidth>innerWidth+1,details:e.querySelector('.cv-ref-details').textContent,tools:e.querySelectorAll('.cv-ref-tool').length};
+  });
+  if(result.columns!==(width<=980?1:2)||result.background!==(theme==='dark'?'rgb(23, 23, 23)':'rgb(255, 255, 255)')||!result.contained||!result.buttons||result.overflow||!result.details.includes('Test_CV.pdf')||!result.details.includes('124 KB')||result.tools!==4)failures.push({cv_holder:width,theme,...result});
+  if(await cv.getByRole('link',{name:'Replace CV',exact:true}).getAttribute('href')!=='/account.html?view=documents')failures.push({cv_replace_route:width,theme});
+ }
+}
+await page.locator('.cv-reference [data-cv-preview]').click();
+await page.locator('#cv-preview-dialog[open]').waitFor({state:'visible'});
+if(await page.locator('#cv-preview-title').textContent()!=='Test_CV.pdf')failures.push({cv_preview:'wrong filename'});
+await page.locator('[data-cv-close]').click();
+const cvDownloadPromise=page.waitForEvent('download');
+await page.locator('.cv-reference [data-cv-download]').click();
+const cvDownload=await cvDownloadPromise;
+if(cvDownload.suggestedFilename()!=='Test_CV.pdf')failures.push({cv_download:'wrong filename'});
+page.once('dialog',dialog=>dialog.accept());
+await page.locator('.cv-reference [data-cv-remove]').click();
+await page.locator('.cv-reference').getByRole('link',{name:'Upload CV',exact:true}).waitFor({state:'visible'});
+if(cvDeletes!==1||await page.locator('.cv-reference [data-cv-preview]').count())failures.push({cv_delete:cvDeletes});
+await page.unroute('**/api/secretj-data?scope=cv',cvRoute);
 // Duck branding: the landing title and workspace navigation use the same real asset.
 for(const width of [320,768,1440,2560]){
  for(const theme of ['light','dark']){
