@@ -203,6 +203,7 @@ export function shouldPromptForDraftRestore(
  */
 export const safeStorage = {
   get(key: string): string | null {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true') return null;
     try {
       return localStorage.getItem(key);
     } catch {
@@ -210,6 +211,7 @@ export const safeStorage = {
     }
   },
   set(key: string, value: string): boolean {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true') return false;
     try {
       localStorage.setItem(key, value);
       return true;
@@ -226,6 +228,7 @@ export const safeStorage = {
   },
   /** True when storage is readable and writable in this context. */
   isAvailable(): boolean {
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true') return false;
     try {
       const probe = '__rm_storage_probe__';
       localStorage.setItem(probe, '1');
