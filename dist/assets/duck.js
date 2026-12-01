@@ -6,6 +6,7 @@ const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefi
 const scope=s=>'/api/secretj-data?scope='+s;
 async function api(url,method='GET',body){const r=await fetch(url,{method,credentials:'same-origin',cache:'no-store',...(body!==undefined?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});let d;try{d=await r.json();}catch{throw Error('Service unavailable.');}if(!r.ok||!d.ok)throw Error(d.error||'Request failed.');return d;}
 
+$('duck-footer-year').textContent=String(new Date().getFullYear());
 const profileMenu=$('duck-profile-menu');let headerVersion=0,headerUserId=null;
 function renderHeader(user){headerVersion++;headerUserId=user?.id||null;profileMenu.open=false;profileMenu.hidden=!user;$('account').hidden=!!user;$('duck-admin-link').hidden=user?.role!=='admin';$('duck-profile-photo').hidden=true;$('duck-profile-photo').removeAttribute('src');$('duck-profile-fallback').hidden=false;$('duck-account-error').hidden=true;}
 async function loadHeaderAvatar(){const version=headerVersion;try{const d=await api(scope('avatar'));if(version!==headerVersion||!headerUserId||uid!==headerUserId)return;const file=d.file,encoded=String(file?.base64||'').replace(/\s/g,'');if(d.found&&['image/jpeg','image/png','image/webp'].includes(file?.mime_type)&&encoded.length<=150000&&/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)){$('duck-profile-photo').src='data:'+file.mime_type+';base64,'+encoded;$('duck-profile-photo').hidden=false;$('duck-profile-fallback').hidden=true;}}catch{}}

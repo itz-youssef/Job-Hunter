@@ -52,6 +52,17 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    const footer=page.locator('.duck-footer');
    assert.ok(await footer.isVisible(),'shared footer '+width);
    assert.equal(await footer.locator('nav').count(),3);
+   assert.equal(await footer.locator('.duck-footer-linkedin').getAttribute('href'),'https://www.linkedin.com/company/secretj/home/');
+   assert.equal(await footer.locator('a[href="/?section=products#home"]').count(),1);
+   assert.equal(await footer.locator('a[href="/?section=how#hunter"]').count(),1);
+   assert.equal(await footer.locator('a[href="/?section=about#home"]').count(),1);
+   const chrome=await page.evaluate(()=>{
+    const brand=document.querySelector('.duck-header .brand').getBoundingClientRect(),f=document.querySelector('.duck-footer'),r=f.getBoundingClientRect(),g=f.querySelector('.duck-footer-grid'),links=[...f.querySelectorAll('a')];
+    return {brandLeft:brand.left,footerHeight:r.height,footerWidth:r.width,gridColumns:getComputedStyle(g).gridTemplateColumns.split(' ').length,contained:links.every(a=>{const b=a.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})};
+   });
+   assert.ok(chrome.brandLeft<=21&&chrome.brandLeft>=10,'edge-aligned brand '+width);
+   assert.ok(chrome.contained&&Math.abs(chrome.footerWidth-width)<=1&&chrome.gridColumns===(width<=820?2:4),'footer responsive geometry '+width);
+   assert.ok(chrome.footerHeight<(width<=820?500:330),'compact footer '+width);
    const neutral=async()=>page.evaluate(()=>{
     const css=getComputedStyle(document.documentElement);
     return ['--bg','--panel','--text','--muted','--border','--button','--button-text'].every(k=>{
@@ -108,6 +119,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
     assert.equal(overview.stacked,!wide,'overview card grid '+theme+' '+width);
     assert.ok(!overview.overflow&&overview.layouts.every(l=>l.contained&&l.svg&&(theme==='dark'&&wide?l.side:l.above)),'overview reference geometry '+theme+' '+width);
     assert.ok(await footer.isVisible(),'overview footer '+theme+' '+width);
+    assert.equal(await footer.evaluate(e=>getComputedStyle(e).backgroundColor),theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)');
     await page.locator('#home .overview-feature a[href="#tailor"]').click();
     await page.locator('#tailor').waitFor({state:'visible'});
     assert.equal(await page.locator('.duck-overview-hero-art').isVisible(),false);
@@ -144,5 +156,13 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    }
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
+  const touch=await browser.newPage({viewport:{width:320,height:360},isMobile:true,hasTouch:true});
+  await touch.goto(base+'/duck.html#home');
+  await touch.locator('#duck-profile-photo').waitFor({state:'visible'});
+  const trigger=touch.locator('#duck-profile-menu summary'),popup=touch.locator('.duck-account-dropdown');
+  await trigger.tap();await popup.waitFor({state:'visible'});
+  assert.ok(await popup.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&e.scrollHeight>e.clientHeight;}),'short touch viewport scroll containment');
+  await trigger.tap();assert.equal(await popup.isVisible(),false);
+  await touch.close();
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
