@@ -133,15 +133,16 @@ async function signedIn(user,{newAccount=false}={}) {
   const after=new URLSearchParams(location.search).get('after');
   const goHome=after==='home';
   const goBotfolio=after==='botfolio';
-  const returnToProduct=()=>{if(goHome)location.assign('/');else if(goBotfolio)location.assign('/botfolio.html');};
+  const goDuck=after==='duck';
+  const returnToProduct=()=>{if(goHome)location.assign('/');else if(goBotfolio)location.assign('/botfolio.html');else if(goDuck)location.assign('/duck.html');};
   if(newAccount){
     // Trigger onboarding only after the server has successfully created the
     // new account (including verification for OTP signups).
     const displayed=window.SecretJWelcomeTour?.showForNewAccount?.(user.id,()=>{
       returnToProduct();
     });
-    if((goHome||goBotfolio)&&!displayed)returnToProduct();
-  }else if(goHome||goBotfolio)returnToProduct();
+    if((goHome||goBotfolio||goDuck)&&!displayed)returnToProduct();
+  }else if(goHome||goBotfolio||goDuck)returnToProduct();
 }
 let isRegistration=false;
 let loginChallenge=null;
@@ -185,6 +186,7 @@ function formField(field,label,record={},textarea=false) {
     `<input name="${name}" value="${v}" maxlength="500" autocomplete="off">`}</label>`;
 }
 async function showView(view,{reuse=false}={}) {
+  if(view==='applications'){location.assign('/duck.html#applications');return;}
   if(view==='admin' && state.user?.role!=='admin')view='overview';
   const root=$('#account-content');
   const previous=state.view;
@@ -216,7 +218,6 @@ async function showView(view,{reuse=false}={}) {
     if(view==='overview')await overview(target);
     else if(view==='profile')await profile(target);
     else if(view==='saved')await saved(target);
-    else if(view==='applications')await applications(target);
     else if(view==='preferences')await preferences(target);
     else if(view==='documents')await documents(target);
     else if(view==='admin')return await admin(root);
@@ -323,7 +324,7 @@ function jobCard(row){
     <small>Saved ${esc(new Date(row.saved_at).toLocaleDateString())}</small></div>
     <div class="item-actions">
       ${validLink!=='#'?`<a class="btn secondary" href="${esc(validLink)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>`:''}
-      <button class="btn subtle" data-app-from="${esc(row.job_key)}" data-company="${esc(j.company||'')}" data-title="${esc(j.title||'')}">Track</button>
+      <a class="btn subtle" href="/duck.html?job=${encodeURIComponent(row.job_key)}#applications">Track in Duck</a><a class="btn subtle" href="/duck.html?job=${encodeURIComponent(row.job_key)}#tailor">Tailor CV</a>
       <button class="btn danger" data-remove-saved="${esc(row.job_key)}">Remove</button>
     </div></div>`;
 }
@@ -333,25 +334,6 @@ async function saved(root) {
     <p class="muted">Your bookmarks follow your account across devices.</p>
     <div class="cards">${data.jobs.length?data.jobs.map(jobCard).join(''):'<p>No cloud-saved jobs yet. Browse the job feed and select Save job.</p>'}</div>
     <div class="actions"><a class="btn secondary" href="/#jobs">Open job feed ↗</a></div>`;
-}
-const STAGES=['interested','applied','assessment','interview','offer','rejected','withdrawn'];
-async function applications(root){
-  const data=await api(dataUrl('applications'));
-  root.innerHTML=`<h2>Application tracker</h2><p class="muted">Manage your applications and interview stages privately.</p>
-    <form id="application-form" class="grid">
-      <label>Job ID or URL<input name="key" required placeholder="https://careers.example/job/123" maxlength="500"></label>
-      <label>Company<input name="company" maxlength="180"></label>
-      <label class="wide">Job title<input name="title" maxlength="220"></label>
-      <label class="wide">Notes<textarea name="notes" maxlength="6000"></textarea></label>
-      <button class="btn wide" type="submit">Add application</button>
-    </form>
-    <h3>Your applications (${data.applications.length})</h3>
-    <div class="cards">${data.applications.map(a=>`<div class="item">
-      <div><strong>${esc(a.title||a.job_key)}</strong><small>${esc(a.company||'')} · ${esc(a.stage)}</small></div>
-      <div class="item-actions">
-        <select aria-label="Application stage" data-stage="${esc(a.job_key)}">${STAGES.map(x=>`<option value="${x}" ${x===a.stage?'selected':''}>${x}</option>`).join('')}</select>
-        <button class="btn danger" data-remove-application="${esc(a.job_key)}">Remove</button>
-      </div></div>`).join('')||'<p>No applications recorded yet.</p>'}</div>`;
 }
 async function preferences(root){
   const [data,emailState]=await Promise.all([
