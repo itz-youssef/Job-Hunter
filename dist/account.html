@@ -281,7 +281,7 @@ html body .sj-admin-root #sj-admin-research .sj-quota-card :is(.sj-quota-title,.
   <script src="/assets/secretj-job-family-dictionary.js?v=core-family-20261128" defer></script>
    <script src="/assets/secretj-job-preferences.js?v=constraint-aware-f-1&amp;family=core-20261128" defer></script>
 <script src="/assets/secretj-account-theme.js?v=dashboard-theme-20261124" defer></script>
-<script src="/assets/secretj-account.js?v=nav-cache-20261125" defer></script>
+<script src="/assets/secretj-account.js?v=duck-20261201" defer></script>
 <script src="/assets/secretj-welcome-tour.js?v=welcome-1" defer></script>
 <link rel="stylesheet" href="/assets/responsive.css?v=20261113-mobile-1">
 <link rel="stylesheet" href="/assets/secretj-loading.css?v=operation-progress-20261127">
@@ -338,13 +338,13 @@ html[data-theme="dark"] body .sj-delete-account:hover{
     <span class="sj-startup-label">Loading your workspace…</span>
   </div>
 </div>
-<header><a class="brand" href="/"><img src="/assets/secretj-mark.svg" alt="" width="35" height="35" style="vertical-align:middle;border-radius:9px;margin-right:9px">SECRET <span>J.</span> <span style="font-size:12px;color:var(--muted)">/ JOB HUNTER</span></a><div class="top-links"><button id="account-theme-toggle" class="account-theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false"><span id="account-theme-icon" aria-hidden="true">◐</span><span id="account-theme-label">Dark</span></button><a class="account-back" href="/" aria-label="Back to Secret J"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to Secret J</span></a>
+<header><a class="brand" href="/"><img src="/assets/secretj-mark.svg" alt="" width="35" height="35" style="vertical-align:middle;border-radius:9px;margin-right:9px">SECRET <span>J.</span> <span style="font-size:12px;color:var(--muted)">/ ACCOUNT</span></a><div class="top-links"><button id="account-theme-toggle" class="account-theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false"><span id="account-theme-icon" aria-hidden="true">◐</span><span id="account-theme-label">Dark</span></button><a class="account-back" href="/" aria-label="Back to Secret J"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to Secret J</span></a>
 <details id="account-profile-menu" class="top-profile" hidden>
 <summary aria-label="Open profile menu"><span class="profile-avatar-icon" id="account-profile-initial">SJ</span><img id="account-profile-photo" class="profile-avatar-picture" alt="Your profile photo" hidden><span class="account-menu-label">Profile</span><svg class="account-menu-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="profile-dropdown">
 <a href="/account.html?view=overview">Dashboard</a><a href="/account.html?view=profile">My profile</a>
 <a href="/account.html?view=documents">CV &amp; photo</a><a href="/account.html?view=saved">Saved jobs</a>
-<a href="/account.html?view=applications">Applications</a><a href="/account.html?view=preferences">Settings &amp; alerts</a>
+<a href="/duck.html">Duck</a><a href="/account.html?view=preferences">Settings &amp; alerts</a>
 <a href="/account.html?view=admin" id="account-admin-profile-link" hidden>Admin console</a><div class="profile-dropdown-divider"></div><button id="logout" type="button" class="account-profile-signout" hidden>Sign out</button></div>
 </details></div></header>
 <main>
@@ -389,7 +389,7 @@ html[data-theme="dark"] body .sj-delete-account:hover{
 <button type="button" data-view="overview" class="active">Overview</button>
 <button type="button" data-view="profile"><svg class="account-nav-icon" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.3-6 7.5-6s7.5 2 7.5 6"/></svg>My profile</button>
 <button type="button" data-view="saved">Saved jobs</button>
-<button type="button" data-view="applications">Applications</button>
+
 <button type="button" data-view="preferences">Preferences</button>
 <button type="button" data-view="documents">CV &amp; photo</button>
 <button type="button" data-view="admin" id="admin-nav" hidden>Admin</button></div>
