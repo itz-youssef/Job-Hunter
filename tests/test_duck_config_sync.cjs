@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {config,sync,KEYS}=require('../scripts/sync-duck-config.cjs');
 const env={CLOUDFLARE_API_TOKEN:'synthetic-cloudflare-token',CLOUDFLARE_ACCOUNT_ID:'a'.repeat(32),VERCEL_TOKEN:'synthetic-vercel-token',SECRETJ_DUCK_RUNTIME_ORIGIN:'https://duck-fixture.code.run',SECRETJ_DUCK_SIGNING_SECRET:'synthetic-only-signing-secret-123456789',DUCK_ADMIN_PILOT:'true'};
-function fixture({unsigned=401,shared=false,vercelStatus=200}={}){
+function fixture({unsigned=401,shared=false,vercelStatus=200,signedStatus=200}={}){
  const calls=[],logs=[],stored=[],cfStored=[];
  const request=async(url,opts)=>{
   const u=new URL(url),method=opts.method||'GET',body=opts.body?JSON.parse(opts.body):null;
@@ -11,7 +11,7 @@ function fixture({unsigned=401,shared=false,vercelStatus=200}={}){
   if(u.hostname==='duck-fixture.code.run'){
    if(opts.headers?.['x-secretj-duck-account']){
     assert.match(opts.headers['x-secretj-duck-account'],/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/);
-    return response({data:[]});
+    return response({data:[]},signedStatus);
    }
    assert.equal(opts.headers,undefined);
    return u.pathname.endsWith('/health')?response({status:'healthy'}):response({},unsigned);
@@ -51,5 +51,15 @@ test('missing credentials or invalid origin causes zero remote calls',async()=>{
 test('unsigned native API must reject access; shared Vercel targets and failed preflight never mutate',async()=>{
  for(const params of [{unsigned:200},{shared:true},{vercelStatus:403}]){
   const f=fixture(params);await assert.rejects(sync(env,f.request,f.report));assert.ok(f.calls.every(c=>c.method==='GET'));
+ }
+});
+
+test('signed runtime failures report safe HTTP status and never mutate production',async()=>{
+ for(const code of [400,401,403,404,500,502,503,504]){
+  const f=fixture({signedStatus:code});
+  await assert.rejects(sync(env,f.request,f.report),new RegExp('HTTP '+code));
+  assert.ok(f.calls.every(c=>c.method==='GET'));
+  assert.ok(f.calls.every(c=>c.url.hostname==='duck-fixture.code.run'));
+  for(const key of ['CLOUDFLARE_API_TOKEN','VERCEL_TOKEN','SECRETJ_DUCK_SIGNING_SECRET'])assert.ok(!f.logs.join('\n').includes(env[key]));
  }
 });
