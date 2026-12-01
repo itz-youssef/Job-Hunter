@@ -59,7 +59,6 @@
      '<a class="sj-land-btn soft" href="/account.html?mode=login&after=home">Log in</a>'+
      '<a class="sj-land-btn dark sj-land-signup" href="/account.html?mode=register&after=home">Sign up</a>';
    return `<div class="sj-landing" id="sj-landing">
-     <div class="sj-land-topline sj-land-width"><strong>Secret J · Career-focused technology</strong><small>Tools for your next career move</small></div>
      <header class="sj-land-nav sj-land-width">
        <a class="sj-land-logo" href="#home" data-navigate="home" aria-label="Secret J home">
         <img src="/assets/secretj-mark.svg" alt="">Secret J.</a>
