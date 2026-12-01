@@ -308,6 +308,48 @@ for(const width of [375,1440]){
  }
 }
 
+// CV Holder and My Profile mirror the Home account menu, without changing other routes.
+for(const width of [320,375,768,1440,2560]){
+ for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8765/#home');
+  await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
+  await page.reload();
+  const homeMenu=page.locator('.sj-land-profile-menu'),homePopup=homeMenu.locator('.sj-land-profile-dropdown');
+  await homeMenu.locator('summary').waitFor({state:'visible'});
+  await homeMenu.locator('summary').click();
+  await homePopup.waitFor({state:'visible'});
+  const readMenu=el=>{
+   const s=getComputedStyle(el),r=el.getBoundingClientRect(),a=el.querySelector('a'),as=getComputedStyle(a),signout=el.querySelector('button');
+   return {bg:s.backgroundColor,border:s.borderTopColor,radius:s.borderRadius,shadow:s.boxShadow,padding:s.padding,gap:s.gap,font:as.fontSize,weight:as.fontWeight,row:a.getBoundingClientRect().height,rowRadius:as.borderRadius,color:as.color,signout:getComputedStyle(signout).color,labels:[...el.querySelectorAll('a')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.textContent.trim()),hrefs:[...el.querySelectorAll('a')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getAttribute('href')),left:r.left,right:r.right,bottom:r.bottom};
+  };
+  const reference=await homePopup.evaluate(readMenu);
+  for(const route of ['cv','profile']){
+   await page.goto('http://127.0.0.1:8765/#'+route);
+   const menu=page.locator('#sj-profile-menu'),trigger=menu.locator('summary'),popup=menu.locator('.sj-account-menu');
+   await trigger.waitFor({state:'visible'});
+   await page.waitForFunction(()=>document.body.classList.contains('sj-account-tools'));
+   await trigger.hover();
+   if(await popup.isVisible())failures.push({account_tools_menu:route,width,theme,error:'hover opened disclosure'});
+   await trigger.click();await popup.waitFor({state:'visible'});
+   const actual=await popup.evaluate(readMenu);
+   const fields=['bg','border','radius','shadow','padding','gap','font','weight','row','rowRadius','color','signout','labels','hrefs'];
+   const mismatches=fields.filter(k=>JSON.stringify(reference[k])!==JSON.stringify(actual[k]));
+   if(mismatches.length||actual.left<0||actual.right>width+1||actual.bottom>900||await popup.locator('#sj-member-email').isVisible())failures.push({account_tools_menu:route,width,theme,mismatches,reference,actual});
+   await popup.locator('a').first().hover();
+   const hover=await popup.locator('a').first().evaluate(e=>getComputedStyle(e).backgroundColor);
+   if(hover!==(theme==='dark'?'rgb(18, 18, 18)':'rgb(245, 244, 242)'))failures.push({account_tools_hover:route,width,theme,hover});
+   await page.keyboard.press('Escape');
+   if(await popup.isVisible())failures.push({account_tools_escape:route,width,theme});
+   await trigger.click();await popup.waitFor({state:'visible'});
+   await trigger.click();
+   if(await popup.isVisible())failures.push({account_tools_toggle:route,width,theme});
+  }
+  await page.goto('http://127.0.0.1:8765/#jobs');
+  await page.waitForFunction(()=>document.body.classList.contains('jh-workspace'));
+  if(await page.evaluate(()=>document.body.classList.contains('sj-account-tools'))||await page.locator('#sj-profile-menu a[href="/account.html?view=overview"]').textContent()!=='Account overview')failures.push({account_tools_scope:width,theme});
+ }
+}
 // Tools links should be transparent on the approved workspace in both themes.
 for(const theme of ['light','dark']){
  await page.setViewportSize({width:1440,height:900});
