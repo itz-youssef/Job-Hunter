@@ -15,6 +15,10 @@
     {
       "source": "/api/secretj-duck-provider",
       "destination": "/api/legacy-email?__duck_route=provider"
+    },
+    {
+      "source": "/duck/matcher/:path*",
+      "destination": "/api/legacy-email?__duck_route=runtime&__duck_path=:path*"
     }
   ]
 }
