@@ -38,6 +38,13 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    }else assert.ok(Math.abs(layout.mainLeft)<2,'mobile workspace starts at viewport edge '+width);
    assert.equal(layout.stacked,width<=640||(width>820&&width<=1100),'editor layout breakpoint '+width);
    assert.equal(await page.locator('#account').isVisible(),false);
+   assert.equal(await page.locator('#cv-name').textContent(),'Not loaded');
+   assert.equal(await page.locator('#role-state').textContent(),'No role selected');
+   assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'1');
+   await page.locator('#tailor-job').selectOption('test-role');
+   assert.equal(await page.locator('#role-state').textContent(),'Role selected');
+   await page.locator('#tailor-job').selectOption('');
+   assert.equal(await page.locator('#role-state').textContent(),'No role selected');
    const footer=page.locator('.duck-footer');
    assert.ok(await footer.isVisible(),'shared footer '+width);
    assert.equal(await footer.locator('nav').count(),3);
@@ -57,7 +64,10 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await summary.click();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
    await page.locator('#jd').click();assert.equal(await menu.getAttribute('open'),null);
    await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
+   assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'2');
    await page.locator('#jd').fill('React components developer');
+   assert.equal(await page.locator('#role-state').textContent(),'Description ready');
+   assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'3');
    await page.locator('#tailor-run').click();
    await page.locator('#draft-panel').waitFor({state:'visible'});
    assert.match(await page.locator('#draft').inputValue(),/- Built React components\n- Used Python/);
@@ -73,6 +83,36 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await page.locator('#home').waitFor({state:'visible'});
    assert.ok(await footer.isVisible(),'overview footer '+width);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overview overflow '+width);
+   for(const theme of ['light','dark']){
+    if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.locator('#theme').click();
+    const overview=await page.evaluate(()=>{
+     const r=e=>e.getBoundingClientRect(),cards=[...document.querySelectorAll('#home .overview-feature')],hero=document.querySelector('.hero'),art=hero.querySelector('.duck-overview-hero-art'),workspace=document.querySelector('#workspace'),contentWidth=workspace.clientWidth-parseFloat(getComputedStyle(workspace).paddingLeft)-parseFloat(getComputedStyle(workspace).paddingRight);
+     const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+     return {contentWidth,heroArt:getComputedStyle(art).display!=='none',stacked:Math.abs(r(cards[0]).left-r(cards[1]).left)<2,layouts:cards.map(c=>{const a=c.querySelector('.feature-art'),copy=c.querySelector('.feature-copy'),ar=r(a),cr=r(copy),br=r(c);return {side:ar.left>=cr.right-1,above:ar.bottom<=cr.top+1,contained:inside(ar,br)&&inside(cr,br)&&inside(r(copy.querySelector('a')),cr),svg:!!a.querySelector('svg')&&r(a.querySelector('svg')).width>0}}),overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    const wide=overview.contentWidth>=650;
+    assert.equal(overview.heroArt,theme==='dark'&&wide,'hero illustration '+theme+' '+width);
+    assert.equal(overview.stacked,!wide,'overview card grid '+theme+' '+width);
+    assert.ok(!overview.overflow&&overview.layouts.every(l=>l.contained&&l.svg&&(theme==='dark'&&wide?l.side:l.above)),'overview reference geometry '+theme+' '+width);
+    assert.ok(await footer.isVisible(),'overview footer '+theme+' '+width);
+    await page.locator('#home .overview-feature a[href="#tailor"]').click();
+    await page.locator('#tailor').waitFor({state:'visible'});
+    assert.equal(await page.locator('.duck-overview-hero-art').isVisible(),false);
+    assert.equal(await page.locator('.tailor-steps').isVisible(),theme==='dark');
+    const tailor=await page.evaluate(()=>{
+     const r=e=>e.getBoundingClientRect(),cards=[...document.querySelectorAll('#tailor .tailor-inputs>.panel')],steps=document.querySelector('.tailor-steps'),native=document.querySelector('.native-panel');
+     const contained=cards.every(c=>[...c.querySelectorAll('svg,textarea,select,button,.tailor-state')].every(e=>r(e).left>=r(c).left-1&&r(e).right<=r(c).right+1&&r(e).top>=r(c).top-1&&r(e).bottom<=r(c).bottom+1));
+     return {contained,overflow:document.documentElement.scrollWidth>innerWidth+1,stepCount:steps.children.length,nativeBelow:r(native).top>=Math.max(...cards.map(c=>r(c).bottom))-1,previewCount:cards.filter(c=>c.querySelector('.tailor-preview svg')).length};
+    });
+    assert.ok(tailor.contained&&!tailor.overflow&&tailor.nativeBelow&&tailor.previewCount===2&&tailor.stepCount===3,'tailor reference geometry '+theme+' '+width);
+    assert.equal(await page.locator('#native-builder').innerText(),'Open Resume Matcher ↗');
+    await footer.locator('a[href="#home"]').click();
+    await page.locator('#home').waitFor({state:'visible'});
+    await page.locator('#home .overview-feature a[href="#applications"]').click();
+    await page.locator('#applications').waitFor({state:'visible'});
+    await footer.locator('a[href="#home"]').click();
+    await page.locator('#home').waitFor({state:'visible'});
+   }
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
  }finally{if(browser)await browser.close();server.close();}
