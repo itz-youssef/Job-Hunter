@@ -55,7 +55,7 @@
       ' · '+safe(data.locationOf(job))+'</p>'+action+'</article>';
    };
    const account=data.member?
-     '<details class="sj-land-profile-menu"><summary class="sj-land-profile-link" aria-label="Open profile menu" title="My account"><span class="sj-land-profile-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><img class="sj-land-profile-photo" alt="" hidden></summary><div class="sj-land-dropdown sj-land-profile-dropdown"><a href="/account.html?view=overview">Dashboard</a><a href="/account.html?view=profile">My profile</a><a href="/account.html?view=documents">CV &amp; photo</a><a href="/account.html?view=saved">Saved jobs</a><a href="/duck.html">Duck</a><a href="/account.html?view=preferences">Settings &amp; alerts</a>'+(data.member?.role==='admin'?'<a href="/account.html?view=admin">Admin console</a>':'')+'<div class="sj-land-dropdown-divider"></div><button type="button" data-land-signout>Sign out</button></div></details>':
+     '<details class="sj-land-profile-menu"><summary class="sj-land-profile-link" aria-label="Open profile menu" title="My account"><span class="sj-land-profile-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><img class="sj-land-profile-photo" alt="" hidden></summary><div class="sj-land-dropdown sj-land-profile-dropdown"><a href="/account.html?view=overview">Dashboard</a><a href="/account.html?view=profile">My profile</a><a href="/account.html?view=documents">CV &amp; photo</a><a href="/account.html?view=saved">Saved jobs</a><a href="/duck.html"><img src="/assets/duck-mark.svg" width="18" height="18" alt="" style="vertical-align:middle;margin-right:6px">Duck</a><a href="/account.html?view=preferences">Settings &amp; alerts</a>'+(data.member?.role==='admin'?'<a href="/account.html?view=admin">Admin console</a>':'')+'<div class="sj-land-dropdown-divider"></div><button type="button" data-land-signout>Sign out</button></div></details>':
      '<a class="sj-land-btn soft" href="/account.html?mode=login&after=home">Log in</a>'+
      '<a class="sj-land-btn dark sj-land-signup" href="/account.html?mode=register&after=home">Sign up</a>';
    return `<div class="sj-landing" id="sj-landing">
@@ -64,7 +64,7 @@
        <a class="sj-land-logo" href="#home" data-navigate="home" aria-label="Secret J home">
         <img src="/assets/secretj-mark.svg" alt="">Secret J.</a>
        <nav id="sj-land-links" class="sj-land-links" aria-label="Main website navigation">
-         <div class="sj-land-products-menu"><button type="button" class="sj-land-products-trigger" aria-haspopup="true" aria-expanded="false">Our Products</button><div class="sj-land-dropdown sj-land-products-dropdown"><button type="button" data-navigate="hunter">Job Hunter <span class="sj-land-dropdown-note">Live ↗</span></button><a href="/botfolio.html">Botfolio <span class="sj-land-dropdown-note">Beta ↗</span></a><a href="/duck.html">Duck <span class="sj-land-dropdown-note">Beta ↗</span></a></div></div>
+         <div class="sj-land-products-menu"><button type="button" class="sj-land-products-trigger" aria-haspopup="true" aria-expanded="false">Our Products</button><div class="sj-land-dropdown sj-land-products-dropdown"><button type="button" data-navigate="hunter">Job Hunter <span class="sj-land-dropdown-note">Live ↗</span></button><a href="/botfolio.html">Botfolio <span class="sj-land-dropdown-note">Beta ↗</span></a><a href="/duck.html"><span><img src="/assets/duck-mark.svg" width="20" height="20" alt="" style="vertical-align:middle;margin-right:6px">Duck</span> <span class="sj-land-dropdown-note">Beta</span></a></div></div>
          <button type="button" data-navigate="jobs">Find Jobs</button>
          <button type="button" data-home-scroll="companies">Explore Companies</button>
          <button type="button" data-home-scroll="how">How It Works</button>
@@ -103,7 +103,7 @@
         </article>
         <article class="sj-land-product pending">
          <div class="sj-land-product-meta"><span>03 / APPLICATION WORKSPACE</span><span class="sj-land-product-state">BETA</span></div>
-         <div><span class="sj-land-eyebrow">MAKE YOUR NEXT MOVE COUNT</span><h3>Duck ↗</h3><p>Tailor your CV for a saved opportunity and organize every stage of your applications. One account, one career network.</p></div>
+         <div><span class="sj-land-eyebrow">MAKE YOUR NEXT MOVE COUNT</span><h3 class="sj-land-duck-title">Duck <img class="sj-land-duck-mark" src="/assets/duck-mark.svg" width="56" height="56" alt=""></h3><p>Tailor your CV for a saved opportunity and organize every stage of your applications. One account, one career network.</p></div>
          <div class="sj-land-product-actions"><a href="/duck.html#home" class="sj-land-btn dark">Explore Duck ↗</a><a href="/duck.html#tailor" class="sj-land-btn sj-land-product-open">Open Duck ↗</a></div>
         </article>
        </div>
@@ -176,7 +176,7 @@
            <button type="button" data-home-scroll="products">All Products</button>
            <button type="button" data-navigate="hunter">Job Hunter · Live</button>
            <a href="/botfolio.html">Botfolio · Beta</a>
-           <a href="/duck.html">Duck · Beta</a>
+           <a href="/duck.html"><img src="/assets/duck-mark.svg" width="18" height="18" alt="" style="vertical-align:middle;margin-right:6px">Duck · Beta</a>
            <button type="button" data-home-scroll="how">How Job Hunter Works</button>
          </div>
          <div class="sj-land-footer-links"><strong>EXPLORE SECRET J</strong>
