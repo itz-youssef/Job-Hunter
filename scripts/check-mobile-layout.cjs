@@ -83,6 +83,28 @@ for(const width of [320,375,760,768,899,900,1024,1440,1920,2560]){
   if(Math.abs(geometry.wrapper-Math.min(1520,width))>1||geometry.columns!==expected||geometry.widths.length!==3||Math.max(...geometry.widths)-Math.min(...geometry.widths)>1||Math.max(...geometry.heights)-Math.min(...geometry.heights)>1||geometry.order.join('|')!=='Job Hunter|Botfolio|Duck'||!geometry.contained||geometry.overflow)failures.push({home_product_dimensions:width,theme,...geometry});
  }
 }
+// Header Products: identical name and icon geometry, aligned badges and unchanged routes.
+for(const width of [320,375,768,900,1024,1440,2560]){
+ for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8765/#home');
+  await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
+  await page.reload();
+  await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+  const header=await page.locator('#sj-landing').evaluate(e=>({first:e.firstElementChild.tagName,topline:e.querySelectorAll('.sj-land-topline').length,taglinePresent:e.textContent.includes('Tools for your next career move'),offset:e.querySelector('.sj-land-nav').getBoundingClientRect().top-e.getBoundingClientRect().top}));
+  if(header.first!=='HEADER'||header.topline!==0||header.taglinePresent||Math.abs(header.offset)>1)failures.push({home_header_topline:width,theme,...header});
+  const trigger=page.locator('.sj-land-products-trigger'),popup=page.locator('.sj-land-products-dropdown');
+  if(!await trigger.isVisible())await page.locator('[data-home-menu]').click();
+  if(width<=900)await trigger.click();else await trigger.hover();
+  await popup.waitFor({state:'visible'});
+  const rows=await popup.evaluate(e=>[...e.children].map(row=>{
+   const label=row.firstElementChild,icon=label.firstElementChild,note=row.lastElementChild;
+   const r=x=>x.getBoundingClientRect(),ls=getComputedStyle(label),ns=getComputedStyle(note);
+   return {label:label.textContent.trim(),note:note.textContent.trim(),font:ls.fontSize,weight:ls.fontWeight,line:ls.lineHeight,noteFont:ns.fontSize,noteWeight:ns.fontWeight,icon:[r(icon).width,r(icon).height],height:r(row).height,contained:r(row).left>=r(e).left-1&&r(row).right<=r(e).right+1&&r(label).right<=r(note).left+1,route:row.dataset.navigate||row.getAttribute('href')};
+  }));
+  if(rows.map(x=>x.label).join('|')!=='Job Hunter|Botfolio|Duck'||rows.map(x=>x.note).join('|')!=='Live ↗|Beta ↗|Beta ↗'||rows.map(x=>x.route).join('|')!=='hunter|/botfolio.html|/duck.html'||!rows.every(x=>x.font==='13px'&&x.weight==='700'&&x.line==='19.5px'&&x.noteFont==='10px'&&x.noteWeight==='650'&&x.icon[0]===20&&x.icon[1]===20&&x.contained&&Math.abs(x.height-rows[0].height)<=1))failures.push({products_menu_sizes:width,theme,rows});
+ }
+}
 // Verify the brand never turns into an inverse-color tile on real browsers.
 // Include both page headers, both themes, and narrow/wide pointer viewports.
 const hoverFailures=[];
