@@ -17,7 +17,7 @@ function render(data={}){
 }
 test('parent Secret J routes Job Hunter product card and footer to a product intro',()=>{
  assert.match(parent,/data-navigate="hunter" class="sj-land-btn dark">Explore Job Hunter/);
- assert.match(parent,/data-navigate="hunter">Job Hunter · Live/);
+ assert.match(parent,/data-navigate="hunter"><svg\b[^>]*data-product-logo="jobhunter"[^>]*>[\s\S]*?<\/svg>Job Hunter · Live/);
  assert.match(home,/hunter:'Job Hunter'/);
  assert.match(home,/data-page="hunter"/);
  assert.match(home,/state\.page==='hunter'\?jobHunterIntro\(\)/);
