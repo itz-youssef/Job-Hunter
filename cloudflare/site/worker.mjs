@@ -8,6 +8,8 @@ import authHandler from '../../api/secretj-auth.js';
 import botfolioHandler from '../../api/secretj-botfolio.js';
 import dataHandler from '../../api/secretj-data.js';
 import duckHandler from '../../api/secretj-duck.js';
+import duckRuntime from '../../lib/secretj/duck-runtime-proxy.js';
+import duckProvider from '../../api/secretj-duck-provider.js';
 import adminHandler from '../../api/secretj-admin.js';
 import healthHandler from '../../api/secretj-health.js';
 import linkedinHandler from '../../api/secretj-linkedin.js';
@@ -35,6 +37,7 @@ const handlers = new Map([
   ['/api/secretj-botfolio',botfolioHandler],
   ['/api/secretj-data',dataHandler],
   ['/api/secretj-duck',duckHandler],
+  ['/api/secretj-duck-provider',duckProvider],
   ['/api/secretj-admin',adminHandler],
   ['/api/secretj-health',healthHandler],
   ['/api/secretj-linkedin',linkedinHandler],
@@ -94,6 +97,7 @@ export async function runNodeHandler(handler,request,workerEnv,ctx){
 export async function handleRequest(request,env,ctx){
   const url=new URL(request.url);
   const pathname=url.pathname.replace(/\/+$/,'');
+  if(pathname===duckRuntime.PREFIX||pathname.startsWith(duckRuntime.PREFIX+'/'))return duckRuntime.proxy(request,env);
   // Public, fixed synthetic preference probe; no user or private data.
   // It exercises the actual isolated DB and matcher used by the feed.
   if(pathname==='/api/secretj-catalog-health'){
