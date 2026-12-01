@@ -73,6 +73,28 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await page.locator('#home').waitFor({state:'visible'});
    assert.ok(await footer.isVisible(),'overview footer '+width);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overview overflow '+width);
+   for(const theme of ['light','dark']){
+    if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.locator('#theme').click();
+    const overview=await page.evaluate(()=>{
+     const r=e=>e.getBoundingClientRect(),cards=[...document.querySelectorAll('#home .overview-feature')],hero=document.querySelector('.hero'),art=hero.querySelector('.duck-overview-hero-art'),workspace=document.querySelector('#workspace'),contentWidth=workspace.clientWidth-parseFloat(getComputedStyle(workspace).paddingLeft)-parseFloat(getComputedStyle(workspace).paddingRight);
+     const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+     return {contentWidth,heroArt:getComputedStyle(art).display!=='none',stacked:Math.abs(r(cards[0]).left-r(cards[1]).left)<2,layouts:cards.map(c=>{const a=c.querySelector('.feature-art'),copy=c.querySelector('.feature-copy'),ar=r(a),cr=r(copy),br=r(c);return {side:ar.left>=cr.right-1,above:ar.bottom<=cr.top+1,contained:inside(ar,br)&&inside(cr,br)&&inside(r(copy.querySelector('a')),cr),svg:!!a.querySelector('svg')&&r(a.querySelector('svg')).width>0}}),overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    const wide=overview.contentWidth>=650;
+    assert.equal(overview.heroArt,theme==='dark'&&wide,'hero illustration '+theme+' '+width);
+    assert.equal(overview.stacked,!wide,'overview card grid '+theme+' '+width);
+    assert.ok(!overview.overflow&&overview.layouts.every(l=>l.contained&&l.svg&&(theme==='dark'&&wide?l.side:l.above)),'overview reference geometry '+theme+' '+width);
+    assert.ok(await footer.isVisible(),'overview footer '+theme+' '+width);
+    await page.locator('#home .overview-feature a[href="#tailor"]').click();
+    await page.locator('#tailor').waitFor({state:'visible'});
+    assert.equal(await page.locator('.duck-overview-hero-art').isVisible(),false);
+    await footer.locator('a[href="#home"]').click();
+    await page.locator('#home').waitFor({state:'visible'});
+    await page.locator('#home .overview-feature a[href="#applications"]').click();
+    await page.locator('#applications').waitFor({state:'visible'});
+    await footer.locator('a[href="#home"]').click();
+    await page.locator('#home').waitFor({state:'visible'});
+   }
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
  }finally{if(browser)await browser.close();server.close();}
