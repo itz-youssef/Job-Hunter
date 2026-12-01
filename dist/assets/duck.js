@@ -42,7 +42,7 @@ $('native-builder').onclick=()=>task(async()=>{
  const id=await verify();if(!$('native-consent').checked)throw Error('Confirm AI processing first.');
  status('Checking original CV builder…');
  const health=await fetch('/duck/matcher/api/v1/health',{credentials:'same-origin',cache:'no-store'});
- if(!health.ok)throw Error('Original Resume Matcher runtime is not available yet. Your saved CV is unchanged.');
+ let readiness=null;try{readiness=await health.json();}catch{}if(!health.ok||readiness?.status!=='healthy')throw Error('Original Resume Matcher runtime is not available yet. Your saved CV is unchanged.');
  const d=await api(scope('cv'));if(!d.found||!d.file)throw Error('No saved master CV. Upload it in CV Holder first.');
  const f=d.file,bytes=Uint8Array.from(atob(f.base64),x=>x.charCodeAt(0));const form=new FormData();form.append('file',new Blob([bytes],{type:f.mime_type}),f.original_name);
  await verify(id);status('Importing master CV…');
