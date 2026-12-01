@@ -207,7 +207,6 @@ async function showView(view,{reuse=false}={}) {
     view==='documents'?'Loading your CV and photo…':
     view==='profile'?'Loading your profile…':
     view==='saved'?'Loading saved opportunities…':
-    view==='applications'?'Loading your applications…':
     'Preparing your dashboard…',view==='profile'?4:3);
   root.setAttribute('aria-busy','true');
   // Render member views off-DOM so a slower response cannot overwrite the
@@ -235,8 +234,8 @@ async function showView(view,{reuse=false}={}) {
   finally{if(request===accountViewRequest)root.removeAttribute('aria-busy');}
 }
 async function overview(root) {
-  const [savedData,apps,cv,profileData]=await Promise.all([
-    api(dataUrl('saved')),api(dataUrl('applications')),
+  const [savedData,cv,profileData]=await Promise.all([
+    api(dataUrl('saved')),
     api(dataUrl('cv')),api(dataUrl('profile'))
   ]);
   root.sjProfile=profileData.profile;
@@ -246,7 +245,6 @@ async function overview(root) {
     <p class="muted">Everything here is private to your Secret J account. The job-scanning system remains shared across all users.</p>
     <div class="summary">
       <div class="stat"><strong>${savedData.jobs.length}</strong><small>Saved opportunities</small></div>
-      <div class="stat"><strong>${apps.applications.length}</strong><small>Tracked applications</small></div>
       <div class="stat"><strong>${cv.found?'1':'0'}</strong><small>Cloud CV</small></div>
     </div>
     <div class="notice"><strong>Keep discovering:</strong> the existing Job Hunter scanner checks official companies centrally.
@@ -628,8 +626,6 @@ $('#account-content').addEventListener('submit',async event=>{
         setTimeout(poll,2000);
       }
       return;
-    }else if(form.id==='application-form'){
-      await api(dataUrl('applications'),'POST',values);
     }
     banner('Saved securely to your account.');
     await showView(state.view);
@@ -694,14 +690,6 @@ $('#account-content').addEventListener('click',async event=>{
     }
     if(b.hasAttribute('data-remove-saved')){
       await api(dataUrl('saved')+'&key='+encodeURIComponent(b.dataset.removeSaved),'DELETE');
-    }else if(b.hasAttribute('data-app-from')){
-      await api(dataUrl('applications'),'POST',{
-        key:b.dataset.appFrom,company:b.dataset.company,title:b.dataset.title,stage:'interested'
-      });
-      banner('Added to application tracker.');
-      return showView('applications');
-    }else if(b.hasAttribute('data-remove-application')){
-      await api(dataUrl('applications')+'&key='+encodeURIComponent(b.dataset.removeApplication),'DELETE');
     }else if(b.hasAttribute('data-delete-avatar')){
       if(!confirm('Remove your account photo?'))return;
       await api(dataUrl('avatar'),'DELETE');
@@ -729,16 +717,11 @@ $('#account-content').addEventListener('click',async event=>{
 });
 $('#account-content').addEventListener('change',async event=>{
   const input=event.target;
-  const tracked=input.matches('[data-stage]')||
-    (input.id==='cv-upload'||input.id==='avatar-upload')&&Boolean(input.files?.[0]);
+  const tracked=(input.id==='cv-upload'||input.id==='avatar-upload')&&Boolean(input.files?.[0]);
   if(tracked)setAccountProgress(true,
     input.id==='cv-upload'?'Uploading and processing your CV…':
-    input.id==='avatar-upload'?'Preparing your profile photo…':'Updating application status…');
+    'Preparing your profile photo…');
   try{
-    if(input.matches('[data-stage]')){
-      await api(dataUrl('applications'),'PUT',{key:input.dataset.stage,stage:input.value});
-      banner('Application stage updated.');return;
-    }
     if(input.id==='cv-upload'&&input.files[0]){
       const file=input.files[0];
       if(file.size>786432)throw Error('CV limit: 768 KB');
