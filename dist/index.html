@@ -1648,10 +1648,10 @@ a:hover{color:var(--ink)}
     if(renderedPage!==state.page)profileDirty=false;
     const accountTools=state.page==='cv'||state.page==='profile';
     document.body?.classList?.toggle('sj-account-tools',accountTools);
-    if(renderedPage!==state.page){
+    if(renderedPage!==state.page&&(accountTools||renderedPage==='cv'||renderedPage==='profile')){
       const menu=el('#sj-profile-menu');
-      if(menu){
-        if(accountTools||renderedPage==='cv'||renderedPage==='profile')menu.open=false;
+      if(menu?.querySelector){
+        menu.open=false;
         for(const [view,homeLabel,legacyLabel] of [['overview','Dashboard','Account overview'],['documents','CV & photo','CV and photo'],['preferences','Settings & alerts','Alerts and settings']]){
           const item=menu.querySelector('a[href="/account.html?view='+view+'"]');
           if(item)item.textContent=accountTools?homeLabel:legacyLabel;
