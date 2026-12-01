@@ -237,3 +237,23 @@ html[data-theme=dark] #tailor .tailor-preview svg{--preview-paper:#191919;--prev
 html[data-theme=dark] .product .mark{background:#252525}
 
 @media(max-width:390px){.duck-profile-menu>summary{width:36px;height:36px;flex-basis:36px}}
+
+/* On phones, pair the social block with Explore rather than spend a full grid row. */
+.duck-footer-explore-social{display:contents}
+@media(max-width:820px){
+ .duck-footer-explore-social{display:flex;flex-direction:column;gap:12px;min-width:0}
+ .duck-footer-social{flex-direction:column;align-items:flex-start;gap:6px}
+ .duck-footer-linkedin{width:40px;height:40px}
+}
+@media(max-width:560px){
+ .duck-footer-grid{padding-block:16px;row-gap:12px}
+ .duck-footer-brand h3{font-size:26px;margin-bottom:6px}
+ .duck-footer-brand p{line-height:1.5}
+ .duck-footer-tagline{margin-top:8px}
+ .duck-footer-tools{margin-top:8px;gap:5px 12px}
+ .duck-footer-links{gap:4px}
+ .duck-footer-links strong{margin:0}
+ .duck-footer-links a{min-height:24px;padding-block:3px}
+ .duck-footer-social{gap:5px}
+ .duck-footer-bottom{padding-block:9px;gap:5px}
+}

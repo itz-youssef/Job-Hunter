@@ -62,7 +62,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    });
    assert.ok(chrome.brandLeft<=21&&chrome.brandLeft>=10,'edge-aligned brand '+width);
    assert.ok(chrome.contained&&Math.abs(chrome.footerWidth-width)<=1&&chrome.gridColumns===(width<=820?2:4),'footer responsive geometry '+width);
-   assert.ok(chrome.footerHeight<(width<=820?500:330),'compact footer '+width);
+   assert.ok(chrome.footerHeight<(width<=820?500:330),'compact footer '+width+' '+JSON.stringify(chrome));
    const neutral=async()=>page.evaluate(()=>{
     const css=getComputedStyle(document.documentElement);
     return ['--bg','--panel','--text','--muted','--border','--button','--button-text'].every(k=>{
