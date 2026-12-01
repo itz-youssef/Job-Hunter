@@ -14,6 +14,22 @@ else if(scope==='applications')data.applications=[{job_key:'https://example.com/
 else data.found=false;
 await route.fulfill({json:data});});
 let failures=[];for(const w of [320,375,390,430,768,1024,1440]){await page.setViewportSize({width:w,height:812});for(const path of ['/#home','/#hunter','/#jobs','/#companies','/#alerts','/#radar','/#resume','/#cv','/#profile','/#saved','/account.html?view=overview','/account.html?view=saved','/account.html?view=admin','/account.html?view=preferences','/account.html?view=documents','/account.html?view=applications','/account.html?view=profile','/manage-companies.html']){await page.goto('http://127.0.0.1:8765'+path);await page.waitForTimeout(250);let result=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&getComputedStyle(e).position!=='absolute'&&!e.closest('nav')}).slice(0,5).map(e=>e.tagName+'.'+e.className)}));if(result.scroll>w+1)failures.push({w,path,...result});} }
+// Duck branding: the landing title and workspace navigation use the same real asset.
+for(const width of [320,768,1440,2560]){
+ for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:8765/#home');
+  await page.evaluate(t=>localStorage.setItem('jh-theme',t),theme);
+  await page.reload();
+  const logo=page.locator('.sj-land-duck-title img[src="/assets/duck-mark.svg"]');
+  await logo.waitFor({state:'visible'});
+  const title=await logo.evaluate(async e=>{
+   await e.decode();const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();
+   return {label:e.parentElement.textContent.trim(),loaded:e.naturalWidth>0,contained:r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1,scroll:document.documentElement.scrollWidth};
+  });
+  if(title.label!=='Duck'||!title.loaded||!title.contained||title.scroll>width+1)failures.push({duck_brand:width,theme,...title});
+ }
+}
 // Verify the brand never turns into an inverse-color tile on real browsers.
 // Include both page headers, both themes, and narrow/wide pointer viewports.
 const hoverFailures=[];
