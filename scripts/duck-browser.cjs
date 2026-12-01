@@ -38,13 +38,13 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    }else assert.ok(Math.abs(layout.mainLeft)<2,'mobile workspace starts at viewport edge '+width);
    assert.equal(layout.stacked,width<=640||(width>820&&width<=1100),'editor layout breakpoint '+width);
    assert.equal(await page.locator('#account').isVisible(),false);
-   assert.equal(await page.locator('#cv-name').innerText(),'Not loaded');
-   assert.equal(await page.locator('#role-state').innerText(),'No role selected');
+   assert.equal(await page.locator('#cv-name').textContent(),'Not loaded');
+   assert.equal(await page.locator('#role-state').textContent(),'No role selected');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'1');
    await page.locator('#tailor-job').selectOption('test-role');
-   assert.equal(await page.locator('#role-state').innerText(),'Role selected');
+   assert.equal(await page.locator('#role-state').textContent(),'Role selected');
    await page.locator('#tailor-job').selectOption('');
-   assert.equal(await page.locator('#role-state').innerText(),'No role selected');
+   assert.equal(await page.locator('#role-state').textContent(),'No role selected');
    const footer=page.locator('.duck-footer');
    assert.ok(await footer.isVisible(),'shared footer '+width);
    assert.equal(await footer.locator('nav').count(),3);
@@ -66,7 +66,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'2');
    await page.locator('#jd').fill('React components developer');
-   assert.equal(await page.locator('#role-state').innerText(),'Description ready');
+   assert.equal(await page.locator('#role-state').textContent(),'Description ready');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'3');
    await page.locator('#tailor-run').click();
    await page.locator('#draft-panel').waitFor({state:'visible'});
