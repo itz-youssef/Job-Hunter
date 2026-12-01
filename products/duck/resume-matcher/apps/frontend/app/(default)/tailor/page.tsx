@@ -72,17 +72,26 @@ export default function TailorPage() {
   const [jobDescription, setJobDescription] = useState('');
   // Secret J: one-time handoff from Duck's existing CV Holder and Saved Jobs.
   const duckMasterId = useRef<string | null>(null);
+  const duckAutoGenerate = useRef(false);
+  const duckHandoffError = useRef(false);
+  const duckAutoStarted = useRef(false);
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK !== 'true') return;
+    if (process.env.NEXT_PUBLIC_SECRETJ_DUCK !== 'true' || duckMasterId.current) return;
     try {
       const raw = sessionStorage.getItem('secretj_duck_handoff');
       if (!raw) return;
       sessionStorage.removeItem('secretj_duck_handoff');
       const value = JSON.parse(raw);
-      if (value.owner !== sessionStorage.getItem('secretj_duck_active_owner')) return;
-      if (typeof value.description === 'string') setJobDescription(value.description);
-      if (typeof value.resumeId === 'string') duckMasterId.current = value.resumeId;
-    } catch { /* default original workflow remains available */ }
+      if (typeof value.owner !== 'string' || value.owner !== sessionStorage.getItem('secretj_duck_active_owner') ||
+          typeof value.resumeId !== 'string' || typeof value.description !== 'string' ||
+          value.description.trim().length < 50 || value.description.length > 12000 || value.autoGenerate !== true) {
+        duckHandoffError.current = true;
+        return;
+      }
+      duckMasterId.current = value.resumeId;
+      duckAutoGenerate.current = true;
+      setJobDescription(value.description.trim());
+    } catch { duckHandoffError.current = true; }
   }, []);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -93,6 +102,7 @@ export default function TailorPage() {
   const [promptOptions, setPromptOptions] = useState<PromptOption[]>([]);
   const [selectedPromptId, setSelectedPromptId] = useState('keywords');
   const [promptLoading, setPromptLoading] = useState(false);
+  const [duckPromptReady, setDuckPromptReady] = useState(false);
   const hasUserSelectedPrompt = useRef(false);
   const missingDiffConfirmInFlight = useRef(false);
 
@@ -182,6 +192,10 @@ export default function TailorPage() {
         if (cancelled) return;
         const ready = rows.filter((r) => r.is_master && r.processing_status === 'ready');
         const storedId = localStorage.getItem('master_resume_id');
+        if (duckHandoffError.current || (duckMasterId.current && !ready.some((r) => r.resume_id === duckMasterId.current))) {
+          setError('Your imported master CV is unavailable. Return to Duck and load it again.');
+          return;
+        }
         const initial =
           ready.find((r) => r.resume_id === duckMasterId.current) ??
           ready.find((r) => r.is_default_master) ??
@@ -195,6 +209,10 @@ export default function TailorPage() {
         setMasterResumeId(initial.resume_id);
       } catch {
         if (cancelled) return;
+        if (duckMasterId.current || duckHandoffError.current) {
+          setError('Your imported master CV could not be loaded. Return to Duck and try again.');
+          return;
+        }
         const storedId = localStorage.getItem('master_resume_id');
         if (storedId) setMasterResumeId(storedId);
         else router.push('/dashboard');
@@ -224,6 +242,7 @@ export default function TailorPage() {
       } finally {
         if (!cancelled) {
           setPromptLoading(false);
+          setDuckPromptReady(true);
         }
       }
     };
@@ -467,6 +486,18 @@ export default function TailorPage() {
       }
     }
   };
+
+  // The single Generate Tailored CV click in Duck imports the master and starts
+  // the original preview pipeline once its exact master, prompt and status load.
+  // Never auto-run for a direct visit, a different master, or a mismatched owner.
+  useEffect(() => {
+    if (!duckAutoGenerate.current || duckAutoStarted.current || !duckPromptReady ||
+        statusLoading || !isLlmConfigured || agentMode || isLoading || promptLoading ||
+        !masterResumeId || masterResumeId !== duckMasterId.current ||
+        getGenerateValidationError(jobDescription.trim())) return;
+    duckAutoStarted.current = true;
+    void handleGenerate();
+  }, [duckPromptReady, statusLoading, isLlmConfigured, agentMode, isLoading, promptLoading, masterResumeId, jobDescription, handleGenerate]);
 
   // User confirms changes
   const handleConfirmChanges = async () => {
