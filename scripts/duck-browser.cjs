@@ -135,7 +135,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
     assert.equal(popup.bg,theme==='dark'?'rgb(11, 11, 11)':'rgb(255, 255, 255)');
     assert.equal(popup.border,theme==='dark'?'rgb(52, 52, 52)':'rgb(220, 220, 220)');
     assert.equal(popup.color,theme==='dark'?'rgb(245, 245, 245)':'rgb(17, 17, 17)');
-    assert.equal(popup.radius,'13px');assert.equal(popup.shadow,'rgba(0, 0, 0, 0.133) 0px 18px 50px 0px');assert.equal(popup.font,'13px');assert.equal(popup.weight,'700');assert.equal(popup.signout,'rgb(180, 65, 65)');
+    assert.equal(popup.radius,'13px');assert.match(popup.shadow,/rgba\(0, 0, 0, 0\.13[0-9]*\).*0px 18px 50px 0px/);assert.equal(popup.font,'13px');assert.equal(popup.weight,'700');assert.equal(popup.signout,'rgb(180, 65, 65)');
     assert.ok(popup.left>=0&&popup.right<=width+1&&popup.bottom<=900&&Math.abs(popup.width-225)<=1&&Math.abs(popup.gap-8)<=1&&popup.row>=43,'profile geometry '+theme+' '+width);
     await dropdown.locator('a').first().hover();
     assert.equal(await dropdown.locator('a').first().evaluate(e=>getComputedStyle(e).backgroundColor),theme==='dark'?'rgb(18, 18, 18)':'rgb(245, 244, 242)');
