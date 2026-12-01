@@ -1,0 +1,20 @@
+# Internal Secret J runtime. Build from vendored upstream, not from a separate clone.
+services:
+  duck:
+    build:
+      context: ./resume-matcher
+      args:
+        NEXT_PUBLIC_SECRETJ_DUCK: "true"
+        NEXT_PUBLIC_API_URL: /duck/matcher
+    environment:
+      SECRETJ_DUCK_TENANT_MODE: "true"
+      SECRETJ_DUCK_SIGNING_SECRET: ${SECRETJ_DUCK_SIGNING_SECRET:?required}
+      SECRETJ_DUCK_PROVIDER_ORIGIN: ${SECRETJ_DUCK_PROVIDER_ORIGIN:?required}
+      DATABASE_URL: ${DUCK_DATABASE_URL:?dedicated Duck PostgreSQL URL required}
+      DATABASE_SCHEMA: duck_integration
+      FRONTEND_BASE_URL: http://127.0.0.1:3000/duck/matcher
+      ALLOWED_HOSTS: localhost,127.0.0.1,${DUCK_RUNTIME_HOST:?required}
+      LOG_LEVEL: WARNING
+    ports:
+      - "127.0.0.1:4300:3000"
+    restart: unless-stopped
