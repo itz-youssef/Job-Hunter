@@ -38,6 +38,18 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    }else assert.ok(Math.abs(layout.mainLeft)<2,'mobile workspace starts at viewport edge '+width);
    assert.equal(layout.stacked,width<=640||(width>820&&width<=1100),'editor layout breakpoint '+width);
    assert.equal(await page.locator('#account').isVisible(),false);
+   const footer=page.locator('.duck-footer');
+   assert.ok(await footer.isVisible(),'shared footer '+width);
+   assert.equal(await footer.locator('nav').count(),3);
+   const neutral=async()=>page.evaluate(()=>{
+    const css=getComputedStyle(document.documentElement);
+    return ['--bg','--panel','--text','--muted','--border','--button','--button-text'].every(k=>{
+     let h=css.getPropertyValue(k).trim().slice(1);
+     if(h.length===3)h=h.split('').map(x=>x+x).join('');
+     return h.length===6&&h.slice(0,2)===h.slice(2,4)&&h.slice(2,4)===h.slice(4,6);
+    });
+   });
+   assert.ok(await neutral(),'neutral palette '+width);
    const menu=page.locator('#duck-profile-menu'),summary=menu.locator('summary');
    await summary.hover();await page.locator('.duck-account-dropdown').waitFor({state:'visible'});
    assert.ok(await page.locator('.duck-account-dropdown a').first().isVisible());
@@ -55,6 +67,12 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tracker overflow '+width);
    await page.locator('#theme').click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dark theme overflow '+width);
+   assert.ok(await neutral(),'alternate neutral theme '+width);
+   assert.ok(await footer.isVisible(),'tracker footer '+width);
+   await footer.locator('a[href="#home"]').click();
+   await page.locator('#home').waitFor({state:'visible'});
+   assert.ok(await footer.isVisible(),'overview footer '+width);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overview overflow '+width);
    assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
   }
  }finally{if(browser)await browser.close();server.close();}
