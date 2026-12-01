@@ -1,14 +1,28 @@
 const { chromium }=require('playwright');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
+ let healthReady=false,uploads=0,receivedBody='',handoff=null;
+ const fixture=Buffer.from('%PDF-1.4\nNative handoff fixture\n%%EOF');
+ const description='Build React components for a frontend engineering team using JavaScript and accessible interfaces.';
  const server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://localhost');
   const reply=d=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(d));};
   if(u.pathname==='/api/secretj-auth')return reply({ok:true,user:{id:'duck-test',email:'test@example.com'}});
   if(u.pathname==='/api/secretj-data'){
+   if(u.searchParams.get('scope')==='cv')return reply({ok:true,found:true,file:{original_name:'Master.pdf',mime_type:'application/pdf',base64:fixture.toString('base64')}});
    if(u.searchParams.get('scope')==='avatar')return reply({ok:true,found:true,file:{mime_type:'image/png',base64:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2sAAAAASUVORK5CYII='}});
    if(u.searchParams.get('scope')==='saved')return reply({ok:true,jobs:[{job_key:'test-role',job_snapshot:{title:'React developer',company:'Example'}}]});
    if(u.searchParams.get('scope')==='applications')return reply({ok:true,applications:[{job_key:'test-role',company:'Example',title:'React developer',stage:'applied',notes:''}]});
+  }
+  if(u.pathname==='/duck/matcher/api/v1/health'){
+   res.statusCode=healthReady?200:503;return reply({status:healthReady?'healthy':'unavailable'});
+  }
+  if(u.pathname==='/duck/matcher/api/v1/resumes/upload'){
+   if(req.method!=='POST'){res.statusCode=405;return reply({});}
+   uploads++;const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{receivedBody=Buffer.concat(chunks).toString('utf8');reply({resume_id:'native-resume-1',processing_status:'ready'});});return;
+  }
+  if(u.pathname==='/duck/matcher/tailor'){
+   res.setHeader('Content-Type','text/html');return res.end('<!doctype html><title>Native editor test stub</title><main>Native editor handoff</main>');
   }
   if(u.pathname==='/data.json')return reply({jobs:[]});
   const file=path.resolve('dist','.'+u.pathname);
@@ -87,14 +101,38 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('open'),null);
    await summary.click();await dropdown.waitFor({state:'visible'});
    await page.locator('#jd').click();assert.equal(await menu.getAttribute('open'),null);
-   await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
+   await page.locator('#load-cv').click();
+   await page.waitForFunction(()=>document.getElementById('cv-name').textContent==='Master.pdf');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'2');
-   await page.locator('#jd').fill('React components developer');
+   await page.locator('#jd').fill(description);
    assert.equal(await page.locator('#role-state').textContent(),'Description ready');
    assert.equal(await page.locator('.tailor-steps [aria-current=step]').getAttribute('data-step'),'3');
-   await page.locator('#tailor-run').click();
-   await page.locator('#draft-panel').waitFor({state:'visible'});
-   assert.match(await page.locator('#draft').inputValue(),/- Built React components\n- Used Python/);
+   assert.equal(await page.locator('#tailor-run,#draft-panel,#ai-run,#source').count(),0);
+   const beforeUploads=uploads;
+   await page.locator('#native-builder').click();
+   await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Confirm AI processing'));
+   assert.equal(uploads,beforeUploads);
+   await page.locator('#native-consent').check();
+   healthReady=false;
+   await page.locator('#native-builder').click();
+   await page.waitForFunction(()=>document.getElementById('status').textContent.includes('temporarily unavailable'));
+   assert.equal(uploads,beforeUploads);
+   assert.equal(await page.locator('#cv-name').textContent(),'Master.pdf');
+   // A mocked native endpoint verifies transport and handoff only; real parsing,
+   // generation, review and PDF export are separate native runtime release gates.
+   healthReady=true;
+   await page.locator('#native-builder').click();
+   await page.waitForURL('**/duck/matcher/tailor');
+   handoff=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('secretj_duck_handoff')));
+   assert.deepEqual(handoff,{resumeId:'native-resume-1',description,owner:'duck-test',autoGenerate:true});
+   assert.equal(uploads,beforeUploads+1);
+   assert.match(receivedBody,/filename="Master.pdf"/);
+   assert.ok(receivedBody.includes(fixture.toString()));
+   await page.goto(base+'/duck.html#tailor');
+   await page.locator('#member').waitFor({state:'visible'});
+   await page.locator('#load-cv').click();
+   await page.waitForFunction(()=>document.getElementById('cv-name').textContent==='Master.pdf');
+   await page.locator('#jd').fill(description);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tailor overflow '+width);
    await page.locator('aside a[href="#applications"]').click();await page.locator('#applications').waitFor({state:'visible'});
    assert.match(await page.locator('#application-list').innerText(),/React developer/);
@@ -146,7 +184,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
      return {contained,overflow:document.documentElement.scrollWidth>innerWidth+1,stepCount:steps.children.length,nativeBelow:r(native).top>=Math.max(...cards.map(c=>r(c).bottom))-1,previewCount:cards.filter(c=>c.querySelector('.tailor-preview svg')).length};
     });
     assert.ok(tailor.contained&&!tailor.overflow&&tailor.nativeBelow&&tailor.previewCount===2&&tailor.stepCount===3,'tailor reference geometry '+theme+' '+width);
-    assert.equal(await page.locator('#native-builder').innerText(),'Open Resume Matcher ↗');
+    assert.equal(await page.locator('#native-builder').innerText(),'Generate Tailored CV');
     await footer.locator('a[href="#home"]').click();
     await page.locator('#home').waitFor({state:'visible'});
     await page.locator('#home .overview-feature a[href="#applications"]').click();

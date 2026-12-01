@@ -23,6 +23,7 @@ from app.ai_budget import (
 )
 from app.ai_limits import MAX_JOB_CHARACTERS, PromptSizeError, require_source_size
 from app.config import settings
+from app.secretj_context import ENABLED as SECRETJ_TENANT_MODE
 from app.config_cache import get_content_language
 from app.config_cache import load_config as _load_config
 from app.database import (
@@ -1118,10 +1119,26 @@ async def upload_resume(
             processed_data=None,
             processing_status="processing",
             original_markdown=markdown_content,
+            **({"replay_if": lambda row: row.get("processing_status") == "ready"
+                and row.get("original_markdown") == markdown_content
+                and row.get("content") == markdown_content
+                and row.get("filename") == file.filename} if SECRETJ_TENANT_MODE else {}),
         )
     except MasterResumeLimitError as e:
         logger.info("Upload rejected: %s", e)
         raise HTTPException(status_code=409, detail=MASTER_LIMIT_DETAIL) from e
+
+    # Reuse only a ready, unedited master with the same parsed content inside the
+    # authenticated tenant's transaction. A changed document gets a new master.
+    if SECRETJ_TENANT_MODE and resume.get("processing_status") == "ready":
+        return ResumeUploadResponse(
+            message="Master CV is ready",
+            request_id=str(uuid4()),
+            resume_id=resume["resume_id"],
+            processing_status="ready",
+            is_master=resume.get("is_master", False),
+            is_default_master=resume.get("is_default_master", False),
+        )
 
     # Preserve acknowledgement of this request's committed insert even if its
     # parse fails or the outer operation timer cancels the handler. A status

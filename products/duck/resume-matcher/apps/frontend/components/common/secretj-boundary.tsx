@@ -15,7 +15,7 @@ export function SecretJBoundary({children}:{children:ReactNode}) {
         const r=await fetch('/api/secretj-auth?action=session',{credentials:'same-origin',cache:'no-store'});
         const data=await r.json();
         if(!active)return;
-        if(!r.ok||!data.user?.id||data.user.role!=='admin'||(account&&account!==data.user.id)){leave();return;}
+        if(!r.ok||!data.user?.id||(account&&account!==data.user.id)){leave();return;}
         account=data.user.id;
         sessionStorage.setItem('secretj_duck_active_owner',account!);
         setReady(true);

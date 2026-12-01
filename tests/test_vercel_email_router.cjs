@@ -17,7 +17,8 @@ test('only twelve deployed functions; legacy and Duck public endpoints use expli
  {source:'/api/email-destination',destination:'/api/legacy-email?__legacy_email_route=destination'},
  {source:'/api/test-email',destination:'/api/legacy-email?__legacy_email_route=test'},
  {source:'/api/secretj-duck',destination:'/api/legacy-email?__duck_route=tailor'},
- {source:'/api/secretj-duck-provider',destination:'/api/legacy-email?__duck_route=provider'}
+ {source:'/api/secretj-duck-provider',destination:'/api/legacy-email?__duck_route=provider'},
+ {source:'/duck/matcher/:path*',destination:'/api/legacy-email?__duck_route=runtime&__duck_path=:path*'}
  ]);
 });
 test('both rewritten routes preserve original handler status, body, headers, auth and methods',async()=>{
@@ -57,4 +58,18 @@ test('both rewritten routes preserve original handler status, body, headers, aut
   for(const query of [{__duck_route:'unknown'},{__duck_route:['tailor','provider']},{__duck_route:'provider',__legacy_email_route:'test'}]){
     assert.equal((await invoke(router,{method:'POST',query,headers:{},body:{}})).status,404);
   }
+});
+
+test('Vercel native request preserves path, query, multipart bytes and same-origin identity',async()=>{
+ const {requestFor}=require('../lib/secretj/duck-vercel-proxy');
+ const {Readable}=require('node:stream');
+ const data=Buffer.from('--fixture-boundary\r\nContent-Disposition: form-data; name="file"; filename="cv.pdf"\r\n\r\n%PDF-fixture\r\n--fixture-boundary--');
+ const req=Readable.from([data]);
+ Object.assign(req,{method:'POST',headers:{host:'www.jobsnow.tech',origin:'https://www.jobsnow.tech',cookie:'sj_session=fixture','content-type':'multipart/form-data; boundary=fixture-boundary'},query:{__duck_route:'runtime',__duck_path:'api/v1/resumes/upload',include_master:'true'}});
+ const result=requestFor(req);
+ assert.equal(result.url,'https://www.jobsnow.tech/duck/matcher/api/v1/resumes/upload?include_master=true');
+ assert.equal(result.headers.get('origin'),'https://www.jobsnow.tech');
+ assert.equal(result.headers.get('cookie'),'sj_session=fixture');
+ assert.deepEqual(Buffer.from(await result.arrayBuffer()),data);
+ for(const bad of ['../api','api/../../escape','api?x=1','api#x',['api','other']])assert.throws(()=>requestFor({method:'GET',headers:{host:'www.jobsnow.tech'},query:{__duck_path:bad}}));
 });
