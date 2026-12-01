@@ -9,6 +9,7 @@ on:
       - 'lib/secretj/duck-runtime-proxy.js'
       - 'tests/test_duck_tenant.cjs'
       - 'scripts/test_duck_tenant.py'
+      - 'scripts/test_duck_low_memory.py'
       - '.github/workflows/duck-vendored.yml'
 permissions:
   contents: read
@@ -34,3 +35,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build complete original engine, Next frontend and Chromium renderer
         run: docker build --build-arg NEXT_PUBLIC_SECRETJ_DUCK=true --build-arg NEXT_PUBLIC_API_URL=/duck/matcher -t secretj-duck-ci products/duck/resume-matcher
+
+      - name: Verify real native image uses lightweight signed gateway transport
+        run: docker run --rm --network none -e SECRETJ_DUCK_TENANT_MODE=true -v "$PWD/scripts/test_duck_low_memory.py:/tmp/test_duck_low_memory.py:ro" --entrypoint python secretj-duck-ci /tmp/test_duck_low_memory.py
