@@ -254,7 +254,7 @@ for(const width of [375,1440]){
   });
   if(props.left<0||props.right>width+1||Math.abs(props.width-225)>1||props.radius!=='13px'||props.bg!==(theme==='dark'?'rgb(13, 13, 13)':'rgb(255, 255, 255)')||props.font!=='13px'||props.weight!=='700'||props.linkHeight<43||props.email!=='none'||props.signout!==(theme==='dark'?'rgb(255, 156, 156)':'rgb(180, 65, 65)'))failures.push({jobhunter_menu_style:theme,width,...props});
   const links=await dropdown.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-  if(JSON.stringify(links)!==JSON.stringify(['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/duck.html','/account.html?view=preferences','/account.html?view=admin']))failures.push({jobhunter_menu_links:links});
+  if(JSON.stringify(links)!==JSON.stringify(['/account.html?view=overview','/account.html?view=profile','/account.html?view=documents','/account.html?view=saved','/account.html?view=preferences','/account.html?view=admin']))failures.push({jobhunter_menu_links:links});
   // The mobile dropdown intentionally overlays the heading's center.
   // Click a genuinely uncovered, non-interactive page point instead.
   const outside=await page.evaluate(()=>{
@@ -418,7 +418,7 @@ for(const w of [375,1440]){
  await page.locator('#bf-profile-menu summary').click();
  await page.locator('.bf-account-dropdown').waitFor({state:'visible'});
  const links=await page.locator('#bf-profile-menu .bf-account-dropdown a:visible').allTextContents();
- if(links.join('|')!=='Dashboard|My profile|CV & photo|Saved jobs|Duck|Settings & alerts|Admin console')failures.push({botfolio_account_links:w,links});
+ if(links.join('|')!=='Dashboard|My profile|CV & photo|Saved jobs|Settings & alerts|Admin console')failures.push({botfolio_account_links:w,links});
  const menuRect=await page.locator('.bf-account-dropdown').boundingBox();
  if(!menuRect||menuRect.x<0||menuRect.x+menuRect.width>w+1)failures.push({botfolio_account_overflow:w,menuRect});
  await page.locator('#bf-account-link').click();
