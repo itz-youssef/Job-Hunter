@@ -1,0 +1,39 @@
+const { chromium }=require('playwright');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+(async()=>{
+ const server=http.createServer((req,res)=>{
+  const u=new URL(req.url,'http://localhost');
+  const reply=d=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(d));};
+  if(u.pathname==='/api/secretj-auth')return reply({ok:true,user:{id:'duck-test',email:'test@example.com'}});
+  if(u.pathname==='/api/secretj-data'){
+   if(u.searchParams.get('scope')==='saved')return reply({ok:true,jobs:[{job_key:'test-role',job_snapshot:{title:'React developer',company:'Example'}}]});
+   if(u.searchParams.get('scope')==='applications')return reply({ok:true,applications:[{job_key:'test-role',company:'Example',title:'React developer',stage:'applied',notes:''}]});
+  }
+  if(u.pathname==='/data.json')return reply({jobs:[]});
+  const file=path.resolve('dist','.'+u.pathname);
+  if(!file.startsWith(path.resolve('dist')+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.statusCode=404;return res.end();}
+  res.setHeader('Content-Type',({'.js':'application/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml'})[path.extname(file)]||'text/plain');res.end(fs.readFileSync(file));
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});const base='http://127.0.0.1:'+server.address().port;
+  for(const width of [320,375,768,1024,1440]){
+   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base+'/duck.html#tailor');await page.locator('#member').waitFor({state:'visible'});
+   await page.locator('#source').fill('EXPERIENCE\n- Used Python\n- Built React components');
+   await page.locator('#jd').fill('React components developer');
+   await page.locator('#tailor-run').click();
+   await page.locator('#draft-panel').waitFor({state:'visible'});
+   assert.match(await page.locator('#draft').inputValue(),/- Built React components\n- Used Python/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tailor overflow '+width);
+   await page.locator('aside a[href="#applications"]').click();await page.locator('#applications').waitFor({state:'visible'});
+   assert.match(await page.locator('#application-list').innerText(),/React developer/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tracker overflow '+width);
+   await page.locator('#theme').click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dark theme overflow '+width);
+   assert.deepEqual(errors,[]);await page.close();console.log('Duck viewport passed: '+width);
+  }
+ }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
