@@ -1,4 +1,5 @@
 'use strict';
+process.env.NODE_ENV='test';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const D=require('../dist/assets/duck-engine');
 test('Duck ranks existing bullets but preserves sections and facts',()=>{
