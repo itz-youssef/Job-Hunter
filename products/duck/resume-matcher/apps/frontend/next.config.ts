@@ -14,6 +14,7 @@ const REQUEST_TIMEOUT_MS = Number.isFinite(parsedTimeoutMs)
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  basePath: process.env.NEXT_PUBLIC_SECRETJ_DUCK === 'true' ? '/duck/matcher' : '',
   turbopack: {
     // The `motion/react` entry (`import * as fm`) makes Turbopack keep all of framer-motion
     // whenever `m` is imported, which also defeats LazyMotion's lazy features chunk (+43 KB gzip
