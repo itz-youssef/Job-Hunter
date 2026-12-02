@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-01",
+  "version": "2026-12-02",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -271,6 +271,42 @@
         "quote": "Build reusable infrastructure automation using Terraform . Develop Ansible playbooks and roles for configuration management, patching, platform setup, and operational automation.",
         "corroboration": "Manage and troubleshoot AWS, Kubernetes, and Red Hat OpenShift environments. Develop GitLab CI/CD pipelines and Argo CD deployment workflows.",
         "checked_at": "2026-11-30"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "995645749355a78ab89fd9f4a7be976df56f37b1f546264f455ead98cab30430",
+      "kind": "family",
+      "company": "SOUM",
+      "title": "CX Escalation Specialist",
+      "job_fingerprint": "4584ba9e410c445328048d4429d34eede1c8e79224c02f441cf5566f2d71eb9c",
+      "family": "operations",
+      "evidence": {
+        "url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+        "quote": "Department: Operations",
+        "corroboration": "Official department: Operations",
+        "checked_at": "2026-12-02"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "81a8f58e4961197061a2ce6d3199df912794f9e8e5531f00cb8e729846d17e6f",
+      "kind": "family",
+      "company": "PetroApp",
+      "title": "Account Management Specialist",
+      "job_fingerprint": "5fe4be2b014e7b89f49259eec052379c1c59712935c7c10f5c4745a1034dbcf1",
+      "family": "hr",
+      "evidence": {
+        "url": "https://apply.workable.com/j/5F8A48E517",
+        "quote": "Department: Human Resources",
+        "corroboration": "Official department: Human Resources",
+        "checked_at": "2026-12-02"
       },
       "models": [
         "gemini-4-hydrogen"
