@@ -329,66 +329,84 @@
         "gemini-4-hydrogen"
       ],
       "status": "candidate"
+    },
+    {
+      "key": "c9126524faf2eb166dc395818d4ad392e7932d5c235fdbd2293732c2532c9bdc",
+      "kind": "family",
+      "company": "robusta / RTG",
+      "title": "Data Capability Manager - RTG",
+      "job_fingerprint": "6080a634ce26660c5a2855bc452c71c9dc583582557f438e004199d255bb4ec1",
+      "family": "data_engineering",
+      "evidence": {
+        "url": "https://apply.workable.com/j/72BC551F9F",
+        "quote": "Translate business requirements and technical strategies into scalable, production-ready data solutions. Lead and develop high-performing data engineering teams.",
+        "corroboration": "Establish reusable data engineering practices and build a strong foundation for future data initiatives.",
+        "checked_at": "2026-12-03"
+      },
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "candidate"
     }
   ],
   "usage": {
     "month": "2026-12",
-    "search": 20,
-    "day": "2026-12-02",
-    "model": 25,
+    "search": 30,
+    "day": "2026-12-03",
+    "model": 21,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1796199374095
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1796285857493
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
-        "day_count": 11,
-        "provider_count": 11,
-        "last_at": 1796199923703
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
+        "day_count": 10,
+        "provider_count": 10,
+        "last_at": 1796286220525
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
-        "day_count": 12,
-        "provider_count": 12,
-        "last_at": 1796199657092
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
+        "day_count": 18,
+        "provider_count": 18,
+        "last_at": 1796286219374
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796199377294
+        "last_at": 1796285860255
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
         "day_count": 2,
         "provider_count": 2,
-        "last_at": 1796199390981
+        "last_at": 1796285934003
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
-        "day_count": 9,
-        "provider_count": 9,
-        "last_at": 1796199911321
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1796286219033
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-02",
-        "provider_day": "2026-12-02",
-        "day_count": 1,
-        "provider_count": 1,
+        "day": "2026-12-03",
+        "provider_day": "2026-12-03",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1796199935490
       }
     },
-    "preprocess": 12,
+    "preprocess": 18,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -396,50 +414,38 @@
     },
     "groq_token_reservations": [
       {
-        "at": 1796199391188,
-        "tokens": 1968
-      },
-      {
-        "at": 1796199456205,
-        "tokens": 1768
-      },
-      {
-        "at": 1796199521217,
-        "tokens": 1113
-      },
-      {
-        "at": 1796199586232,
-        "tokens": 1747
-      },
-      {
-        "at": 1796199651252,
-        "tokens": 1397
-      },
-      {
-        "at": 1796199716267,
-        "tokens": 1779
-      },
-      {
-        "at": 1796199781280,
-        "tokens": 1432
-      },
-      {
         "at": 1796199846297,
         "tokens": 1542
       },
       {
         "at": 1796199911321,
         "tokens": 1816
+      },
+      {
+        "at": 1796286024006,
+        "tokens": 1087
+      },
+      {
+        "at": 1796286089020,
+        "tokens": 1047
+      },
+      {
+        "at": 1796286154022,
+        "tokens": 756
+      },
+      {
+        "at": 1796286219033,
+        "tokens": 694
       }
     ],
-    "groq_provider_reset_at": "2026-12-02T08:38:10.078Z",
-    "groq_provider_reset_observed_at": "2026-12-02T08:25:12.479Z",
-    "groq_provider_tpm_reset_at": "2026-12-02T08:25:26.886Z",
-    "groq_provider_tpm_observed_at": "2026-12-02T08:25:12.479Z"
+    "groq_provider_reset_at": "2026-12-03T08:29:24.967Z",
+    "groq_provider_reset_observed_at": "2026-12-03T08:23:39.367Z",
+    "groq_provider_tpm_reset_at": "2026-12-03T08:23:44.669Z",
+    "groq_provider_tpm_observed_at": "2026-12-03T08:23:39.367Z"
   },
-  "cursor": 30,
-  "last_attempt": "2026-12-02",
-  "last_completed": "2026-12-02",
+  "cursor": 40,
+  "last_attempt": "2026-12-03",
+  "last_completed": "2026-12-03",
   "history": [
     {
       "day": "2026-11-25",
@@ -557,24 +563,18 @@
       "validated": 2,
       "changed_family": 4,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-03",
+      "run_type": "daily",
+      "status": "completed",
+      "model_requests": 21,
+      "validated": 1,
+      "changed_family": 4,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-02",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Lamdax",
-      "Yassir",
-      "Integrant",
-      "inDrive",
-      "robusta / RTG",
-      "Incorta",
-      "SOUM",
-      "econstruct",
-      "PetroApp",
-      "SSC HR Solutions"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -2571,11 +2571,263 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "1869b3a52bdc2ad0ffaed78dbc04ac213493fbdd9eb8324849679c4b8d346e81",
+      "kind": "family",
+      "company": "SOUM",
+      "title": "Key Accounts Manager",
+      "source_url": "https://jobs.lever.co/soum/f4d4d711-de35-4c95-9bc3-02f787171a31",
+      "job_url": "https://jobs.lever.co/soum/f4d4d711-de35-4c95-9bc3-02f787171a31",
+      "job_fingerprint": "bf5ca6c3cc702f5bed57438d045ec92ce7b3193e4513ae3228bc23a52b50f646",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Develop and manage a portfolio of buyer/client accounts, acting as the primary point of contact for buyers purchasing products from Soum.",
+      "original_corroboration": "Drive account growth by developing new accounts and identifying upsell and expansion opportunities within existing ones.",
+      "source": "Title: Key Accounts Manager Department: Commercial Duties: rcing, vendor management, or operations position — you will be developing and managing the accounts that buy from us, not the vendors or supply chain that feed us. Key Responsibilities: • Develop and manage a portfolio of buyer/client accounts, acting as the primary point of contact for buyers purchasing products from Soum. • Build and maintain strong, long-term relationships with key accounts, understanding their needs and purchasing patterns. • Drive account growth by developing new accounts and identifying upsell and expansion opportunities within existing ones. • Own retention and customer satisfaction, proactively addressing account needs before they become issues. • Coordinate with int",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "641e18f49bea372932da2cffb5d92276195a5f26eda4d03c246c3158818c3be1",
+      "kind": "family",
+      "company": "Incorta",
+      "title": "Associate Engagement Manager",
+      "source_url": "https://jobs.lever.co/incorta/436ee0bd-e1fa-4f37-a268-691251cc1eb7",
+      "job_url": "https://jobs.lever.co/incorta/436ee0bd-e1fa-4f37-a268-691251cc1eb7",
+      "job_fingerprint": "e656b5c8709b9fab4eb5bf6451dfc85b9f2444c6bbfef694675c04a8712c54c9",
+      "proposed": "project",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Project Execution & Management:Manage day-to-day activities for assigned projects, from kickoff through go-live and stabilization, with guidance from senior delivery leaders",
+      "original_corroboration": "Planning & Scope Control: Create detailed project plans and Statements of Work (SOWs), define milestones, and ensure project scope and objectives are strictly maintained.",
+      "source": "Title: Associate Engagement Manager Department: COGS Duties: of our customers are still with us. Our cloud-based service widens our reach into businesses of all sizes. There is simply no other analytics solution that is as cost-effective, agile, and impactful. YOU WILL: Project Execution & Management:Manage day-to-day activities for assigned projects, from kickoff through go-live and stabilization, with guidance from senior delivery leaders Planning & Scope Control: Create detailed project plans and Statements of Work (SOWs), define milestones, and ensure project scope and objectives are strictly maintained. Risk & Issue Management: Proactively identify, track, and communicate project issues and risks; develop and execute effective mitigation plans. S",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "71d51deb1d5ab231f5af6ae89a9fa595f28f8cdeaeacb75792818536053e55cb",
+      "kind": "family",
+      "company": "Integrant",
+      "title": "Lead SysOps Engineer",
+      "source_url": "https://apply.workable.com/j/A8BDE1CFA0",
+      "job_url": "https://apply.workable.com/j/A8BDE1CFA0",
+      "job_fingerprint": "5dbdaf92cf6f87ee661d15cdbbaa1585017cfb409709344867bc9cf5450967cb",
+      "proposed": "devops",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Deploy, configure, and maintain Linux and Windows servers across physical and virtual environments. Strong knowledge of HPC cluster management, job scheduling systems like SLURM or Run:AI Hands on experience of Docker containers and Kubernetes, implementation, administration and optimization within complex large scale environments",
+      "original_corroboration": "Proven experience as a DevOps Engineer with a focus on CI/CD, containerization, GitOps and cloud technologies. Proficiency in scripting languages suc",
+      "source": "Title: Lead SysOps Engineer Department: Software Development Duties: e and experienced Principal DevOps/SysOps Engineer with a comprehensive skill set, including expertise in Linux, we encourage you to apply and contribute to our cutting-edge projects and initiatives. Responsibilities: Deploy, configure, and maintain Linux and Windows servers across physical and virtual environments. Strong knowledge of HPC cluster management, job scheduling systems like SLURM or Run:AI Hands on experience of Docker containers and Kubernetes, implementation, administration and optimization within complex large scale environments Proven experience as a DevOps Engineer with a focus on CI/CD, containerization, GitOps and cloud technologies. Proficiency in scripting languages suc",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "788e19ffdaeec9dc388d4e7d10aa57ff3dbc13356fa5583dd3d76fc8f07e7a6e",
+      "kind": "family",
+      "company": "SOUM",
+      "title": "CX Escalation Specialist",
+      "source_url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+      "job_url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+      "job_fingerprint": "4584ba9e410c445328048d4429d34eede1c8e79224c02f441cf5566f2d71eb9c",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Own customer support tickets from creation through resolution, ensuring timely, accurate, and professional handling of every case.",
+      "original_corroboration": "Deliver high-quality support by resolving customer issues efficiently, maintaining clear communication throughout the process, documenting interactions accurately, and collaborating with internal teams when escalation is required to provide the best possible customer experience.",
+      "source": "Title: CX Escalation Specialist Department: Operations Duties: n both our team and product offerings. In recognition of our impact and growth, we are proud to have been named one of the Top 10 LinkedIn Startups in Saudi Arabia for 2024. Job Overview Own customer support tickets from creation through resolution, ensuring timely, accurate, and professional handling of every case. Deliver high-quality support by resolving customer issues efficiently, maintaining clear communication throughout the process, documenting interactions accurately, and collaborating with internal teams when escalation is required to provide the best possible customer experience. Role & Responsibilities:: Pick up unassigned tickets from the queue within the assignment SLA and take",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "92b1d3010aa275e35bcf67005b70690cbd28ec098262707a084474a2fd149f20",
+      "kind": "family",
+      "company": "Lamdax",
+      "title": "Sr QC Engineer",
+      "source_url": "https://apply.workable.com/j/C307369347",
+      "job_url": "https://apply.workable.com/j/C307369347",
+      "job_fingerprint": "704854474dfbb8388037be5f9afa532658deddf7e4bd6fba3ef9b780ad7bf0b4",
+      "proposed": "qa",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality.",
+      "original_corroboration": "Conduct manual and automated testing for web, mobile, and backend applications.",
+      "source": "Title: Sr QC Engineer Department: Technology Duties: vent, and resolve defects. This role requires a detail-oriented professional dedicated to maintaining high standards and improving processes to deliver exceptional software products. Responsibilities Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality. Conduct manual and automated testing for web, mobile, and backend applications. Identify, record, and track defects, working closely with development teams to resolve issues. Implement and enhance testing frameworks and tools to improve test coverage and efficiency. Collaborate with cross-functional teams to understand requirements and define quality standards. Analyze test",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "babe09f29e4313daf746976811aaaaff496ce5f4e075528d5f9dc5ce469a09a6",
+      "kind": "family",
+      "company": "Yassir",
+      "title": "Engineering Manager Il - Financial Services",
+      "source_url": "https://jobs.lever.co/Yassir/c3e9ebcc-a722-444e-b505-6ca03fcde3be",
+      "job_url": "https://jobs.lever.co/Yassir/c3e9ebcc-a722-444e-b505-6ca03fcde3be",
+      "job_fingerprint": "c0f32e8fbf0033445c34936e3f484693443c5a16b02504ce49bba56ffa5f1421",
+      "proposed": "software",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Build robust and scalable software in Java. Help improve existing code quality through quality assurance practices and code reviews.",
+      "original_corroboration": "Work with the product and design teams to understand end-user requirements, formulate use cases, and translate them into pragmatic and effective technical solutions.",
+      "source": "Title: Engineering Manager Il - Financial Services Department: Product & Tech Duties: About the Role Work with the product and design teams to understand end-user requirements, formulate use cases, and translate them into pragmatic and effective technical solutions. Responsibilities: Work with different stakeholders to establish a culture of technical excellence and be responsible for the success and personal growth of your team. Oversee engineering teams and their projects, ensuring they can deliver their best work by identifying and removing blockers and coaching teammates. Build robust and scalable software in Java. Help improve existing code quality through quality assurance practices and code reviews. Participate in brainstorming sessions and contribute ideas to technolo",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "efd167a14b448cf069c13c48ced9685c60238a90c2c7b8e24f64d2651cdec191",
+      "kind": "family",
+      "company": "SSC HR Solutions",
+      "title": "Senior CVM and Marketing Analysis",
+      "source_url": "https://apply.workable.com/j/473A9DF8E2",
+      "job_url": "https://apply.workable.com/j/473A9DF8E2",
+      "job_fingerprint": "4a7ee05772f63d0e58b8f99b110003520348db589e054e9fe5cc342c0a282597",
+      "proposed": "marketing",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design and measure customer campaigns. Build and use customer segments in a real customer data or campaign environment.",
+      "original_corroboration": "Own CVM use cases end to end, including: Churn Retention Dormancy Win-back Upsell Tariff migration Device upgrade Prove campaign impact through control design, uplift, and incremen",
+      "source": "Title: Senior CVM and Marketing Analysis Department: Marketing Duties: h strong experience in the Telecommunications (Telco) industry . The role focuses on Telco CVM, customer base management, customer segmentation, campaign design, and campaign impact measurement . Key Responsibilities Decide which customer attributes and segments are worth building. Own the Telco use case library . Define what each customer segment means commercially and how its value is measured. Design and measure customer campaigns. Build and use customer segments in a real customer data or campaign environment. Own CVM use cases end to end, including: Churn Retention Dormancy Win-back Upsell Tariff migration Device upgrade Prove campaign impact through control design, uplift, and incremen",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "f9bf7fe22b307a1e69951a15b3bb82f3be509b915a5812ccf8c05bab071312cc",
+      "kind": "family",
+      "company": "PetroApp",
+      "title": "Account Management Specialist",
+      "source_url": "https://apply.workable.com/j/5F8A48E517",
+      "job_url": "https://apply.workable.com/j/5F8A48E517",
+      "job_fingerprint": "5fe4be2b014e7b89f49259eec052379c1c59712935c7c10f5c4745a1034dbcf1",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Manage and maintain strong relationships with existing clients. Act as the main point of contact and ensure a positive customer experience.",
+      "original_corroboration": "Understand client needs and recommend suitable PetroApp products and services. Identify and maximize upselling and cross-selling opportunities . Achieve monthly account management and sales targets.",
+      "source": "Title: Account Management Specialist Department: Human Resources Duties: s 4 countries: Saudi Arabia, Egypt, Thailand, and Nigeria, with a growing international team building technology solutions for the energy, transportation, and fleet management sectors. What You’ll Do Manage and maintain strong relationships with existing clients. Act as the main point of contact and ensure a positive customer experience. Understand client needs and recommend suitable PetroApp products and services. Identify and maximize upselling and cross-selling opportunities . Achieve monthly account management and sales targets. Follow up on client requests, issues, and escalations to ensure timely resolution. Coordinate with internal teams to address client requirements. Monitor account",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "31080202cd091b1eb1df91366de2b8cde3d2f9c9dec4c41252985a084ebc39ba",
+      "kind": "family",
+      "company": "robusta / RTG",
+      "title": "Data Capability Manager - RTG",
+      "source_url": "https://apply.workable.com/j/72BC551F9F",
+      "job_url": "https://apply.workable.com/j/72BC551F9F",
+      "job_fingerprint": "6080a634ce26660c5a2855bc452c71c9dc583582557f438e004199d255bb4ec1",
+      "proposed": "data_engineering",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Translate business requirements and technical strategies into scalable, production-ready data solutions. Lead and develop high-performing data engineering teams.",
+      "original_corroboration": "Maintain high standards of engineering quality and technical excellence. Make effective technical decisions based on project requirements and business needs.",
+      "source": "Title: Data Capability Manager - RTG Department: Duties: tforms. Relevant cloud, data engineering, or technology certifications. What Success Looks Like In this role, you will be successful if you can: Translate business requirements and technical strategies into scalable, production-ready data solutions. Lead and develop high-performing data engineering teams. Maintain high standards of engineering quality and technical excellence. Make effective technical decisions based on project requirements and business needs. Anticipate and manage technical risks, dependencies, and delivery challenges. Deliver reliably against agreed project commitments. Establish reusable data engineering practices and build a strong foundation for future data initiatives.",
+      "day": "2026-12-03",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-02",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-03",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Lamdax",
       "Yassir",

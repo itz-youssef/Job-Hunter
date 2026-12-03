@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-02",
+  "version": "2026-12-03",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -310,6 +310,24 @@
       },
       "models": [
         "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "c9126524faf2eb166dc395818d4ad392e7932d5c235fdbd2293732c2532c9bdc",
+      "kind": "family",
+      "company": "robusta / RTG",
+      "title": "Data Capability Manager - RTG",
+      "job_fingerprint": "6080a634ce26660c5a2855bc452c71c9dc583582557f438e004199d255bb4ec1",
+      "family": "data_engineering",
+      "evidence": {
+        "url": "https://apply.workable.com/j/72BC551F9F",
+        "quote": "Translate business requirements and technical strategies into scalable, production-ready data solutions. Lead and develop high-performing data engineering teams.",
+        "corroboration": "Establish reusable data engineering practices and build a strong foundation for future data initiatives.",
+        "checked_at": "2026-12-03"
+      },
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "candidate"
     }
