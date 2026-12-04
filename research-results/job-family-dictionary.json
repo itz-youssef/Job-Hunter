@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-03",
+  "version": "2026-12-04",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -328,6 +328,24 @@
       },
       "models": [
         "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "f01eb4fe2dc812ad3fbd54dd06424f35339524d57c640f9500d7ed8147365636",
+      "kind": "family",
+      "company": "Infomineo",
+      "title": "Finance - Finance Operations Associate - Cairo",
+      "job_fingerprint": "6ff7ae4d5091968c63abe3072cf7674f64e1c0818d8d6b46e0c95818a00f1dcd",
+      "family": "finance",
+      "evidence": {
+        "url": "https://apply.workable.com/j/2951349E07",
+        "quote": "Department: Finance",
+        "corroboration": "Official department: Finance",
+        "checked_at": "2026-12-04"
+      },
+      "models": [
+        "gemini-4-hydrogen"
       ],
       "status": "candidate"
     }
