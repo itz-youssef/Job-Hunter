@@ -362,95 +362,83 @@
         "checked_at": "2026-12-04"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     }
   ],
   "usage": {
     "month": "2026-12",
-    "search": 40,
-    "day": "2026-12-04",
-    "model": 18,
+    "search": 50,
+    "day": "2026-12-05",
+    "model": 21,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1796372210250
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1796458713430
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
-        "day_count": 6,
-        "provider_count": 6,
-        "last_at": 1796372382695
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
+        "day_count": 10,
+        "provider_count": 10,
+        "last_at": 1796458733279
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1796372192377
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
+        "day_count": 12,
+        "provider_count": 12,
+        "last_at": 1796458665593
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796372215489
+        "last_at": 1796458719735
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
-        "day_count": 6,
-        "provider_count": 6,
-        "last_at": 1796372370527
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796458725407
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
         "day_count": 0,
         "provider_count": 0,
         "last_at": 1796286219033
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-04",
-        "provider_day": "2026-12-04",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1796372408499
+        "day": "2026-12-05",
+        "provider_day": "2026-12-05",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796458741440
       }
     },
-    "preprocess": 3,
+    "preprocess": 12,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
-    "groq_token_reservations": [
-      {
-        "at": 1796286089020,
-        "tokens": 1047
-      },
-      {
-        "at": 1796286154022,
-        "tokens": 756
-      },
-      {
-        "at": 1796286219033,
-        "tokens": 694
-      }
-    ],
+    "groq_token_reservations": [],
     "groq_provider_reset_at": "2026-12-03T08:29:24.967Z",
     "groq_provider_reset_observed_at": "2026-12-03T08:23:39.367Z",
     "groq_provider_tpm_reset_at": "2026-12-03T08:23:44.669Z",
     "groq_provider_tpm_observed_at": "2026-12-03T08:23:39.367Z"
   },
-  "cursor": 40,
-  "last_attempt": "2026-12-04",
+  "cursor": 50,
+  "last_attempt": "2026-12-05",
   "last_completed": "2026-12-03",
   "history": [
     {
@@ -587,24 +575,18 @@
       "validated": 1,
       "changed_family": 4,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-05",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 21,
+      "validated": 1,
+      "changed_family": 5,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-04",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Mondia Group",
-      "mylo by B.TECH",
-      "Infomineo",
-      "ArpuPlus",
-      "Madar",
-      "EY Egypt",
-      "PwC Egypt",
-      "Blink22",
-      "Amazon Egypt",
-      "AWS Egypt"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -3133,11 +3115,467 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "0666777f82e9ba58e31ddf538c41b84ec9f4284a1fffd9bfa66cfbcbd461152b",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "Senior Key Accounts Management Specialist",
+      "source_url": "https://apply.workable.com/j/CB620DEFF7",
+      "job_url": "https://apply.workable.com/j/CB620DEFF7",
+      "job_fingerprint": "1ae6ef9b2e0b512f5739dc09dfc6a3a1ef4899b524e371ed5061c86637dd430b",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Develop and implement strategies to acquire new merchant partners across the specified categories: Fashion, Mobile & Appliances, Home/Department Stores, Hypermarkets, Education, and Travel. Identify and target potential merchants, leveraging market insights and networking to drive engagement and conversion.",
+      "original_corroboration": "Manage and nurture relationships with key merchant accounts, ensuring high levels of satisfaction and retention. Serve as the primary point of contact for assigned merchan",
+      "source": "Title: Senior Key Accounts Management Specialist Department: Duties: ationship management skills, a deep understanding of the consumer finance landscape, and a proven track record in managing key accounts and acquiring new merchants. Requirements Merchant Acquisition: Develop and implement strategies to acquire new merchant partners across the specified categories: Fashion, Mobile & Appliances, Home/Department Stores, Hypermarkets, Education, and Travel. Identify and target potential merchants, leveraging market insights and networking to drive engagement and conversion. Account Management: Manage and nurture relationships with key merchant accounts, ensuring high levels of satisfaction and retention. Serve as the primary point of contact for assigned merchan",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties are acquiring new merchant partners and managing key accounts, which directly fits sales.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop and implement strategies to acquire new merchant partners across the specified categories: Fashion, Mobile & Appliances, Home/Department Stores, Hypermarkets, Education, and Travel.",
+        "Manage and nurture relationships with key merchant accounts, ensuring high levels of satisfaction and retention."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "10b8eeab4caccfb51c1a6945b48485967059f400113509b71020156eaa1d47c5",
+      "kind": "family",
+      "company": "Amazon Egypt",
+      "title": "Tier 2 Technical Care Associate (German speaker), (PWD)",
+      "source_url": "https://www.amazon.jobs/en/jobs/10615300/tier-2-technical-care-associate-german-speaker-pwd",
+      "job_url": "https://www.amazon.jobs/en/jobs/10615300/tier-2-technical-care-associate-german-speaker-pwd",
+      "job_fingerprint": "d9c9b4a4e16d901256d8780e656773fb3feba1435d98abebcb808d853f4c5323",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Receive and manage customer escalations from Tier 1 support, delivering timely and effective resolutions across phone, email, and chat channels",
+      "original_corroboration": "Offer detailed technical support with clear and professional communication",
+      "source": "Title: Tier 2 Technical Care Associate (German speaker), (PWD) Department: Duties: of export control screenings and obtaining any necessary export licenses or approvals, based on nationality, citizenship, and other factors considered by applicable export control regulations Key job responsibilities • Receive and manage customer escalations from Tier 1 support, delivering timely and effective resolutions across phone, email, and chat channels. • Offer detailed technical support with clear and professional communication • Collaborate with other customer support teams to resolve complex issues • Document steps and resolutions in a clear, easy-to-follow format • Identify trends in customer issues and propose improvements to support processes • Help create knowledge base articl",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "unsupported",
+      "decision": "rejection-supported",
+      "reason": null,
+      "explanation": "Duties focus on Tier 2 technical support escalations and troubleshooting, which fits it_support better than customer_success.",
+      "alternative": "it_support",
+      "verified_quotes": [
+        "Receive and manage customer escalations from Tier 1 support, delivering timely and effective resolutions across phone, email, and chat channels.",
+        "Offer detailed technical support with clear and professional communication"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "fail"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "1290d524feea5f37816bdf350fe282c75d8617e2138826aba1acb2595428af44",
+      "kind": "family",
+      "company": "ArpuPlus",
+      "title": "Senior Engineering Manager (API Gateway)",
+      "source_url": "https://apply.workable.com/j/6269910A24",
+      "job_url": "https://apply.workable.com/j/6269910A24",
+      "job_fingerprint": "7f5a868a71d95a48d48261651c8564e62675dddce36bfe0e0a52f31002dc55f2",
+      "proposed": "backend",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design and build the API gateway layer for CAMARA-style and TM Forum-aligned APIs. · Implement routing, authentication hooks, rate limiting, throttling, request validation, and policy enforcement.",
+      "original_corroboration": "Define gateway patterns for multi-tenancy, versioning, API lifecycle management, and high availability. · Work with the Telecom Standards Architect to translate API standards into deployable services.",
+      "source": "Title: Senior Engineering Manager (API Gateway) Department: Cloud Communication Duties: Role: This role is in one of ArpuPlus’ business units , CloudCom, and will play a key role in building and scaling the API gateway layer supporting CloudCom’s telecom and Network API capabilities. . Design and build the API gateway layer for CAMARA-style and TM Forum-aligned APIs. · Implement routing, authentication hooks, rate limiting, throttling, request validation, and policy enforcement. · Define gateway patterns for multi-tenancy, versioning, API lifecycle management, and high availability. · Work with the Telecom Standards Architect to translate API standards into deployable services. · Guide backend engineers on API design, OpenAPI specifications, and platform engineering practices.",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Designing and building the API gateway layer and guiding backend engineers on API design directly supports backend.",
+      "alternative": "",
+      "verified_quotes": [
+        "Design and build the API gateway layer for CAMARA-style and TM Forum-aligned APIs.",
+        "Guide backend engineers on API design, OpenAPI specifications, and platform engineering practices."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "27022b7a8442e9017f3924f2b046aa9920606c9861a0472d3928530f3881e191",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "Head Of Soft Collection",
+      "source_url": "https://apply.workable.com/j/0C9D9E59F0",
+      "job_url": "https://apply.workable.com/j/0C9D9E59F0",
+      "job_fingerprint": "4da22dd269d2b88b6d3182204d62ee5bfce60cffac2aa2e3ad668cf809212d2d",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Lead and manage Soft Collection strategies for early delinquency buckets to maximize recovery while maintaining customer experience. Monitor daily collection performance, roll rates, cure rates, PTP achievement, and operational KPIs.",
+      "original_corroboration": "Optimize collection channels including outbound calls, SMS, WhatsApp, IVR, digital collection tools, and field coordination. Monitor productivity and quality of collection agents and supervisors.",
+      "source": "Title: Head Of Soft Collection Department: Collection Duties: all center management. Responsibilities Soft Collection Management Lead and manage Soft Collection strategies for early delinquency buckets to maximize recovery while maintaining customer experience. Monitor daily collection performance, roll rates, cure rates, PTP achievement, and operational KPIs. Develop and implement segmentation strategies based on customer behavior, risk level, and portfolio performance. Ensure achievement of monthly collection targets and operational SLAs. Optimize collection channels including outbound calls, SMS, WhatsApp, IVR, digital collection tools, and field coordination. Monitor productivity and quality of collection agents and supervisors. Manage early risk i",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Role focuses on managing soft collection operations, operational KPIs, SLAs, collection channels, and agent productivity, which fits operations.",
+      "alternative": "",
+      "verified_quotes": [
+        "Lead and manage Soft Collection strategies for early delinquency buckets to maximize recovery while maintaining customer experience. Monitor daily collection performance, roll rates, cure rates, PTP achievement, and operational KPIs.",
+        "Optimize collection channels including outbound calls, SMS, WhatsApp, IVR, digital collection tools, and field coordination. Monitor productivity and quality of collection agents and supervisors."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "8e64e1ab1a9a195ded076beb29642834bd78256bad6bf4d83e1ee7157d96b11b",
+      "kind": "family",
+      "company": "Blink22",
+      "title": "Growth Marketer",
+      "source_url": "https://blink22.com/careers/growth-marketer/",
+      "job_url": "https://blink22.com/careers/growth-marketer/",
+      "job_fingerprint": "bf3380dfda011f9d6bb107c814fe8d9898becc794f334e29699af06a2e9d9164",
+      "proposed": "marketing",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products.",
+      "original_corroboration": "Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes.",
+      "source": "Title: Growth Marketer Department: Duties: or executing creative growth loops, a keen eye for product metrics, and a genuine enthusiasm for taking digital products to scale, this role might be the perfect fit for you! Your technical expertise Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products. Collaborate with cross-functional teams to turn creative growth ideas into live product features and marketing assets. Stay up-to-date with industry trends, growth hacking tactics, and emerging technologies to generate innovative scaling ideas. Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes. Your soft skills Havi",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties are executing marketing experiments for user acquisition, retention, engagement, and optimizing campaigns, which directly fit marketing.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products.",
+        "Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "99f16b5edb773408c1a993e0a154f36109613824b4d080cc380a031984217714",
+      "kind": "family",
+      "company": "ArpuPlus",
+      "title": "Customer Support & Ops Team Leader",
+      "source_url": "https://apply.workable.com/j/E07C65D06A",
+      "job_url": "https://apply.workable.com/j/E07C65D06A",
+      "job_fingerprint": "8d0fa907685e956e5e584bc76202e89ab7bb7f38fa555f6cde08c2f990bf0e23",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process.",
+      "original_corroboration": "Troubleshoot issues across A2P SMS, P2A, CPaaS and network APIs: delivery failures, DLRs, SMPP binds, routing, campaigns and API integrations. Keep customers informed during incidents and close every ticket with a clear resolution.",
+      "source": "Title: Customer Support & Ops Team Leader Department: Cloud Communication Duties: About the role We are looking for a hands-on Customer Support & Operations Manager to lead our L1 & L2 Support team across all our messaging products. You will own customer issues from first contact to closure, set up the team's ticketing and processes, and help the team solve more issues on its own. What you will do Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process. Troubleshoot issues across A2P SMS, P2A, CPaaS and network APIs: delivery failures, DLRs, SMPP binds, routing, campaigns and API integrations. Keep customers informed during incidents and close every ticket with a clear resolution. Escalat",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties center on leading a 24/7 L1 & L2 customer support team, managing ticketing/SLAs, and resolving customer product issues, fitting customer_success.",
+      "alternative": "",
+      "verified_quotes": [
+        "Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process.",
+        "Keep customers informed during incidents and close every ticket with a clear resolution."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "a759f43bb0655a16b939f9e39edaa23400ec2b91536aa4a8e1ed5c3fdc4cbea5",
+      "kind": "family",
+      "company": "PwC Egypt",
+      "title": "ETIC, Budgeting, Reporting & Analytics Associate",
+      "source_url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--Budgeting--Reporting---Analytics-Associate_762267WD",
+      "job_url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--Budgeting--Reporting---Analytics-Associate_762267WD",
+      "job_fingerprint": "da9f93f894839aed139cc8cca362084e81cd3bb45ac2da20d3f1c47d1a3be942",
+      "proposed": "data_analytics",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Deliver internal and external monthly and quarterly business performance reporting across Alliances, including pipeline, investments, efficiency metrics, funding, and certifications.",
+      "original_corroboration": "Build and maintain Power BI dashboards and Excel models that provide real-time visibility into performance and ROI.",
+      "source": "Title: ETIC, Budgeting, Reporting & Analytics Associate Department: Duties: Responsibilities Deliver internal and external monthly and quarterly business performance reporting across Alliances, including pipeline, investments, efficiency metrics, funding, and certifications. Develop ad hoc and Alliance-specific reports by collaborating with a diverse range of leaders. Ensure accurate tagging applicable to Alliances on opportunities in CRM system. Build and maintain Power BI dashboards and Excel models that provide real-time visibility into performance and ROI. Conduct financial and performance analysis to support budgeting, forecasting, and strategic planning. Ensure data accuracy and consistency across systems, particularly Salesforce and Power Platform tools. Tran",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties center on business performance reporting, Power BI dashboards, and data accuracy across systems, fitting data_analytics.",
+      "alternative": "",
+      "verified_quotes": [
+        "Deliver internal and external monthly and quarterly business performance reporting across Alliances, including pipeline, investments, efficiency metrics, funding, and certifications.",
+        "Build and maintain Power BI dashboards and Excel models that provide real-time visibility into performance and ROI."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "b11c5d65610bf7f17a6890a347f21db51d4852b4aa23074db0deea5ef7a3bca9",
+      "kind": "family",
+      "company": "Madar",
+      "title": "Junior Microsoft 365 Engineer",
+      "source_url": "https://apply.workable.com/j/8F196AC5CF",
+      "job_url": "https://apply.workable.com/j/8F196AC5CF",
+      "job_fingerprint": "4ece9950bddf418cf05713acce1550f536fa43c511e875675257227381b4d57a",
+      "proposed": "it_support",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support",
+      "original_corroboration": "Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews",
+      "source": "Title: Junior Microsoft 365 Engineer Department: Technology Duties: ecosystem. Key Responsibilities Tenant Administration Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support Identity & Access Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews Security & Compliance Help improve Secure Score Configure and maintain email protection (anti-phishing, anti-spam, anti-malware) Manage SPF, DKIM, and DMARC Monitor sign-in and audit logs Apply sharing and retention policies and support incident response Licensing & Cost Maintain an accurate license invento",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties cover M365 tenant administration, user lifecycle in Entra ID, access management, and support escalation, fitting it_support.",
+      "alternative": "",
+      "verified_quotes": [
+        "Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support",
+        "Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "da4d0ec25014bd527336bfecc7f4a072a1a85b66c1d3b7a9f5151aef5f84af58",
+      "kind": "family",
+      "company": "Amazon Egypt",
+      "title": "Vendor Manager, Hardlines, Other Hardlines (OHL)",
+      "source_url": "https://www.amazon.jobs/en/jobs/10541240/vendor-manager-hardlines-other-hardlines-ohl",
+      "job_url": "https://www.amazon.jobs/en/jobs/10541240/vendor-manager-hardlines-other-hardlines-ohl",
+      "job_fingerprint": "4182beebdf7c85a1972c52dd4398e7ba17a48d1524acbfe00a6a1c4da785f98f",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Acting as ‘business owner’ for their product category and vendors, possessing a complete understanding of internal and external variables that impact the business",
+      "original_corroboration": "Manage profitability – through proactive negotiation of costs, promotional opportunities, and other business inputs",
+      "source": "Title: Vendor Manager, Hardlines, Other Hardlines (OHL) Department: Duties: inker, you'll translate data into actionable insights, make high-impact decisions, and ensure we're well-positioned to meet customer needs throughout the year, especially during peak seasons. Key job responsibilities - Acting as ‘business owner’ for their product category and vendors, possessing a complete understanding of internal and external variables that impact the business - Grow the brands’ catalog full product selection and availability on Amazon to ensure ideal customer experience - Manage profitability – through proactive negotiation of costs, promotional opportunities, and other business inputs - Conducting pricing and ROI analysis and making recommendations for initiatives that o",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-4-hydrogen",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Role owns product category, vendor management, catalog availability, and profitability negotiation, fitting operations.",
+      "alternative": "",
+      "verified_quotes": [
+        "Acting as ‘business owner’ for their product category and vendors, possessing a complete understanding of internal and external variables that impact the business",
+        "Manage profitability – through proactive negotiation of costs, promotional opportunities, and other business inputs"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "f1eac5d309e4521be75b8f0fe4ca69a513d73379738c21e53c2e3daef6c1744e",
+      "kind": "family",
+      "company": "Blink22",
+      "title": "Ads Specialist",
+      "source_url": "https://blink22.com/careers/ads-specialist/",
+      "job_url": "https://blink22.com/careers/ads-specialist/",
+      "job_fingerprint": "0850ea4c5c28e21c60aad74dcdcdb07199f28fb0214a5c2829ed75257414e659",
+      "proposed": "marketing",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition.",
+      "original_corroboration": "Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting.",
+      "source": "Title: Ads Specialist Department: Duties: for building high-converting campaigns, a keen eye for ROI, and a genuine enthusiasm for emerging technologies and AI integration, this role might be the perfect fit for you! Your technical expertise Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition. Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting. Collaborate with cross-functional teams to ensure ad campaigns align with company objectives and product initiatives. Stay up-to-date with industry trends, ad policies, and emerging technologies to generate innovative growth strategies",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties focus on paid ad strategies, campaign creation, and brand visibility across platforms, fitting marketing.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition.",
+        "Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "73b6a66ee9537ff83095a36e8be909f374740d12b72a974b31049221bcbd54b7",
+      "kind": "family",
+      "company": "Infomineo",
+      "title": "Finance - Finance Operations Associate - Cairo",
+      "source_url": "https://apply.workable.com/j/2951349E07",
+      "job_url": "https://apply.workable.com/j/2951349E07",
+      "job_fingerprint": "6ff7ae4d5091968c63abe3072cf7674f64e1c0818d8d6b46e0c95818a00f1dcd",
+      "proposed": "finance",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Finance",
+      "original_corroboration": "you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up within your scope.",
+      "source": "Title: Finance - Finance Operations Associate - Cairo Department: Finance Duties: offices (Cairo, Casablanca, Mexico City, Dubai, Barcelona). Our proprietary AI orchestrator. Extensive knowledge assets combining 500,000+ delivered case studies and database subscriptions. Ready to build the next chapter of AI-driven insights with us? About this role As a Finance Operations Associate at Infomineo, you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up within your scope. This role requires sound technical discipline, good judgment, and the ability to work independently while coordinating with internal and external stakeholders.",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Primary duties involve transaction recording, reconciliations, cash position control, and compliance follow-up within the Finance department.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Finance",
+        "you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up within your scope."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
+    },
+    {
+      "id": "078291f90f4255ad32ad542e79aed049971ca68bad059cc46dd79308244b21ec",
+      "kind": "career",
+      "company": "Amazon Egypt",
+      "title": "Supply Chain Analyst, Supply Chain Execution",
+      "source_url": "https://www.amazon.jobs/en/jobs/10575522/supply-chain-analyst-supply-chain-execution",
+      "job_url": "https://www.amazon.jobs/en/jobs/10575522/supply-chain-analyst-supply-chain-execution",
+      "job_fingerprint": "f22ba5aaddc1edbf2e6a606ffea193ce40bb962907a062bc02a16ace61d8b1cb",
+      "proposed": "mid",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "- Bachelor's degree - 3+ years of data analysis experience",
+      "original_corroboration": "",
+      "source": "fort and improving accuracy. Weekly Review Ownership: Prepare data packs and lead the weekly calls. Track action items and ensure follow-through. Process Improvement: Collaborate cross-functionally to establish metrics, SOPs, and process improvements that reduce upstream defect injection. Share best practices across the org. Stakeholder Communication & Business Reviews: Translate data into actionable narratives for senior stakeholders. - Speak, write, and read fluently in English - Bachelor's degree - 3+ years of data analysis experience - Experience creating complex SQL queries joining multiple datasets, ETL DW concepts - Knowledge of SQL/ETL - Knowledge of Microsoft Excel at an advanced level, including: pivot tables, macros, index/match, vlookup, VBA, data links, etc. - Experience with reporting and Data Visualization tools such as Quick Sight / Tableau / Power BI or other BI packages",
+      "day": "2026-12-05",
+      "review_version": "semantic-process-v2",
+      "judge_model": "@cf/zai-org/glm-4.7-flash",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties: data packs, SQL, BI tools. 3+ years exp supports mid-level. Fits data_analytics.",
+      "alternative": "",
+      "verified_quotes": [
+        "Experience creating complex SQL queries joining multiple datasets, ETL DW concepts",
+        "Bachelor's degree - 3+ years of data analysis experience"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-05"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-04",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-05",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Mondia Group",
       "mylo by B.TECH",
