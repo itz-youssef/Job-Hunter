@@ -16,6 +16,23 @@
         "gemini-4-hydrogen"
       ],
       "status": "candidate"
+    },
+    {
+      "key": "1fcde45e60c414508f663bd5926999b8d29074737c03126f59a083134750fa7e",
+      "kind": "career",
+      "company": "Fab Minds Egypt",
+      "title": "WandDo Shop - Careers",
+      "job_fingerprint": "a385766e775a56125f1611e8b3c862da7408acb837e5bf2b096979de8efe32c0",
+      "level": "senior",
+      "evidence": {
+        "url": "https://www.fab-minds.com/careers/head-of-marketing",
+        "quote": "This isn't just a consumer brand: it's the proof of concept for a new category of manufacturing. This is a senior marketing leadership role with two simultaneous mandates.",
+        "checked_at": "2026-12-07"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ],
   "family_rules": [
@@ -370,59 +387,59 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 60,
-    "day": "2026-12-06",
-    "model": 22,
+    "search": 70,
+    "day": "2026-12-07",
+    "model": 24,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1796545011209
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796631370903
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
         "day_count": 10,
         "provider_count": 10,
-        "last_at": 1796545101986
+        "last_at": 1796631563863
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
         "day_count": 17,
         "provider_count": 17,
-        "last_at": 1796545086083
+        "last_at": 1796631556624
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796545013325
+        "last_at": 1796631375037
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
-        "day_count": 7,
-        "provider_count": 7,
-        "last_at": 1796545092412
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1796631556051
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1796286219033
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1796631664085
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-06",
-        "provider_day": "2026-12-06",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1796545108869
+        "day": "2026-12-07",
+        "provider_day": "2026-12-07",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1796631665466
       }
     },
     "preprocess": 17,
@@ -431,15 +448,24 @@
       "provider_day": "2026-11-25",
       "count": 14
     },
-    "groq_token_reservations": [],
-    "groq_provider_reset_at": "2026-12-03T08:29:24.967Z",
-    "groq_provider_reset_observed_at": "2026-12-03T08:23:39.367Z",
-    "groq_provider_tpm_reset_at": "2026-12-03T08:23:44.669Z",
-    "groq_provider_tpm_observed_at": "2026-12-03T08:23:39.367Z"
+    "groq_token_reservations": [
+      {
+        "at": 1796631599081,
+        "tokens": 1872
+      },
+      {
+        "at": 1796631664085,
+        "tokens": 1523
+      }
+    ],
+    "groq_provider_reset_at": "2026-12-07T08:23:58.260Z",
+    "groq_provider_reset_observed_at": "2026-12-07T08:21:05.460Z",
+    "groq_provider_tpm_reset_at": "2026-12-07T08:21:17.699Z",
+    "groq_provider_tpm_observed_at": "2026-12-07T08:21:05.460Z"
   },
-  "cursor": 50,
-  "last_attempt": "2026-12-06",
-  "last_completed": "2026-12-06",
+  "cursor": 0,
+  "last_attempt": "2026-12-07",
+  "last_completed": "2026-12-07",
   "history": [
     {
       "day": "2026-11-25",
@@ -593,24 +619,18 @@
       "validated": 0,
       "changed_family": 5,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-07",
+      "run_type": "daily",
+      "status": "completed",
+      "model_requests": 24,
+      "validated": 1,
+      "changed_family": 5,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-06",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Talabat Egypt",
-      "Uber Egypt",
-      "Teleperformance Egypt",
-      "Finaira",
-      "CIB Egypt",
-      "Konecta Egypt",
-      "ADCB Egypt",
-      "Fab Minds Egypt",
-      "Microsoft",
-      "Valeo"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -3735,11 +3755,236 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "0160df952b46c0051d8beb8272fe48a79c9f9cca30fc1d12bd0dd68fdc22931d",
+      "kind": "family",
+      "company": "Fab Minds Egypt",
+      "title": "Careers",
+      "source_url": "https://www.fab-minds.com/careers/customer-support-specialist",
+      "job_url": "https://www.fab-minds.com/careers/customer-support-specialist",
+      "job_fingerprint": "605a497fed7ccbe6a035b123f9597f9574d39435cdb4fbdf123eafd3debb0537",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+      "original_corroboration": "",
+      "source": "Title: Careers Department: Duties: Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team. The ideal candidate will be responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties include managing inquiries and handling calls, clearly primary customer support work matching customer_success family.",
+      "alternative": "",
+      "verified_quotes": [
+        "responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+        "Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
+    },
+    {
+      "id": "5ea50ace0c160aeb53bdc407c7c3a53e4255721fd0e61145bf41728702418f5f",
+      "kind": "family",
+      "company": "Valeo",
+      "title": "Semiconductor Test Strategy Expert (m/f/d)",
+      "source_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Wemding/PG-Commodity-SQA-Leader--m-w-d-_REQ2026075099-1",
+      "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Wemding/PG-Commodity-SQA-Leader--m-w-d-_REQ2026075099-1",
+      "job_fingerprint": "cb86d6aeda38dde28a47aa0c4b0bda3ab97a9077220c2bee1fa77d049dadf64a",
+      "proposed": "embedded",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Lead the cross-functional integration of these standards across R&D, Purchasing, and Manufacturing.",
+      "original_corroboration": "Define global standards for semiconductor test coverage and quality.",
+      "source": "Title: Semiconductor Test Strategy Expert (m/f/d) Department: Duties: e semiconductor technology? We are looking for a strategic leader to revolutionize our approach to semiconductor quality. You will be the authoritative voice during sourcing decisions, driving robust test strategies, and ensuring our suppliers adhere to zero-defect standards for our next-generation vehicle architectures. We are looking for YOU as Semiconductor Test Strategy Expert (m/f/d) for global . These challenges await you: Strategic Leadership : Define global standards for semiconductor test coverage and quality. Lead the cross-functional integration of these standards across R&D, Purchasing, and Manufacturing. Technical Sourcing Authority : Act as the technical support in selecting So",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Text describes cross‑functional standards leadership, not explicit embedded hardware duties or department.",
+      "alternative": "",
+      "verified_quotes": [
+        "Lead the cross-functional integration of these standards across R&D, Purchasing, and Manufacturing.",
+        "Define global standards for semiconductor test coverage and quality."
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "unknown",
+        "no_stronger_alternative": "unknown"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
+    },
+    {
+      "id": "707dd0aa9c12e1618b18bb35e0b3f08e6205b7cfac1156e1ac9736a9ddbe496a",
+      "kind": "family",
+      "company": "ADCB Egypt",
+      "title": "SME’s Relationship Manager",
+      "source_url": "https://www.adcb.com.eg/adcb_careers/smes-relationship-manager/",
+      "job_url": "https://www.adcb.com.eg/adcb_careers/smes-relationship-manager/",
+      "job_fingerprint": "cd9a7ac814dc11babcf5b3f80d6beec92f5acfbc393cceeea300d30d0ec286a1",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Achieve the annual set targets regards to assets, liabilities, commission & NTB in order to growth SME’s Portfolio.",
+      "original_corroboration": "Handle and resolve customers inquires, compliant and problem in timely manner to maintain or increase customer satisfaction.",
+      "source": "Title: SME’s Relationship Manager Department: Duties: n: Achieve the annual set targets regards to assets, liabilities, commission & NTB in order to growth SME’s Portfolio. Handle and resolve customers inquires, compliant and problem in timely manner to maintain or increase customer satisfaction. Maintain strong relationship with SME’s customers. Qualifications: University Degree in Finance, Economics, Business Administration, Commerce or a related field From 5 to 6 years of Experience in CIBG preferably in SME’s SME’s Certificate is a must Apply Now Sign up to get the latest ADCB updates in your inbox Don’t miss new updates on your email Our dedicated team is committed to meeting your needs We always care of our customer. Online Our trained te",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Responsibilities include achieving sales targets and maintaining SME customer relationships, fitting the sales family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Achieve the annual set targets regards to assets, liabilities, commission & NTB in order to growth SME’s Portfolio. Handle and resolve customers inquires, compliant and problem in timely manner to maintain or increase customer satisfaction.",
+        "Maintain strong relationship with SME’s customers."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
+    },
+    {
+      "id": "8f7e57e76b13b215b5d46e8e73082a2351f6d7db0735f549efa1a2b285fb7905",
+      "kind": "family",
+      "company": "Microsoft",
+      "title": "Senior Applied Science Lead",
+      "source_url": "https://apply.careers.microsoft.com/careers/job/1970393557038540",
+      "job_url": "https://apply.careers.microsoft.com/careers/job/1970393557038540",
+      "job_fingerprint": "74fed42e50ce9f8626718c8a0ebfc8a2e4bbeb9c8c4a4f8ee492d76bccbc7cbb",
+      "proposed": "ai_ml",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data.",
+      "original_corroboration": "Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data.",
+      "source": "Title: Senior Applied Science Lead Department: Duties: Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data. Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data. Address quality and trust challenges such as hallucination risk, stale data, and recommendation reliability. Define evaluation frameworks and experimentation strategies for conversational and proactive shopping scenarios, including offline metrics and online experiments. Partner closely with product, engineering, and design teams to translate mo",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties focus on designing, building, productionizing ML models and LLM systems, directly matching ai_ml primary work; two distinct duties provided; no stronger alternative family evident.",
+      "alternative": "",
+      "verified_quotes": [
+        "Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data.",
+        "Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
+    },
+    {
+      "id": "a57cd9a65151c5020ae1c51de18cd69d4f5d1f89affb572593c37384a5c4f7b7",
+      "kind": "family",
+      "company": "Valeo",
+      "title": "Software Design Leader - Project Management, POWER",
+      "source_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/Discipline-Design-Leader--POWER_REQ2026075668",
+      "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/Discipline-Design-Leader--POWER_REQ2026075668",
+      "job_fingerprint": "4607d2431d357ac2494a034b7e8e847c9de4202e711429bd65f1ae0fba9ca281",
+      "proposed": "project",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Contribute in reporting, tracking and monitoring risks and issues in projects.",
+      "original_corroboration": "Support in managing the team weekly / daily dependencies and backlog through daily meetings to achieve the iteration target.",
+      "source": "Title: Software Design Leader - Project Management, POWER Department: Duties: missions. We are leader on our businesses, and recognized as one of the largest global innovative companies. - Contribute in reporting, tracking and monitoring risks and issues in projects. - Provide support in measuring team performance and managing through project KPIs - Contribute in the detailed technical planning for function or element scope. - Participate in daily communication with customer/stakeholder counterparts to ensure deliveries on time. - Support in managing the team weekly / daily dependencies and backlog through daily meetings to achieve the iteration target. - Contribute in utilizing organization methods and tools. Ensure resources availability and manage dependencies. Job",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties involve reporting, tracking risks, measuring performance and managing dependencies, which are core project management tasks; two distinct duties listed; no stronger alternative family identified.",
+      "alternative": "",
+      "verified_quotes": [
+        "Contribute in reporting, tracking and monitoring risks and issues in projects.",
+        "Support in managing the team weekly / daily dependencies and backlog through daily meetings to achieve the iteration target."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
+    },
+    {
+      "id": "4e752facfae38689e0b5aaf5017c987b4ad5a2b3efc657fa2474f45a1727b7cf",
+      "kind": "career",
+      "company": "Fab Minds Egypt",
+      "title": "WandDo Shop - Careers",
+      "source_url": "https://www.fab-minds.com/careers/head-of-marketing",
+      "job_url": "https://www.fab-minds.com/careers/head-of-marketing",
+      "job_fingerprint": "a385766e775a56125f1611e8b3c862da7408acb837e5bf2b096979de8efe32c0",
+      "proposed": "senior",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "This isn't just a consumer brand: it's the proof of concept for a new category of manufacturing. This is a senior marketing leadership role with two simultaneous mandates.",
+      "original_corroboration": "",
+      "source": "irectly powers and proves. Every order, every preference, every demand signal feeds into it. This isn't just a consumer brand: it's the proof of concept for a new category of manufacturing. This is a senior marketing leadership role with two simultaneous mandates. Scale our strong and growing paid-media-driven revenue, doubling and tripling it with better ROAS. And build the kind of brand that earns its own gravity, where people seek WandDo out, share it, and buy from it because they believe in it, not because an ad found them. This role reports to the VP of Marketing & Business Development. This is a performance-based role. You will own WandDo's monthly revenue and growth number, judged on results. We are looking for someone who has already delivered at this scale: a proven track record of leading marketing for a recognized local brand, with real personal accountability for a revenue nu",
+      "day": "2026-12-07",
+      "review_version": "semantic-process-v2",
+      "judge_model": "@cf/zai-org/glm-4.7-flash",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Role explicitly titled 'senior marketing leadership' with duties to scale paid-media revenue and build brand equity. Fits marketing family and senior level.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-07"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-06",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-07",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Talabat Egypt",
       "Uber Egypt",
