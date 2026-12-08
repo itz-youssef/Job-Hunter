@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-07",
+  "version": "2026-12-08",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -34,9 +34,10 @@
         "checked_at": "2026-11-27"
       },
       "models": [
-        "nvidia/nemotron-3-ultra-550b-a55b:free"
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "gemini-4-hydrogen"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "be2c9b18b55d6f57f0636b394812e49f30ef1cab74b57f6ca25c3c0bbf5d25bf",
@@ -70,9 +71,10 @@
         "checked_at": "2026-11-27"
       },
       "models": [
-        "nvidia/nemotron-3-ultra-550b-a55b:free"
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "gemini-4-hydrogen"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "1433e258b8fb1b7f9f47cc236c6a29a3b01bb5c3decc636ee5b299010053ef4a",
@@ -88,9 +90,10 @@
         "checked_at": "2026-11-27"
       },
       "models": [
-        "nvidia/nemotron-3-ultra-550b-a55b:free"
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "gemini-4-hydrogen"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "55e1aaa7c634915b17533216a6d90d13b33a37b9680ff0c45819b3b0342c2201",
@@ -349,6 +352,60 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "cross-checked"
+    },
+    {
+      "key": "3595378d256d73a92f67be01b540ba01d03d16efefea5fc1c2591dc7dee5d2c5",
+      "kind": "family",
+      "company": "VOIS",
+      "title": "Senior Service Management Specialist (VOIS)",
+      "job_fingerprint": "644d8f2a6def85bed9721332d6de028554a2c01ccc3e222acf6a63ce66977d2d",
+      "family": "it_support",
+      "evidence": {
+        "url": "https://jobs.vodafone.com/careers/job/563018698388698",
+        "quote": "#VOIS #BeUnrivalled #CreateTheFuture ## About this Role We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights.",
+        "corroboration": "You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes.",
+        "checked_at": "2026-12-08"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "ff43839e32a2c9f14ae93aed1345951e2cb49c3cde75379d802c32ed8d0d3de6",
+      "kind": "family",
+      "company": "Lean Technologies",
+      "title": "Staff Engineer",
+      "job_fingerprint": "84f5914eaab95369c3e940ccfbc2b6e5e5155f9e640788d7db4eaf8532369b84",
+      "family": "software",
+      "evidence": {
+        "url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f",
+        "quote": "write production code",
+        "corroboration": "You'll also put real time into helping the engineers around you get better, through code reviews and mentoring.",
+        "checked_at": "2026-12-08"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a3acdd480feb2a378c4e293781adde6b8d934aa8dc54653ee88ed775c2b4f3a9",
+      "kind": "family",
+      "company": "Chatbase",
+      "title": "GTM Engineer",
+      "job_fingerprint": "91922424525107442477f8084e3be2df942e02adb70eb814002559dbe30ddccb",
+      "family": "sales",
+      "evidence": {
+        "url": "https://jobs.ashbyhq.com/chatbase/85b3cce4-a14a-4c97-8d29-66e34a67f37a",
+        "quote": "we're moving upmarket and building our sales team",
+        "corroboration": "Our agents resolve millions of conversations across support, sales and operations.",
+        "checked_at": "2026-12-08"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ]
 }
