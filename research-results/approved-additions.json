@@ -24,6 +24,54 @@
         "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "judge_model": "openai/gpt-oss-120b"
       }
+    },
+    {
+      "key": "3595378d256d73a92f67be01b540ba01d03d16efefea5fc1c2591dc7dee5d2c5",
+      "kind": "family",
+      "company": "VOIS",
+      "title": "Senior Service Management Specialist (VOIS)",
+      "job_fingerprint": "644d8f2a6def85bed9721332d6de028554a2c01ccc3e222acf6a63ce66977d2d",
+      "family": "it_support",
+      "evidence": {
+        "url": "https://jobs.vodafone.com/careers/job/563018698388698",
+        "quote": "#VOIS #BeUnrivalled #CreateTheFuture ## About this Role We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights.",
+        "corroboration": "You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes.",
+        "checked_at": "2026-12-08"
+      },
+      "models": [
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "cross-checked",
+      "approval": {
+        "review_id": "b1796dd317dad8dc6f2533b88a41701f5ee8bf7489f307efdd2bfccc2f77bff8",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash"
+      }
+    },
+    {
+      "key": "ff43839e32a2c9f14ae93aed1345951e2cb49c3cde75379d802c32ed8d0d3de6",
+      "kind": "family",
+      "company": "Lean Technologies",
+      "title": "Staff Engineer",
+      "job_fingerprint": "84f5914eaab95369c3e940ccfbc2b6e5e5155f9e640788d7db4eaf8532369b84",
+      "family": "software",
+      "evidence": {
+        "url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f",
+        "quote": "write production code",
+        "corroboration": "You'll also put real time into helping the engineers around you get better, through code reviews and mentoring.",
+        "checked_at": "2026-12-08"
+      },
+      "models": [
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "cross-checked",
+      "approval": {
+        "review_id": "4cf394dc050556591d1254698765874eec13f3b1290aa65cd1615a91335eee4c",
+        "origin_model": "openai/gpt-oss-120b",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
     }
   ]
 }

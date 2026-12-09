@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-08",
+  "version": "2026-12-09",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -367,9 +367,10 @@
         "checked_at": "2026-12-08"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "ff43839e32a2c9f14ae93aed1345951e2cb49c3cde75379d802c32ed8d0d3de6",
@@ -385,9 +386,10 @@
         "checked_at": "2026-12-08"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "a3acdd480feb2a378c4e293781adde6b8d934aa8dc54653ee88ed775c2b4f3a9",

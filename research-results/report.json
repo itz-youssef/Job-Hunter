@@ -3,9 +3,9 @@
   "mode": "shadow",
   "run_type": "daily",
   "production_unchanged": true,
-  "updated_at": "2026-12-08T08:28:42.824Z",
-  "cairo_day": "2026-12-08",
-  "preferred_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated_at": "2026-12-09T08:19:24.452Z",
+  "cairo_day": "2026-12-09",
+  "preferred_model": "gemini-4-hydrogen",
   "architecture": "independent-judge-fallback-v11",
   "first_slot": {
     "identity": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -18,7 +18,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -26,7 +26,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -34,7 +34,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -42,7 +42,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -50,7 +50,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -58,68 +58,37 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
       },
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
       },
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
       },
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "invalid-model-schema",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "invalid-model-schema",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "invalid-model-schema",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "request-timeout",
-        "tier": "normal"
+        "tier": "normal",
+        "format_retry": false
       }
     ],
-    "unavailable_models": [
-      "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "@cf/zai-org/glm-4.7-flash"
-    ]
+    "unavailable_models": []
   },
   "google_slot": {
     "identity": "gemini-4-hydrogen",
@@ -139,7 +108,7 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
         "code": "provider-http-503",
         "tier": "normal"
@@ -147,96 +116,80 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.8-flash",
-        "stage": "family",
-        "outcome": "failed",
-        "code": "provider-http-503",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
         "code": "request-timeout",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "semantic-judge",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "semantic-judge",
         "outcome": "success",
         "tier": "normal"
       }
     ],
     "unavailable_models": [
       "gemini-4-hydrogen",
-      "gemini-3.8-flash",
-      "gemini-3.6-flash"
+      "gemini-3.8-flash"
     ],
     "groq_configured": true
   },
   "companies_targeted": 10,
   "task_stats": {
     "career": {
-      "planned": 5,
-      "completed": 5,
-      "skipped": 5
+      "planned": 6,
+      "completed": 6,
+      "skipped": 4
     },
     "family": {
       "planned": 9,
@@ -246,232 +199,45 @@
   },
   "evidence_preparation": {
     "model": "gemini-3.5-flash-lite",
-    "planned": 14,
-    "completed": 14,
-    "excerpts_used": 13,
-    "fallback": 4,
-    "requests": 14
+    "planned": 15,
+    "completed": 15,
+    "excerpts_used": 12,
+    "fallback": 7,
+    "requests": 15
   },
   "companies_total": 60,
   "companies_reviewed": 10,
   "companies_with_evidence": 9,
-  "live_sources": 14,
+  "live_sources": 15,
   "job_documents": 33,
-  "proposals": 18,
-  "rejected": 12,
-  "validated": 6,
+  "proposals": 6,
+  "rejected": 4,
+  "validated": 2,
   "failed_batches": 0,
   "models_used": [
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "openai/gpt-oss-120b"
+    "gemini-3.6-flash",
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
   ],
-  "model_requests": 25,
+  "model_requests": 19,
   "search_credits": 10,
   "semantic_validation": {
     "version": "semantic-process-v2",
-    "eligible": 14,
-    "selected": 14,
-    "reviewed": 12,
+    "eligible": 4,
+    "selected": 4,
+    "reviewed": 4,
     "recovered": 0,
-    "requests": 8,
+    "requests": 2,
     "cache_hits": 0,
     "core_complete": false,
     "review_allowed": true,
-    "initial_rejected": 12,
+    "initial_rejected": 4,
     "policy": "all-eligible",
-    "proposals_total": 18,
-    "hard_blocked": 4,
-    "unreviewed": 2,
+    "proposals_total": 6,
+    "hard_blocked": 2,
+    "unreviewed": 0,
     "reviews": [
       {
-        "id": "0748443a4d6703f01f6600f714d8364cbe9a22095ec2ece4db5e828ef9e945ff",
-        "kind": "family",
-        "company": "Schneider Electric",
-        "title": "Principal, Electrical Systems Technical Execution Lead",
-        "source_url": "https://careers.se.com/jobs/132889?lang=en-US",
-        "job_url": "https://careers.se.com/jobs/132889?lang=en-US",
-        "job_fingerprint": "05fd170eba41ff4f27994c8488ce473ebfc1364b47db6f209a0cfe8bc71f1081",
-        "proposed": "project",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Own technical execution for electrical systems projects spanning HV, MV, and LV power networks",
-        "original_corroboration": "Lead technical teams through all project phases including design, supplier management, implementation, and testing",
-        "source": "Title: Principal, Electrical Systems Technical Execution Lead Department: Duties: Who are we and what we stand for? Schneider’s purpose is to create Impact by empowering all to make the most of our energy and resources, bridging progress and sustainability for all. At Schneider. What will you do? Own technical execution for electrical systems projects spanning HV, MV, and LV power networks Design comprehensive power system architectures integrating generation, storage, conversion, and distribution components Lead technical teams through all project phases including design, supplier management, implementation, and testing Assess and manage technical risks while maintaining transparent communication with stakeholders and leadership What are the key skills we are looking for",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Role is electrical power systems engineering (HV/MV/LV networks, protection, system architecture) not project management; primary duties are technical execution and design, not project planning/control.",
-        "alternative": "embedded",
-        "verified_quotes": [
-          "Own technical execution for electrical systems projects spanning HV, MV, and LV power networks",
-          "Design comprehensive power system architectures integrating generation, storage, conversion, and distribution components"
-        ],
-        "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "fail"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "63eb73d1287f9d7008e2e20861f069fd57f38a62a80d8673df6698dec5e26fe2",
-        "kind": "family",
-        "company": "VOIS",
-        "title": "Systems & Applications Manager-VOIS",
-        "source_url": "https://jobs.vodafone.com/careers/job/563018698486654",
-        "job_url": "https://jobs.vodafone.com/careers/job/563018698486654",
-        "job_fingerprint": "af784b0a942530dfef2aebee980de92a0d29c586cbc380557bb484190abd9819",
-        "proposed": "solutions",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "You will act as a key link between Sales, Sales Operations, Business Operations, Digital & IT, Finance, Marketing and external/vendor support teams, ensuring systems are accessible, fit for purpose, adopted effectively and aligned with business priorities.",
-        "original_corroboration": "Using a practical, data-led and continuous improvement approach, you will support platforms including Ignite/Salesforce, ServiceNow, Genesys and Cognism, alongside other sales enablement tools.",
-        "source": "Title: Systems & Applications Manager-VOIS Department: Duties: of working supporting Vodafone Business Ireland Sales Operations. You will act as a key link between Sales, Sales Operations, Business Operations, Digital & IT, Finance, Marketing and external/vendor support teams, ensuring systems are accessible, fit for purpose, adopted effectively and aligned with business priorities. Using a practical, data-led and continuous improvement approach, you will support platforms including Ignite/Salesforce, ServiceNow, Genesys and Cognism, alongside other sales enablement tools. You will help manage user access and readiness, improve data quality, coordinate issue resolution and support the rollout and adoption of new functionality and simplified processes. #",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Primary work is cross-functional ownership of sales-facing platforms (Salesforce, ServiceNow, Genesys, Cognism) ensuring adoption, data quality, and alignment with business priorities — classic solutions engineering / sales systems role.",
-        "alternative": "",
-        "verified_quotes": [
-          "You will act as a key link between Sales, Sales Operations, Business Operations, Digital & IT, Finance, Marketing and external/vendor support teams, ensuring systems are accessible, fit for purpose, adopted effectively and aligned with business priorities.",
-          "Using a practical, data-led and continuous improvement approach, you will support platforms including Ignite/Salesforce, ServiceNow, Genesys and Cognism, alongside other sales enablement tools."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "6d72462ef5df47d349a9e9707d43ace0047891fa826584a7b0ab495d4fffec3e",
-        "kind": "family",
-        "company": "Schneider Electric",
-        "title": "Power System Studies Professional Engineer",
-        "source_url": "https://careers.se.com/jobs/154372?lang=en-US",
-        "job_url": "https://careers.se.com/jobs/154372?lang=en-US",
-        "job_fingerprint": "c92b0510710b909ac47e90b600db2cef053d27a2847710384a32dbbaa5ee8a6c",
-        "proposed": "solutions",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Maintain consistency between study models, equipment selections, engineering calculations, and final project documentation.",
-        "original_corroboration": "Develop protection philosophies for MV and LV electrical distribution systems.",
-        "source": "Title: Power System Studies Professional Engineer Department: Duties: ta, study scenarios, and calculation methods. Maintain consistency between study models, equipment selections, engineering calculations, and final project documentation. 3. Protection and Selectivity Develop protection philosophies for MV and LV electrical distribution systems. Review relay and circuit-breaker settings and prepare time-current coordination curves. Verify selectivity, backup protection, equipment withstand capability, and clearing times. Coordinate protection requirements with switchgear, transformer, generator, motor, UPS, and automation specialists. 4. Engineering and Project Support Support Design Leaders, Technical Leaders, project managers, and engineering teams during t",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Role is power systems engineering (protection philosophies, relay settings, coordination curves, model consistency) not solutions; primary duties are technical studies and design verification.",
-        "alternative": "embedded",
-        "verified_quotes": [
-          "Maintain consistency between study models, equipment selections, engineering calculations, and final project documentation.",
-          "Develop protection philosophies for MV and LV electrical distribution systems."
-        ],
-        "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "fail"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "7bc1f3215605ce1e02e3b2871c9d92f8d41f52dba6dc145c7d8ba17ee91ffe8e",
-        "kind": "family",
-        "company": "Emergence",
-        "title": "M&A Associate",
-        "source_url": "https://jobs.ashbyhq.com/emergence/1ce6ba24-2076-42c9-bd23-ce4630d3e220",
-        "job_url": "https://jobs.ashbyhq.com/emergence/1ce6ba24-2076-42c9-bd23-ce4630d3e220",
-        "job_fingerprint": "425c74e554dfbfe1e5bb09c8fdc25b264fcd8a0eea9f8857493172bde8c70314",
-        "proposed": "business_analysis",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "full lifecycle from sourcing through close and post-acquisition integration",
-        "original_corroboration": "You will meet with our leadership team (Head of M&A, your direct manager; Chief Human Resources Officer, a key stakeholder; and our Operating Partners).",
-        "source": "Title: M&A Associate Department: M&A Duties: osure to the full lifecycle from sourcing through close and post-acquisition integration HOW WE HIRE You will meet with our leadership team (Head of M&A, your direct manager; Chief Human Resources Officer, a key stakeholder; and our Operating Partners). After completing the interview, we will reach out to a few people you worked with to learn how best to partner with you as we embark on this journey together. Along the way, you will do a few short exercises, such as learning a new topic and teaching it back, and working through a realistic deal scenario. We design them to show how you think and to test what working together really feels like. We will tell you what to expect before each step.",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Role is M&A deal execution (sourcing, close, integration) reporting to Head of M&A; no business analysis duties like requirements elicitation, process modeling, or stakeholder analysis for IT solutions.",
-        "alternative": "finance",
-        "verified_quotes": [
-          "full lifecycle from sourcing through close and post-acquisition integration",
-          "You will meet with our leadership team (Head of M&A, your direct manager; Chief Human Resources Officer, a key stakeholder; and our Operating Partners)."
-        ],
-        "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "be53c21083007201f66cded22c33a4d00c14886eb867ffe2f2c4e23e20b26ea9",
-        "kind": "family",
-        "company": "Emergence",
-        "title": "RevOps Engineer",
-        "source_url": "https://jobs.ashbyhq.com/emergence/c68be10a-ee76-49c3-9ed0-66243dfaa0e2",
-        "job_url": "https://jobs.ashbyhq.com/emergence/c68be10a-ee76-49c3-9ed0-66243dfaa0e2",
-        "job_fingerprint": "ee9fe45c8df6d4fbca363e0922425428173de162f7f4f559350d27ba2e2d7e5c",
-        "proposed": "solutions",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Own the GTM systems across our portfolio.",
-        "original_corroboration": "you turn it into a connected, automated stack",
-        "source": "Title: RevOps Engineer Department: GTM Duties: gineer | Emergence Remote, Opento Europe & APAC | Full-time | GTM Center of Excellence Emergence is a US-based, Pritzker-backed private equity firm that acquires and scales B2B software companies. We build shared capabilities, like GTM, that make every portfolio company faster. THE ROLE Own the GTM systems across our portfolio. Each acquired company brings its own CRM, data, and sales process; you turn it into a connected, automated stack, then package it so the next company onboards faster. Ops first, outbound second. A GTM expert guides architecture and reviews each step. Scope expands to other verticals (sourcing, talent, etc.). WHAT YOU'LL DO - Get data access from companies; ingest, cle",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": "judge-evidence-not-grounded",
-        "explanation": "Owns and automates GTM systems (CRM, data, sales processes) across portfolio companies; core duties are designing, integrating, and packaging technical solutions for go-to-market operations.",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "df486981cca87481cc455a00e41a8b7df0b97c3109319e4188899d095c59de13",
+        "id": "777829b87da2cfe7c6b8ab2b9d04ca91c0c06ee237dbb268e3692d5a58d0379d",
         "kind": "family",
         "company": "Thndr",
         "title": "Tech Lead - Trading Squad",
@@ -479,25 +245,25 @@
         "job_url": "https://jobs.ashbyhq.com/thndr/00b7231a-a89e-42b1-8e9c-78aecc8f548a",
         "job_fingerprint": "93a6569bc67eecf6cf6ce0b0ad73435e28e91adea10ac13a97b3f94294688305",
         "proposed": "backend",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
         "original_quote": "the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line.",
-        "original_corroboration": "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies",
+        "original_corroboration": "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities.",
         "source": "Title: Tech Lead - Trading Squad Department: Tech Duties: the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line. - Own the team's roadmap, partner with product and engineering to build the core components their plans depend on, and maintain the technical priorities that keep our core services healthy. - Partner directly with the technical teams at the exchanges, with asset managers, and with regulators across Egypt and the UAE, and help us bring that same connectivity to Saudi Arabia. - Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities. - Set technical direction alongside",
-        "day": "2026-12-08",
+        "day": "2026-12-09",
         "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
         "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "Tech Lead owns reliability, latency, and correctness of real-time trading systems (OMS, back-office), sets technical direction, and partners with exchanges/regulators; core work is server-side, low-latency backend engineering.",
+        "explanation": "Primary duties focus on backend systems, order management systems (OMS), latency/throughput, and core service infrastructure.",
         "alternative": "",
         "verified_quotes": [
           "the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line.",
-          "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies"
+          "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities."
         ],
         "checks": {
           "primary_work": "pass",
@@ -506,36 +272,36 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-08"
+        "reviewed_day": "2026-12-09"
       },
       {
-        "id": "e298fc1f5005dd88da57a509e2253cad98a7de00925356bb837ae77f9b0235dd",
+        "id": "94886242e213f226073fdde4e1f61311a056591a437deaf1ac473998342a953e",
         "kind": "family",
-        "company": "Chatbase",
-        "title": "Founding Enterprise BDR",
-        "source_url": "https://jobs.ashbyhq.com/chatbase/adf9789a-04d9-4df2-a7ac-5b400df2c5c8",
-        "job_url": "https://jobs.ashbyhq.com/chatbase/adf9789a-04d9-4df2-a7ac-5b400df2c5c8",
-        "job_fingerprint": "85e6c7da8681687952cfefa9cd4b17ee5d9a0c510b0b910153393d56a4e90fe6",
-        "proposed": "sales",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "company": "Bosta",
+        "title": "Facility Administration Specialist - Abu Rawash",
+        "source_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+        "job_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+        "job_fingerprint": "97bd33f883429b18856609e749f7715518fa2e200d1a250e6570a5af763c8bd7",
+        "proposed": "operations",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
-        "original_quote": "The people who join now will build the teams, playbooks and products that make Chatbase many times bigger than it is today",
-        "original_corroboration": "Our agents resolve millions of conversations across support, sales and operations.",
-        "source": "Title: Founding Enterprise BDR Department: GTM Duties: businesses use to talk to their customers, from fast-growing startups to global brands like Dolby, Roche, Pearson, Bridgestone and Chuck E. Cheese. Our agents resolve millions of conversations across support, sales and operations. We launched in 2023 and we're profitable. WHY NOW This is the moment. The product is working, customers keep finding new ways to use it, and we're growing fast. Most of our biggest growth levers haven't been pulled yet. The people who join now will build the teams, playbooks and products that make Chatbase many times bigger than it is today, and they'll share in that upside. → Top-of-market pay, plus equity. We pay at the top end of the market, and everyone gets eq",
-        "day": "2026-12-08",
+        "original_quote": "Department: Administration",
+        "original_corroboration": "controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements",
+        "source": "Title: Facility Administration Specialist - Abu Rawash Department: Administration Duties: nd services. Also will be controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements. Job Code: Incremental 2030ADMI-001 Responsibilities: -Review the maintenance activities for the offices and site mobile offices (HVAC, plumbing and lightning). Conduct Weekly / Monthly HSE inspections. -Forecast the maintenance needs, including the planning and managing of the periodical maintenance calendars. -Report all accidents, occupational illnesses, and emergencies of the administration team. -Preparing, reviewing, and analyzing utilization reports. -Plan and manage the main services of the facilities such as: reception -",
+        "day": "2026-12-09",
         "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
         "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "Title 'Founding Enterprise BDR' and department 'GTM' indicate Business Development Representative role in sales; quote confirms building sales teams and playbooks.",
+        "explanation": "Duties involve managing facility maintenance, office operations, administrative services, purchasing, and utilization reports.",
         "alternative": "",
         "verified_quotes": [
-          "Title: Founding Enterprise BDR Department: GTM",
-          "The people who join now will build the teams, playbooks and products that make Chatbase many times bigger than it is today"
+          "Department: Administration",
+          "controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements"
         ],
         "checks": {
           "primary_work": "pass",
@@ -544,121 +310,10 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-08"
+        "reviewed_day": "2026-12-09"
       },
       {
-        "id": "ee970acfb2d8ea5c76c0e4ec7f8dc986c471b571756bad49ac347481d9066771",
-        "kind": "family",
-        "company": "Lean Technologies",
-        "title": "Senior Compliance Manager",
-        "source_url": "https://jobs.ashbyhq.com/LeanTech/b32337e5-d3a0-4f35-be2a-b2646a86c7c1",
-        "job_url": "https://jobs.ashbyhq.com/LeanTech/b32337e5-d3a0-4f35-be2a-b2646a86c7c1",
-        "job_fingerprint": "4f0ff864d74191ed0cb514487c4457b91f640086f7f397f7e260a9d377cf2a14",
-        "proposed": "operations",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Develop and implement comprehensive compliance policies and procedures aligned to the Law of Payments and Payment Services",
-        "original_corroboration": "Monitor and assess regulatory change across SAMA, SDAIA (data protection)",
-        "source": "Title: Senior Compliance Manager Department: Business Duties: st, Sequoia, and Shorooq. Our $67.5M Series B was just the beginning. We’re expanding into new markets, opening offices, acquiring businesses, and building capabilities that didn’t exist here before. RESPONSIBILITIES - Develop and implement comprehensive compliance policies and procedures aligned to the Law of Payments and Payment Services and its Implementing Regulations, SAMA’s Open Banking Framework and Counter-Fraud Framework, the Financial Consumer Protection Principles and other applicable KSA regulation, and own the KSA policy set through its annual GLRCC review and approval cycle. - Monitor and assess regulatory change across SAMA, SDAIA (data protection), and other relevant authorit",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Duties focus on regulatory compliance policy development and monitoring across SAMA/SDAIA; this aligns with compliance/legal family, not operations.",
-        "alternative": "",
-        "verified_quotes": [
-          "Develop and implement comprehensive compliance policies and procedures aligned to the Law of Payments and Payment Services",
-          "Monitor and assess regulatory change across SAMA, SDAIA (data protection)"
-        ],
-        "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "162d120acf79cafded2850220a76ce2f93b073e380df7d2c24f8987dbda52a10",
-        "kind": "family",
-        "company": "Chatbase",
-        "title": "GTM Engineer",
-        "source_url": "https://jobs.ashbyhq.com/chatbase/85b3cce4-a14a-4c97-8d29-66e34a67f37a",
-        "job_url": "https://jobs.ashbyhq.com/chatbase/85b3cce4-a14a-4c97-8d29-66e34a67f37a",
-        "job_fingerprint": "91922424525107442477f8084e3be2df942e02adb70eb814002559dbe30ddccb",
-        "proposed": "sales",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "we're moving upmarket and building our sales team",
-        "original_corroboration": "You'll build it.",
-        "source": "Title: GTM Engineer Department: GTM Duties: usinesses are running AI agents on Chatbase. We started with self-serve, and now we're moving upmarket and building our sales team. We have a lot of inbound and almost no outbound machine yet. You'll build it. ABOUT CHATBASE Chatbase is the AI agent platform that 10,000+ businesses use to talk to their customers, from fast-growing startups to global brands like Dolby, Roche, Pearson, Bridgestone and Chuck E. Cheese. Our agents resolve millions of conversations across support, sales and operations. We launched in 2023 and we're profitable. WHY NOW This is the moment. The product is working, customers keep finding new ways to use it, and we're growing fast. Most of our biggest growth levers ha",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": "judge-evidence-not-grounded",
-        "explanation": "Title 'GTM Engineer' in GTM department with explicit statement 'we're moving upmarket and building our sales team. You'll build it.' confirms sales engineering focus.",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "3dbd6425871249f794bb426fd6f920af42877605213e28d3cc711f815f80142e",
-        "kind": "family",
-        "company": "Klivvr",
-        "title": "Credit Documents & KYC Archiving Officer",
-        "source_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-        "job_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-        "job_fingerprint": "3c62488c27559a966a15251b5816233a8e89691732669ce8d4f73c8aa6347f23",
-        "proposed": "operations",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "Department: Operations",
-        "original_corroboration": "",
-        "source": "Title: Credit Documents & KYC Archiving Officer Department: Operations Duties: We’re seeking a highly organized and detail-oriented Credit Documents & KYC Archiving Officer to manage the secure storage and systematic archiving of credit and Know Your Customer (KYC) documents. This role is vital to ensuring compliance with regulatory requirements and internal policies related to document retention and data protection. What you will do:: Establish and maintain an efficient physical filing system for credit and KYC documentation. Archive all records in line with regulatory standards and company policies for accessibility and security. Perform routine audits of archived files to verify compliance and identify any gaps or incomplete documentation. Coordinate with Compliance",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "audit-supported",
-        "reason": null,
-        "explanation": "Department is Operations; duties include establishing filing systems, archiving per regulatory standards, auditing files, and coordinating with Compliance — core operations work.",
-        "alternative": "",
-        "verified_quotes": [
-          "Department: Operations",
-          "Establish and maintain an efficient physical filing system for credit and KYC documentation. Archive all records in line with regulatory standards and company policies for accessibility and security."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "4cf394dc050556591d1254698765874eec13f3b1290aa65cd1615a91335eee4c",
+        "id": "64cb108ef129388c8ce7c016a5d8bff1a3964e7c63c1f8d053ba5066c2c68508",
         "kind": "family",
         "company": "Lean Technologies",
         "title": "Staff Engineer",
@@ -666,25 +321,25 @@
         "job_url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f",
         "job_fingerprint": "84f5914eaab95369c3e940ccfbc2b6e5e5155f9e640788d7db4eaf8532369b84",
         "proposed": "software",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "candidate",
         "initial_reason": null,
-        "original_quote": "lead the technical architecture and execution across credit insights products",
-        "original_corroboration": "write production code",
+        "original_quote": "you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code",
+        "original_corroboration": "you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring.",
         "source": "Title: Staff Engineer Department: Engineering Duties: ngineer on the Credit Scoring & Underwriting squad, you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code, and you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring. ABOUT LEAN Lean is the leading financial infrastructure provider in the Middle East. We power some of the region's largest companies with APIs that enable payments, account verification, financi",
-        "day": "2026-12-08",
+        "day": "2026-12-09",
         "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
         "verdict": "supported",
         "decision": "audit-supported",
         "reason": null,
-        "explanation": "Leads technical architecture, writes production code, mentors engineers — core software engineering duties at staff level.",
+        "explanation": "Broad software engineering responsibilities writing production code, leading technical architecture, and mentoring engineers.",
         "alternative": "",
         "verified_quotes": [
-          "lead the technical architecture and execution across credit insights products",
-          "write production code"
+          "you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code",
+          "you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring."
         ],
         "checks": {
           "primary_work": "pass",
@@ -693,48 +348,10 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-08"
+        "reviewed_day": "2026-12-09"
       },
       {
-        "id": "7d1327e590ce2b50354155938867f564b4f66608ef47f9fc236485937c0ecb12",
-        "kind": "family",
-        "company": "Bosta",
-        "title": "Last Mile - Senior Hub Coordinator ( Shorouk )",
-        "source_url": "https://jobs.lever.co/Bosta/e2b2907d-77a1-4e09-9ae1-39f08d94478d",
-        "job_url": "https://jobs.lever.co/Bosta/e2b2907d-77a1-4e09-9ae1-39f08d94478d",
-        "job_fingerprint": "4b60415a8285873109dfacf44ffa6ce3fc8a432fb7a0eeb2e2c5c1060c488179",
-        "proposed": "operations",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "Department: Operations",
-        "original_corroboration": "",
-        "source": "Title: Last Mile - Senior Hub Coordinator ( Shorouk ) Department: Operations Duties: le : Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards. Job Code : 2025OPER-133 Job Responsibilities: 1. Receive the new pickups closed in bosta flyers. 2. Ensure that the tracking number was written correctly on the flyer with the marker by the couriers. 3. Receive the shipments(new pickups) on the system and add the tracking numbers on the “Receiving Pickups” sheet. 4. Arrange day-to-day dispatch of the shipments and sort shipments based on delivery addresses. 5. Add the cash collection and Refund shipments to the courier’s routes. Send the routes directly to the stars’ App.",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "audit-supported",
-        "reason": null,
-        "explanation": "Department is Operations; duties cover daily hub operations, shipment coordination, KPI tracking, dispatch, sorting, and route management — core operations work.",
-        "alternative": "",
-        "verified_quotes": [
-          "Department: Operations",
-          "Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-08"
-      },
-      {
-        "id": "8260815c655ddb78a5df495ae4ff2d93fb0d5e3828eb5d359c55094a001e4319",
+        "id": "b1796dd317dad8dc6f2533b88a41701f5ee8bf7489f307efdd2bfccc2f77bff8",
         "kind": "family",
         "company": "VOIS",
         "title": "Senior Service Management Specialist (VOIS)",
@@ -742,91 +359,99 @@
         "job_url": "https://jobs.vodafone.com/careers/job/563018698388698",
         "job_fingerprint": "644d8f2a6def85bed9721332d6de028554a2c01ccc3e222acf6a63ce66977d2d",
         "proposed": "it_support",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "candidate",
         "initial_reason": null,
-        "original_quote": "manage user requests relating to software access and PC rights. You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights",
-        "original_corroboration": "maintain process documentation, and report on monthly performance, trends and changes. Working collaboratively with Asset Management colleagues and internal stakeholders, you will help maintain effective IT governance, reduce organisational risk",
+        "original_quote": "We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights. You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes.",
+        "original_corroboration": "Working collaboratively with Asset Management colleagues and internal stakeholders, you will help maintain effective IT governance, reduce organisational risk and support the continued development",
         "source": "Title: Senior Service Management Specialist (VOIS) Department: Duties: any, Ireland, and with a network of teams in Czech Republic, Italy, Greece, and Portugal. #VOIS #BeUnrivalled #CreateTheFuture ## About this Role We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights. You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes. Working collaboratively with Asset Management colleagues and internal stakeholders, you will help maintain effective IT governance, reduce organisational risk and support the continued development",
-        "day": "2026-12-08",
+        "day": "2026-12-09",
         "review_version": "semantic-process-v2",
-        "verdict": "unavailable",
-        "reason": "request-timeout",
-        "decision": "human-review",
-        "judge_model": null,
-        "judge_slot": null,
-        "explanation": "",
+        "judge_model": "gemini-3.6-flash",
+        "judge_slot": "gemini-4-hydrogen",
+        "verdict": "supported",
+        "decision": "audit-supported",
+        "reason": null,
+        "explanation": "Primary duties cover managing user requests for software access/PC rights and triaging customer requests, which fits IT support/asset management.",
         "alternative": "",
-        "verified_quotes": [],
-        "checks": null
-      },
-      {
-        "id": "c13113173bd0c9001323d8821ede891f1b58470acf90fb539643730f26c0f32e",
-        "kind": "family",
-        "company": "Klivvr",
-        "title": "Back-office Credit Activation Officer",
-        "source_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-        "job_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-        "job_fingerprint": "45ce3c578921bdd0329dd4daba09d596a42bc622268057198b7229aa9a835858",
-        "proposed": "operations",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "Department: Operations",
-        "original_corroboration": "",
-        "source": "Title: Back-office Credit Activation Officer Department: Operations Duties: e credit activation officer. In this role, you’ll be responsible for meticulously reviewing credit applications and financial documents to ensure they meet regulatory standards and internal policies. You will also manage the activation of approved credit limits within our systems. What you will do:: Review credit applications and financial statements to assess eligibility for credit limit activation. Verify the accuracy, completeness, and authenticity of all submitted documentation. Ensure adherence to internal risk policies and regulatory standards throughout the review process. Collaborate with internal teams to resolve discrepancies and gather any missing information. Activate approved cr",
-        "day": "2026-12-08",
-        "review_version": "semantic-process-v2",
-        "verdict": "unavailable",
-        "reason": "request-timeout",
-        "decision": "human-review",
-        "judge_model": null,
-        "judge_slot": null,
-        "explanation": "",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": null
+        "verified_quotes": [
+          "manage user requests relating to software access and PC rights",
+          "oversee the triage of customer requests"
+        ],
+        "checks": {
+          "primary_work": "pass",
+          "classification_fit": "pass",
+          "evidence_sufficiency": "pass",
+          "no_stronger_alternative": "pass"
+        },
+        "cache_hit": false,
+        "reviewed_day": "2026-12-09"
       }
     ]
   },
   "rejected_proposals_log": [
     {
-      "company": "VOIS",
+      "company": "Bosta",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
+      "day": "2026-12-09",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "solutions",
-        "job_title": "Systems & Applications Manager-VOIS",
-        "job_url": "https://jobs.vodafone.com/careers/job/563018698486654",
-        "evidence_id": "job-af784b0a942530dfef2aebee980de92a0d29c586cbc380557bb484190abd9819",
-        "quote": "You will act as a key link between Sales, Sales Operations, Business Operations, Digital & IT, Finance, Marketing and external/vendor support teams, ensuring systems are accessible, fit for purpose, adopted effectively and aligned with business priorities.",
-        "corroboration": "Using a practical, data-led and continuous improvement approach, you will support platforms including Ignite/Salesforce, ServiceNow, Genesys and Cognism, alongside other sales enablement tools."
+        "family": "operations",
+        "job_title": "Facility Administration Specialist - Abu Rawash",
+        "job_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+        "evidence_id": "job-97bd33f883429b18856609e749f7715518fa2e200d1a250e6570a5af763c8bd7",
+        "quote": "Department: Administration",
+        "corroboration": "controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements"
       },
       "evidence": {
-        "url": "https://jobs.vodafone.com/careers/job/563018698486654",
-        "job_url": "https://jobs.vodafone.com/careers/job/563018698486654",
-        "job_title": "Systems & Applications Manager-VOIS",
+        "url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+        "job_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+        "job_title": "Facility Administration Specialist - Abu Rawash",
         "quote_found": true,
-        "source_excerpt": "Title: Systems & Applications Manager-VOIS Department: Duties: of working supporting Vodafone Business Ireland Sales Operations. You will act as a key link between Sales, Sales Operations, Business Operations, Digital & IT, Finance, Marketing and external/vendor support teams, ensuring systems are accessible, fit for purpose, adopted effectively and aligned with business priorities. Using a practical, data-led and continuous improvement approach, you will support platforms including Ignite/Salesforce, ServiceNow, Genesys and Cognism, alongside other sales enablement tools. You will help manage user access and readiness, improve data quality, coordinate issue resolution and support the rollout and adoption of new functionality and simplified processes. #"
+        "source_excerpt": "Title: Facility Administration Specialist - Abu Rawash Department: Administration Duties: nd services. Also will be controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements. Job Code: Incremental 2030ADMI-001 Responsibilities: -Review the maintenance activities for the offices and site mobile offices (HVAC, plumbing and lightning). Conduct Weekly / Monthly HSE inspections. -Forecast the maintenance needs, including the planning and managing of the periodical maintenance calendars. -Report all accidents, occupational illnesses, and emergencies of the administration team. -Preparing, reviewing, and analyzing utilization reports. -Plan and manage the main services of the facilities such as: reception -"
       },
-      "semantic_review_id": "63eb73d1287f9d7008e2e20861f069fd57f38a62a80d8673df6698dec5e26fe2",
+      "semantic_review_id": "94886242e213f226073fdde4e1f61311a056591a437deaf1ac473998342a953e",
       "semantic_decision": "human-review"
+    },
+    {
+      "company": "Bosta",
+      "kind": "family",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "corroboration-not-independent",
+      "day": "2026-12-09",
+      "proposal": {
+        "kind": "family",
+        "alias": "",
+        "level": "",
+        "family": "operations",
+        "job_title": "First Mile Senior Hub Coordinator - Sorting - Katamya",
+        "job_url": "https://jobs.lever.co/Bosta/b0f5a3c3-c698-47b6-813a-bac5b63325e1",
+        "evidence_id": "job-d3080e08cda86c67a8b3015835ed34f5b506b6cfb8de5323c2e1c82a12e05d7b",
+        "quote": "Department: Operations",
+        "corroboration": "Make a verification call on the undelivered shipments or” Canceled” shipments on a daily basis. Cancel the refused shipments on the system. Transfer the canceled orders after exceeding holding period at the hub”24 hours” to sorting facility team through” Transfer to Hub\""
+      },
+      "evidence": {
+        "url": "https://jobs.lever.co/Bosta/b0f5a3c3-c698-47b6-813a-bac5b63325e1",
+        "job_url": "https://jobs.lever.co/Bosta/b0f5a3c3-c698-47b6-813a-bac5b63325e1",
+        "job_title": "First Mile Senior Hub Coordinator - Sorting - Katamya",
+        "quote_found": true,
+        "source_excerpt": "Title: First Mile Senior Hub Coordinator - Sorting - Katamya Department: Operations Duties: . Make a verification call on the undelivered shipments or” Canceled” shipments on a daily basis. Cancel the refused shipments on the system. Transfer the canceled orders after exceeding holding period at the hub”24 hours” to sorting facility team through” Transfer to Hub” Send handover mails to the sorting facility team including the total number of transferred shipments, seal number and the tracking numbers subject with the status of the shipments. Performs related duties as required. 🕓 Working Hours: 4:00 PM – 1:00 AM (Night Shift) Job Responsibilities:: - 6 months to 1 year of experience in logistics field, in e-commerce or shipping industry. - Only graduates are eligible for this role."
+      }
     },
     {
       "company": "Thndr",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
+      "day": "2026-12-09",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -836,7 +461,7 @@
         "job_url": "https://jobs.ashbyhq.com/thndr/00b7231a-a89e-42b1-8e9c-78aecc8f548a",
         "evidence_id": "job-93a6569bc67eecf6cf6ce0b0ad73435e28e91adea10ac13a97b3f94294688305",
         "quote": "the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line.",
-        "corroboration": "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies"
+        "corroboration": "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities."
       },
       "evidence": {
         "url": "https://jobs.ashbyhq.com/thndr/00b7231a-a89e-42b1-8e9c-78aecc8f548a",
@@ -845,242 +470,26 @@
         "quote_found": true,
         "source_excerpt": "Title: Tech Lead - Trading Squad Department: Tech Duties: the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line. - Own the team's roadmap, partner with product and engineering to build the core components their plans depend on, and maintain the technical priorities that keep our core services healthy. - Partner directly with the technical teams at the exchanges, with asset managers, and with regulators across Egypt and the UAE, and help us bring that same connectivity to Saudi Arabia. - Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities. - Set technical direction alongside"
       },
-      "semantic_review_id": "df486981cca87481cc455a00e41a8b7df0b97c3109319e4188899d095c59de13",
+      "semantic_review_id": "777829b87da2cfe7c6b8ab2b9d04ca91c0c06ee237dbb268e3692d5a58d0379d",
       "semantic_decision": "human-review"
-    },
-    {
-      "company": "Klivvr",
-      "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "negative-or-optional-evidence",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "entry",
-        "family": "",
-        "job_title": "Credit Documents & KYC Archiving Officer",
-        "job_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-        "evidence_id": "job-3c62488c27559a966a15251b5816233a8e89691732669ce8d4f73c8aa6347f23",
-        "quote": "To succeed in the role, you’ll need to have:: Fresh graduates are welcome to apply. Previous experience in document management, archiving, or a similar role is preferred.",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-        "job_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-        "job_title": "Credit Documents & KYC Archiving Officer",
-        "quote_found": true,
-        "source_excerpt": "and KYC documentation. Archive all records in line with regulatory standards and company policies for accessibility and security. Perform routine audits of archived files to verify compliance and identify any gaps or incomplete documentation. Coordinate with Compliance, Risk, and Audit teams to ensure documents are readily available for inspections and reporting. Apply best practices for document confidentiality and security to protect sensitive customer information. Support document retrieval for both internal and external audits when required. To succeed in the role, you’ll need to have:: Fresh graduates are welcome to apply. Previous experience in document management, archiving, or a similar role is preferred. Basic proficiency in Microsoft Office tools (Word, Excel, Outlook). Strong attention to detail, organizational skills, and an understanding of data confidentiality requirements."
-      }
-    },
-    {
-      "company": "Klivvr",
-      "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "negative-or-optional-evidence",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "entry",
-        "family": "",
-        "job_title": "Back-office Credit Activation Officer",
-        "job_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-        "evidence_id": "job-45ce3c578921bdd0329dd4daba09d596a42bc622268057198b7229aa9a835858",
-        "quote": "To succeed in the role, you’ll need to have:: Fresh graduates are welcome to apply. Previous experience in credit document review, KYC due diligence, or a related field is preferred.",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-        "job_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-        "job_title": "Back-office Credit Activation Officer",
-        "quote_found": true,
-        "source_excerpt": ". You will also manage the activation of approved credit limits within our systems. What you will do:: Review credit applications and financial statements to assess eligibility for credit limit activation. Verify the accuracy, completeness, and authenticity of all submitted documentation. Ensure adherence to internal risk policies and regulatory standards throughout the review process. Collaborate with internal teams to resolve discrepancies and gather any missing information. Activate approved credit limits in accordance with established procedures and protocols. To succeed in the role, you’ll need to have:: Fresh graduates are welcome to apply. Previous experience in credit document review, KYC due diligence, or a related field is preferred. Strong attention to detail with a solid understanding of compliance and risk policies. Effective communication skills and a collaborative mindset."
-      }
-    },
-    {
-      "company": "Emergence",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "solutions",
-        "job_title": "RevOps Engineer",
-        "job_url": "https://jobs.ashbyhq.com/emergence/c68be10a-ee76-49c3-9ed0-66243dfaa0e2",
-        "evidence_id": "job-ee9fe45c8df6d4fbca363e0922425428173de162f7f4f559350d27ba2e2d7e5c",
-        "quote": "Own the GTM systems across our portfolio.",
-        "corroboration": "you turn it into a connected, automated stack"
-      },
-      "evidence": {
-        "url": "https://jobs.ashbyhq.com/emergence/c68be10a-ee76-49c3-9ed0-66243dfaa0e2",
-        "job_url": "https://jobs.ashbyhq.com/emergence/c68be10a-ee76-49c3-9ed0-66243dfaa0e2",
-        "job_title": "RevOps Engineer",
-        "quote_found": true,
-        "source_excerpt": "Title: RevOps Engineer Department: GTM Duties: gineer | Emergence Remote, Opento Europe & APAC | Full-time | GTM Center of Excellence Emergence is a US-based, Pritzker-backed private equity firm that acquires and scales B2B software companies. We build shared capabilities, like GTM, that make every portfolio company faster. THE ROLE Own the GTM systems across our portfolio. Each acquired company brings its own CRM, data, and sales process; you turn it into a connected, automated stack, then package it so the next company onboards faster. Ops first, outbound second. A GTM expert guides architecture and reviews each step. Scope expands to other verticals (sourcing, talent, etc.). WHAT YOU'LL DO - Get data access from companies; ingest, cle"
-      },
-      "semantic_review_id": "be53c21083007201f66cded22c33a4d00c14886eb867ffe2f2c4e23e20b26ea9",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Emergence",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "business_analysis",
-        "job_title": "M&A Associate",
-        "job_url": "https://jobs.ashbyhq.com/emergence/1ce6ba24-2076-42c9-bd23-ce4630d3e220",
-        "evidence_id": "job-425c74e554dfbfe1e5bb09c8fdc25b264fcd8a0eea9f8857493172bde8c70314",
-        "quote": "full lifecycle from sourcing through close and post-acquisition integration",
-        "corroboration": "You will meet with our leadership team (Head of M&A, your direct manager; Chief Human Resources Officer, a key stakeholder; and our Operating Partners)."
-      },
-      "evidence": {
-        "url": "https://jobs.ashbyhq.com/emergence/1ce6ba24-2076-42c9-bd23-ce4630d3e220",
-        "job_url": "https://jobs.ashbyhq.com/emergence/1ce6ba24-2076-42c9-bd23-ce4630d3e220",
-        "job_title": "M&A Associate",
-        "quote_found": true,
-        "source_excerpt": "Title: M&A Associate Department: M&A Duties: osure to the full lifecycle from sourcing through close and post-acquisition integration HOW WE HIRE You will meet with our leadership team (Head of M&A, your direct manager; Chief Human Resources Officer, a key stakeholder; and our Operating Partners). After completing the interview, we will reach out to a few people you worked with to learn how best to partner with you as we embark on this journey together. Along the way, you will do a few short exercises, such as learning a new topic and teaching it back, and working through a realistic deal scenario. We design them to show how you think and to test what working together really feels like. We will tell you what to expect before each step."
-      },
-      "semantic_review_id": "7bc1f3215605ce1e02e3b2871c9d92f8d41f52dba6dc145c7d8ba17ee91ffe8e",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Lean Technologies",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "operations",
-        "job_title": "Senior Compliance Manager",
-        "job_url": "https://jobs.ashbyhq.com/LeanTech/b32337e5-d3a0-4f35-be2a-b2646a86c7c1",
-        "evidence_id": "job-4f0ff864d74191ed0cb514487c4457b91f640086f7f397f7e260a9d377cf2a14",
-        "quote": "Develop and implement comprehensive compliance policies and procedures aligned to the Law of Payments and Payment Services",
-        "corroboration": "Monitor and assess regulatory change across SAMA, SDAIA (data protection)"
-      },
-      "evidence": {
-        "url": "https://jobs.ashbyhq.com/LeanTech/b32337e5-d3a0-4f35-be2a-b2646a86c7c1",
-        "job_url": "https://jobs.ashbyhq.com/LeanTech/b32337e5-d3a0-4f35-be2a-b2646a86c7c1",
-        "job_title": "Senior Compliance Manager",
-        "quote_found": true,
-        "source_excerpt": "Title: Senior Compliance Manager Department: Business Duties: st, Sequoia, and Shorooq. Our $67.5M Series B was just the beginning. We’re expanding into new markets, opening offices, acquiring businesses, and building capabilities that didn’t exist here before. RESPONSIBILITIES - Develop and implement comprehensive compliance policies and procedures aligned to the Law of Payments and Payment Services and its Implementing Regulations, SAMA’s Open Banking Framework and Counter-Fraud Framework, the Financial Consumer Protection Principles and other applicable KSA regulation, and own the KSA policy set through its annual GLRCC review and approval cycle. - Monitor and assess regulatory change across SAMA, SDAIA (data protection), and other relevant authorit"
-      },
-      "semantic_review_id": "ee970acfb2d8ea5c76c0e4ec7f8dc986c471b571756bad49ac347481d9066771",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Chatbase",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "sales",
-        "job_title": "Founding Enterprise BDR",
-        "job_url": "https://jobs.ashbyhq.com/chatbase/adf9789a-04d9-4df2-a7ac-5b400df2c5c8",
-        "evidence_id": "job-85e6c7da8681687952cfefa9cd4b17ee5d9a0c510b0b910153393d56a4e90fe6",
-        "quote": "The people who join now will build the teams, playbooks and products that make Chatbase many times bigger than it is today",
-        "corroboration": "Our agents resolve millions of conversations across support, sales and operations."
-      },
-      "evidence": {
-        "url": "https://jobs.ashbyhq.com/chatbase/adf9789a-04d9-4df2-a7ac-5b400df2c5c8",
-        "job_url": "https://jobs.ashbyhq.com/chatbase/adf9789a-04d9-4df2-a7ac-5b400df2c5c8",
-        "job_title": "Founding Enterprise BDR",
-        "quote_found": true,
-        "source_excerpt": "Title: Founding Enterprise BDR Department: GTM Duties: businesses use to talk to their customers, from fast-growing startups to global brands like Dolby, Roche, Pearson, Bridgestone and Chuck E. Cheese. Our agents resolve millions of conversations across support, sales and operations. We launched in 2023 and we're profitable. WHY NOW This is the moment. The product is working, customers keep finding new ways to use it, and we're growing fast. Most of our biggest growth levers haven't been pulled yet. The people who join now will build the teams, playbooks and products that make Chatbase many times bigger than it is today, and they'll share in that upside. → Top-of-market pay, plus equity. We pay at the top end of the market, and everyone gets eq"
-      },
-      "semantic_review_id": "e298fc1f5005dd88da57a509e2253cad98a7de00925356bb837ae77f9b0235dd",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "IBM",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "talent_acquisition",
-        "job_title": "Package Consultant - SuccessFactors Recruiting",
-        "job_url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
-        "evidence_id": "job-6664681d347358f5d9146cb6fea9b72c29cdb5b39b62af69ac53218b06493c79",
-        "quote": "Department: Recruiting",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
-        "job_url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
-        "job_title": "Package Consultant - SuccessFactors Recruiting",
-        "quote_found": false,
-        "source_excerpt": "Title: Package Consultant - SuccessFactors Recruiting Department: Duties: A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic..."
-      }
-    },
-    {
-      "company": "IBM",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "talent_acquisition",
-        "job_title": "Package Consultant - SuccessFactors Compensation & Variable Pay",
-        "job_url": "https://careers.ibm.com/careers/JobDetail?jobId=145451",
-        "evidence_id": "job-a44a83838754695bddc0cece1d6f18c7ed79799420263478f93b64ce68639996",
-        "quote": "Department: Recruiting",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://careers.ibm.com/careers/JobDetail?jobId=145451",
-        "job_url": "https://careers.ibm.com/careers/JobDetail?jobId=145451",
-        "job_title": "Package Consultant - SuccessFactors Compensation & Variable Pay",
-        "quote_found": false,
-        "source_excerpt": "Title: Package Consultant - SuccessFactors Compensation & Variable Pay Department: Duties: A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic..."
-      }
     },
     {
       "company": "Schneider Electric",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
+      "day": "2026-12-09",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "solutions",
+        "family": "embedded",
         "job_title": "Power System Studies Professional Engineer",
         "job_url": "https://careers.se.com/jobs/154372?lang=en-US",
         "evidence_id": "job-c92b0510710b909ac47e90b600db2cef053d27a2847710384a32dbbaa5ee8a6c",
-        "quote": "Maintain consistency between study models, equipment selections, engineering calculations, and final project documentation.",
-        "corroboration": "Develop protection philosophies for MV and LV electrical distribution systems."
+        "quote": "Develop protection philosophies for MV and LV electrical distribution systems. Review relay and circuit-breaker settings and prepare time-current coordination curves. Verify selectivity, backup protection, equipment withstand capability, and clearing times.",
+        "corroboration": "Perform power system studies including short-circuit, load flow, protection coordination, arc flash, motor starting, and harmonic analysis using ETAP, SKM, or equivalent software."
       },
       "evidence": {
         "url": "https://careers.se.com/jobs/154372?lang=en-US",
@@ -1088,37 +497,7 @@
         "job_title": "Power System Studies Professional Engineer",
         "quote_found": true,
         "source_excerpt": "Title: Power System Studies Professional Engineer Department: Duties: ta, study scenarios, and calculation methods. Maintain consistency between study models, equipment selections, engineering calculations, and final project documentation. 3. Protection and Selectivity Develop protection philosophies for MV and LV electrical distribution systems. Review relay and circuit-breaker settings and prepare time-current coordination curves. Verify selectivity, backup protection, equipment withstand capability, and clearing times. Coordinate protection requirements with switchgear, transformer, generator, motor, UPS, and automation specialists. 4. Engineering and Project Support Support Design Leaders, Technical Leaders, project managers, and engineering teams during t"
-      },
-      "semantic_review_id": "6d72462ef5df47d349a9e9707d43ace0047891fa826584a7b0ab495d4fffec3e",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Schneider Electric",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-08",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "project",
-        "job_title": "Principal, Electrical Systems Technical Execution Lead",
-        "job_url": "https://careers.se.com/jobs/132889?lang=en-US",
-        "evidence_id": "job-05fd170eba41ff4f27994c8488ce473ebfc1364b47db6f209a0cfe8bc71f1081",
-        "quote": "Own technical execution for electrical systems projects spanning HV, MV, and LV power networks",
-        "corroboration": "Lead technical teams through all project phases including design, supplier management, implementation, and testing"
-      },
-      "evidence": {
-        "url": "https://careers.se.com/jobs/132889?lang=en-US",
-        "job_url": "https://careers.se.com/jobs/132889?lang=en-US",
-        "job_title": "Principal, Electrical Systems Technical Execution Lead",
-        "quote_found": true,
-        "source_excerpt": "Title: Principal, Electrical Systems Technical Execution Lead Department: Duties: Who are we and what we stand for? Schneider’s purpose is to create Impact by empowering all to make the most of our energy and resources, bridging progress and sustainability for all. At Schneider. What will you do? Own technical execution for electrical systems projects spanning HV, MV, and LV power networks Design comprehensive power system architectures integrating generation, storage, conversion, and distribution components Lead technical teams through all project phases including design, supplier management, implementation, and testing Assess and manage technical risks while maintaining transparent communication with stakeholders and leadership What are the key skills we are looking for"
-      },
-      "semantic_review_id": "0748443a4d6703f01f6600f714d8364cbe9a22095ec2ece4db5e828ef9e945ff",
-      "semantic_decision": "human-review"
+      }
     }
   ],
   "errors": [],
@@ -1127,23 +506,23 @@
   "rules": {
     "career": 2,
     "family": 22,
-    "cross_checked": 9,
+    "cross_checked": 11,
     "conflicts": 0
   },
   "usage": {
-    "day": "2026-12-08",
-    "model_requests_today": 25,
+    "day": "2026-12-09",
+    "model_requests_today": 19,
     "model_request_limit": 124,
     "emergency_request_limit": 157,
     "groq_next_token_release_at": "2026-12-09T08:18:02.876Z",
-    "preprocessing_requests_today": 14,
+    "preprocessing_requests_today": 15,
     "per_model": {
       "gemini-4-hydrogen": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -1157,18 +536,18 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T08:00:00.000Z",
-        "provider_reset_at": "2026-12-09T08:00:00.000Z",
-        "system_reset_at": "2026-12-09T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T08:00:00.000Z",
+        "provider_reset_at": "2026-12-10T08:00:00.000Z",
+        "system_reset_at": "2026-12-10T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T08:00:00.000Z"
       },
       "gemini-3.8-flash": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -1182,74 +561,74 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T08:00:00.000Z",
-        "provider_reset_at": "2026-12-09T08:00:00.000Z",
-        "system_reset_at": "2026-12-09T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T08:00:00.000Z",
+        "provider_reset_at": "2026-12-10T08:00:00.000Z",
+        "system_reset_at": "2026-12-10T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T08:00:00.000Z"
       },
       "gemini-3.6-flash": {
-        "used_today": 1,
-        "provider_day_used": 1,
-        "system_used": 1,
+        "used_today": 8,
+        "provider_day_used": 8,
+        "system_used": 8,
         "limit": 18,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 17,
-        "benchmark_remaining": 7,
+        "remaining": 10,
+        "benchmark_remaining": 0,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 19,
         "emergency_remaining": 1,
         "emergency_used": 0,
         "provider_request_limit": 20,
-        "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T08:00:00.000Z",
-        "provider_reset_at": "2026-12-09T08:00:00.000Z",
-        "system_reset_at": "2026-12-09T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T08:00:00.000Z"
+        "estimated_provider_headroom": 12,
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T08:00:00.000Z",
+        "provider_reset_at": "2026-12-10T08:00:00.000Z",
+        "system_reset_at": "2026-12-10T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T08:00:00.000Z"
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "used_today": 12,
-        "provider_day_used": 12,
-        "system_used": 12,
+        "used_today": 9,
+        "provider_day_used": 9,
+        "system_used": 9,
         "limit": 40,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 28,
-        "benchmark_remaining": 18,
+        "remaining": 31,
+        "benchmark_remaining": 21,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 50,
-        "estimated_provider_headroom": 38,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T00:00:00.000Z",
-        "provider_reset_at": "2026-12-09T00:00:00.000Z",
-        "system_reset_at": "2026-12-09T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T00:00:00.000Z"
+        "estimated_provider_headroom": 41,
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T00:00:00.000Z",
+        "provider_reset_at": "2026-12-10T00:00:00.000Z",
+        "system_reset_at": "2026-12-10T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T00:00:00.000Z"
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "used_today": 1,
-        "provider_day_used": 1,
-        "system_used": 1,
+        "used_today": 0,
+        "provider_day_used": 0,
+        "system_used": 0,
         "limit": 20,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 19,
-        "benchmark_remaining": 9,
+        "remaining": 20,
+        "benchmark_remaining": 10,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
@@ -1257,81 +636,98 @@
         "emergency_used": 0,
         "provider_request_limit": null,
         "estimated_provider_headroom": null,
-        "estimated_neurons_reserved": 400,
+        "estimated_neurons_reserved": 0,
         "neuron_system_limit": 8000,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T00:00:00.000Z",
-        "provider_reset_at": "2026-12-09T00:00:00.000Z",
-        "system_reset_at": "2026-12-09T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T00:00:00.000Z",
+        "provider_reset_at": "2026-12-10T00:00:00.000Z",
+        "system_reset_at": "2026-12-10T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T00:00:00.000Z"
       },
       "openai/gpt-oss-120b": {
-        "used_today": 9,
-        "provider_day_used": 9,
-        "system_used": 9,
+        "used_today": 0,
+        "provider_day_used": 0,
+        "system_used": 0,
         "limit": 30,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "local-utc-provider-rpd-unverified",
-        "remaining": 21,
-        "benchmark_remaining": 11,
+        "remaining": 30,
+        "benchmark_remaining": 20,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 60,
         "emergency_remaining": 30,
         "emergency_used": 0,
         "provider_request_limit": 1000,
-        "estimated_provider_headroom": 991,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T00:00:00.000Z",
+        "estimated_provider_headroom": 1000,
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T00:00:00.000Z",
         "provider_reset_at": "2026-12-08T08:39:42.096Z",
         "provider_reset_observed_at": "2026-12-08T08:26:44.497Z",
         "provider_tpm_reset_at": "2026-12-08T08:26:59.091Z",
         "provider_tpm_observed_at": "2026-12-08T08:26:44.497Z",
-        "system_reset_at": "2026-12-09T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T00:00:00.000Z"
+        "system_reset_at": "2026-12-10T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T00:00:00.000Z"
       },
       "gemini-3.5-flash-lite": {
-        "used_today": 14,
-        "provider_day_used": 14,
-        "system_used": 14,
+        "used_today": 15,
+        "provider_day_used": 15,
+        "system_used": 15,
         "limit": 200,
-        "provider_day": "2026-12-08",
+        "provider_day": "2026-12-09",
         "nightly_reserve": 20,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 186,
-        "benchmark_remaining": 166,
+        "remaining": 185,
+        "benchmark_remaining": 165,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 500,
-        "estimated_provider_headroom": 486,
-        "cairo_reset_at": "2026-12-08T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-09T08:00:00.000Z",
-        "provider_reset_at": "2026-12-09T08:00:00.000Z",
-        "system_reset_at": "2026-12-09T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-09T08:00:00.000Z"
+        "estimated_provider_headroom": 485,
+        "cairo_reset_at": "2026-12-09T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-10T08:00:00.000Z",
+        "provider_reset_at": "2026-12-10T08:00:00.000Z",
+        "system_reset_at": "2026-12-10T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-10T08:00:00.000Z"
       }
     },
-    "groq_tokens_rolling_24h": 16765,
+    "groq_tokens_rolling_24h": 13113,
     "groq_token_limit": 75000,
     "groq_token_nightly_reserve": 60000,
     "search_credits_today": 10,
-    "search_credits_month": 80
+    "search_credits_month": 90
   },
   "comparison": {
     "catalog_jobs": 2289,
     "changed_level": 0,
-    "changed_family": 8,
+    "changed_family": 10,
     "baseline_unknown": 1339,
-    "shadow_unknown": 1334,
+    "shadow_unknown": 1332,
     "changes": [
+      {
+        "company": "VOIS",
+        "title": "Senior Service Management Specialist (VOIS)",
+        "before": {
+          "level": "senior",
+          "families": [
+            "other"
+          ]
+        },
+        "after": {
+          "level": "senior",
+          "families": [
+            "it_support"
+          ]
+        },
+        "url": "https://jobs.vodafone.com/careers/job/563018698388698"
+      },
       {
         "company": "Bosta",
         "title": "Last Mile - Senior Hub Coordinator ( Shorouk )",
@@ -1382,6 +778,23 @@
           ]
         },
         "url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1"
+      },
+      {
+        "company": "Lean Technologies",
+        "title": "Staff Engineer",
+        "before": {
+          "level": "senior",
+          "families": [
+            "other"
+          ]
+        },
+        "after": {
+          "level": "senior",
+          "families": [
+            "software"
+          ]
+        },
+        "url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f"
       },
       {
         "company": "Capgemini Egypt",
@@ -1497,13 +910,13 @@
   "model_benchmark": null,
   "note": "Only public employer data. Evidence checks and cross-model agreement are screening gates, not ground truth. Production never activated.",
   "unified": {
-    "version": "a6143e3589dfd8b6bc19081c65324dd0caf5e16647b1c2a7fc55b8d5bfdf19d5",
-    "approved": 1,
+    "version": "8f945cf3182e2d2a2644bfdf1dc999606ba2324fda4a40eb78f1cae410ff3c2b",
+    "approved": 3,
     "routing": {
       "both": 294,
-      "family_only": 936,
+      "family_only": 934,
       "career_only": 101,
-      "neither": 958
+      "neither": 960
     }
   }
 }

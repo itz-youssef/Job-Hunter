@@ -401,9 +401,10 @@
         "checked_at": "2026-12-08"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "ff43839e32a2c9f14ae93aed1345951e2cb49c3cde75379d802c32ed8d0d3de6",
@@ -419,9 +420,10 @@
         "checked_at": "2026-12-08"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "a3acdd480feb2a378c4e293781adde6b8d934aa8dc54653ee88ed775c2b4f3a9",
@@ -444,76 +446,68 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 80,
-    "day": "2026-12-08",
-    "model": 25,
+    "search": 90,
+    "day": "2026-12-09",
+    "model": 19,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796717768818
+        "last_at": 1796804174832
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
-        "day_count": 12,
-        "provider_count": 12,
-        "last_at": 1796718472101
-      },
-      "gemini-3.5-flash-lite": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
-        "day_count": 14,
-        "provider_count": 14,
-        "last_at": 1796718338964
-      },
-      "gemini-3.8-flash": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1796717769969
-      },
-      "gemini-3.6-flash": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1796717792871
-      },
-      "openai/gpt-oss-120b": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
         "day_count": 9,
         "provider_count": 9,
+        "last_at": 1796804344848
+      },
+      "gemini-3.5-flash-lite": {
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
+        "day_count": 15,
+        "provider_count": 15,
+        "last_at": 1796804344287
+      },
+      "gemini-3.8-flash": {
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796804176232
+      },
+      "gemini-3.6-flash": {
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1796804362849
+      },
+      "openai/gpt-oss-120b": {
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1796718402980
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-08",
-        "provider_day": "2026-12-08",
-        "day_count": 1,
-        "provider_count": 1,
+        "day": "2026-12-09",
+        "provider_day": "2026-12-09",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1796718477724
       }
     },
-    "preprocess": 14,
+    "preprocess": 15,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
     "groq_token_reservations": [
-      {
-        "at": 1796717882876,
-        "tokens": 1938
-      },
-      {
-        "at": 1796717947894,
-        "tokens": 1714
-      },
       {
         "at": 1796718012907,
         "tokens": 1815
@@ -548,8 +542,8 @@
     "groq_provider_tpm_reset_at": "2026-12-08T08:26:59.091Z",
     "groq_provider_tpm_observed_at": "2026-12-08T08:26:44.497Z"
   },
-  "cursor": 0,
-  "last_attempt": "2026-12-08",
+  "cursor": 10,
+  "last_attempt": "2026-12-09",
   "last_completed": "2026-12-07",
   "history": [
     {
@@ -722,24 +716,18 @@
       "validated": 6,
       "changed_family": 8,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-09",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 19,
+      "validated": 2,
+      "changed_family": 10,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-08",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "VOIS",
-      "Bosta",
-      "Thndr",
-      "Klivvr",
-      "Emergence",
-      "Lean Technologies",
-      "Chatbase",
-      "Lua Global",
-      "IBM",
-      "Schneider Electric"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -4595,11 +4583,163 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "777829b87da2cfe7c6b8ab2b9d04ca91c0c06ee237dbb268e3692d5a58d0379d",
+      "kind": "family",
+      "company": "Thndr",
+      "title": "Tech Lead - Trading Squad",
+      "source_url": "https://jobs.ashbyhq.com/thndr/00b7231a-a89e-42b1-8e9c-78aecc8f548a",
+      "job_url": "https://jobs.ashbyhq.com/thndr/00b7231a-a89e-42b1-8e9c-78aecc8f548a",
+      "job_fingerprint": "93a6569bc67eecf6cf6ce0b0ad73435e28e91adea10ac13a97b3f94294688305",
+      "proposed": "backend",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line.",
+      "original_corroboration": "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities.",
+      "source": "Title: Tech Lead - Trading Squad Department: Tech Duties: the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line. - Own the team's roadmap, partner with product and engineering to build the core components their plans depend on, and maintain the technical priorities that keep our core services healthy. - Partner directly with the technical teams at the exchanges, with asset managers, and with regulators across Egypt and the UAE, and help us bring that same connectivity to Saudi Arabia. - Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities. - Set technical direction alongside",
+      "day": "2026-12-09",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties focus on backend systems, order management systems (OMS), latency/throughput, and core service infrastructure.",
+      "alternative": "",
+      "verified_quotes": [
+        "the reliability, throughput, latency, and correctness of systems that execute real trades, in real time, with real money on the line.",
+        "Maintain and evolve our in-house oms and back-office across markets as we scale into new geographies, and build more advanced trading functionalities."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-09"
+    },
+    {
+      "id": "94886242e213f226073fdde4e1f61311a056591a437deaf1ac473998342a953e",
+      "kind": "family",
+      "company": "Bosta",
+      "title": "Facility Administration Specialist - Abu Rawash",
+      "source_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+      "job_url": "https://jobs.lever.co/Bosta/b45dede1-a4b9-4444-a49e-88538eca882b",
+      "job_fingerprint": "97bd33f883429b18856609e749f7715518fa2e200d1a250e6570a5af763c8bd7",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Department: Administration",
+      "original_corroboration": "controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements",
+      "source": "Title: Facility Administration Specialist - Abu Rawash Department: Administration Duties: nd services. Also will be controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements. Job Code: Incremental 2030ADMI-001 Responsibilities: -Review the maintenance activities for the offices and site mobile offices (HVAC, plumbing and lightning). Conduct Weekly / Monthly HSE inspections. -Forecast the maintenance needs, including the planning and managing of the periodical maintenance calendars. -Report all accidents, occupational illnesses, and emergencies of the administration team. -Preparing, reviewing, and analyzing utilization reports. -Plan and manage the main services of the facilities such as: reception -",
+      "day": "2026-12-09",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties involve managing facility maintenance, office operations, administrative services, purchasing, and utilization reports.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Administration",
+        "controlling all invoice processes, purchasing, ensuring competitive pricing, tenders, approvals, and the timely submission of settlements"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-09"
+    },
+    {
+      "id": "64cb108ef129388c8ce7c016a5d8bff1a3964e7c63c1f8d053ba5066c2c68508",
+      "kind": "family",
+      "company": "Lean Technologies",
+      "title": "Staff Engineer",
+      "source_url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f",
+      "job_url": "https://jobs.ashbyhq.com/LeanTech/5bff3911-0439-4c06-8a6c-0343064dd08f",
+      "job_fingerprint": "84f5914eaab95369c3e940ccfbc2b6e5e5155f9e640788d7db4eaf8532369b84",
+      "proposed": "software",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code",
+      "original_corroboration": "you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring.",
+      "source": "Title: Staff Engineer Department: Engineering Duties: ngineer on the Credit Scoring & Underwriting squad, you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code, and you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring. ABOUT LEAN Lean is the leading financial infrastructure provider in the Middle East. We power some of the region's largest companies with APIs that enable payments, account verification, financi",
+      "day": "2026-12-09",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Broad software engineering responsibilities writing production code, leading technical architecture, and mentoring engineers.",
+      "alternative": "",
+      "verified_quotes": [
+        "you'll lead the technical architecture and execution across credit insights products. That means the insights and data platform our lenders already build on, and the new products we're putting on top of it. It's a hands-on job. You'll write production code",
+        "you'll be the person the team pulls in when a problem is hard or badly defined. You'll also put real time into helping the engineers around you get better, through code reviews and mentoring."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-09"
+    },
+    {
+      "id": "b1796dd317dad8dc6f2533b88a41701f5ee8bf7489f307efdd2bfccc2f77bff8",
+      "kind": "family",
+      "company": "VOIS",
+      "title": "Senior Service Management Specialist (VOIS)",
+      "source_url": "https://jobs.vodafone.com/careers/job/563018698388698",
+      "job_url": "https://jobs.vodafone.com/careers/job/563018698388698",
+      "job_fingerprint": "644d8f2a6def85bed9721332d6de028554a2c01ccc3e222acf6a63ce66977d2d",
+      "proposed": "it_support",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights. You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes.",
+      "original_corroboration": "Working collaboratively with Asset Management colleagues and internal stakeholders, you will help maintain effective IT governance, reduce organisational risk and support the continued development",
+      "source": "Title: Senior Service Management Specialist (VOIS) Department: Duties: any, Ireland, and with a network of teams in Czech Republic, Italy, Greece, and Portugal. #VOIS #BeUnrivalled #CreateTheFuture ## About this Role We are seeking a Software Asset Management Analyst to manage user requests relating to software access and PC rights. You will oversee the triage of customer requests, support software approval and packaging processes, manage application archives and approved PC rights, maintain process documentation, and report on monthly performance, trends and changes. Working collaboratively with Asset Management colleagues and internal stakeholders, you will help maintain effective IT governance, reduce organisational risk and support the continued development",
+      "day": "2026-12-09",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Primary duties cover managing user requests for software access/PC rights and triaging customer requests, which fits IT support/asset management.",
+      "alternative": "",
+      "verified_quotes": [
+        "manage user requests relating to software access and PC rights",
+        "oversee the triage of customer requests"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-09"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-08",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-09",
+    "model": "gemini-4-hydrogen",
     "names": [
       "VOIS",
       "Bosta",
