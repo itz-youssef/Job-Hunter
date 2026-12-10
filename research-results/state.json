@@ -446,62 +446,62 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 90,
-    "day": "2026-12-09",
-    "model": 19,
+    "search": 100,
+    "day": "2026-12-10",
+    "model": 21,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796804174832
+        "last_at": 1796890573979
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
         "day_count": 9,
         "provider_count": 9,
-        "last_at": 1796804344848
+        "last_at": 1796890785243
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
-        "day_count": 15,
-        "provider_count": 15,
-        "last_at": 1796804344287
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1796890573160
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796804176232
+        "last_at": 1796890583552
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
         "day_count": 8,
         "provider_count": 8,
-        "last_at": 1796804362849
+        "last_at": 1796890764590
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1796718402980
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796890770764
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-09",
-        "provider_day": "2026-12-09",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1796718477724
+        "day": "2026-12-10",
+        "provider_day": "2026-12-10",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1796890806297
       }
     },
-    "preprocess": 15,
+    "preprocess": 2,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -509,41 +509,17 @@
     },
     "groq_token_reservations": [
       {
-        "at": 1796718012907,
-        "tokens": 1815
-      },
-      {
-        "at": 1796718077909,
-        "tokens": 1759
-      },
-      {
-        "at": 1796718142923,
-        "tokens": 2053
-      },
-      {
-        "at": 1796718207940,
-        "tokens": 1890
-      },
-      {
-        "at": 1796718272943,
-        "tokens": 2013
-      },
-      {
-        "at": 1796718337961,
-        "tokens": 1672
-      },
-      {
-        "at": 1796718402980,
-        "tokens": 1911
+        "at": 1796890770764,
+        "tokens": 2090
       }
     ],
-    "groq_provider_reset_at": "2026-12-08T08:39:42.096Z",
-    "groq_provider_reset_observed_at": "2026-12-08T08:26:44.497Z",
-    "groq_provider_tpm_reset_at": "2026-12-08T08:26:59.091Z",
-    "groq_provider_tpm_observed_at": "2026-12-08T08:26:44.497Z"
+    "groq_provider_reset_at": "2026-12-10T08:20:59.021Z",
+    "groq_provider_reset_observed_at": "2026-12-10T08:19:32.621Z",
+    "groq_provider_tpm_reset_at": "2026-12-10T08:19:45.513Z",
+    "groq_provider_tpm_observed_at": "2026-12-10T08:19:32.621Z"
   },
   "cursor": 10,
-  "last_attempt": "2026-12-09",
+  "last_attempt": "2026-12-10",
   "last_completed": "2026-12-07",
   "history": [
     {
@@ -725,9 +701,33 @@
       "validated": 2,
       "changed_family": 10,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-10",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 21,
+      "validated": 0,
+      "changed_family": 10,
+      "changed_level": 0
     }
   ],
-  "research_cohort": null,
+  "research_cohort": {
+    "day": "2026-12-10",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "names": [
+      "Ericsson",
+      "Capgemini Egypt",
+      "DXC Technology",
+      "Luxoft Egypt",
+      "Nokia",
+      "SAP",
+      "Orange Egypt",
+      "e& / Etisalat",
+      "Telecom Egypt (WE)",
+      "Paymob"
+    ]
+  },
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -4735,22 +4735,267 @@
       },
       "cache_hit": false,
       "reviewed_day": "2026-12-09"
+    },
+    {
+      "id": "212b699a748a769983d6cd91b13ae1b72154b4d8de4b8f525763644e7eabb134",
+      "kind": "career",
+      "company": "Capgemini Egypt",
+      "title": "YPP - F&A Associate (French/Spanish Speaking)",
+      "source_url": "https://careers.capgemini.com/job/Cairo-YPP-F&A-Associate-%28FrenchSpanish-Speaking%29/1442324733/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-YPP-F&A-Associate-%28FrenchSpanish-Speaking%29/1442324733/",
+      "job_fingerprint": "6f79aaa999f348a5eaa7be6271254d662771d30f216b3bb60ad65def8bb97719",
+      "proposed": "entry",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "Join our 6-month Young Professional Program and gain hands-on experience, learn from industry professionals, and build a strong foundation for your future career.As a Finance & Accounting Trainee, you will support key finance operations while developing practical skills in financial processes, reporting, analysis, and business support within a global environment.",
+      "original_corroboration": "",
+      "source": "Accounting? Join our 6-month Young Professional Program and gain hands-on experience, learn from industry professionals, and build a strong foundation for your future career.As a Finance & Accounting Trainee, you will support key finance operations while developing practical skills in financial processes, reporting, analysis, and business support within a global environment.What You'll LearnFinance and accounting fundamentals.Financial reporting and reconciliation.Accounts Payable, Accounts Receivable, and General Ledger processes.Data analysis and financial controls.Business communication and stakeholder collaboration.Analytical thinking and problem-solving skills.What We OfferStructured 6-month development program.Hands-on training and mentorship.Exposure to real business and finance operations.Continuous learning and professional growth.Potential opportunity for a full-time role upon",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Finance trainee supports key finance operations, reporting, AP/AR and GL, matching entry-level finance family.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-10"
+    },
+    {
+      "id": "caa5e1479cbe427eb7ae80dd1c54e9df89d255ded6097ea5ed2d32350fb1e14e",
+      "kind": "career",
+      "company": "DXC Technology",
+      "title": "Cloud-Native Security Architect",
+      "source_url": "https://careers.dxc.com/job/24261989/cloud-native-security-architect-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/24261989/cloud-native-security-architect-cairo-eg/",
+      "job_fingerprint": "d44697863c263448121a7cd06b496a35a43250835d27d083d6c494f26190630f",
+      "proposed": "senior",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "12+ years total · 6+ years security architecture, incl. 3+ years cloud-native / Kubernetes security",
+      "original_corroboration": "",
+      "source": "rity (NeuVector or equivalent) · Istio mTLS / SPIFFE identity and Cilium network policy · OPA/Gatekeeper or Kyverno policy-as-code · Microsoft Sentinel, CyberArk PAM, Entra ID OIDC · Vault, PKI, cert-manager · CIS, NIST and ISO 27001 frameworks 4. Desirable Skills · Tetragon / eBPF security telemetry · FIPS-compliant runtimes (RKE2) · Air-gapped / OT environments · Energy sector 5. Experience & Qualifications · 12+ years total · 6+ years security architecture, incl. 3+ years cloud-native / Kubernetes security · Bachelor's degree in Computer Science, IT, Engineering or related field (Master's preferred) 6. Certifications Required: · CKS · CISSP or CCSP Preferred: · Microsoft AZ-500 · Microsoft SC-100 · KCSA · CyberArk Defender – PAM · ISO/IEC 27001 Lead Implementer 7. Soft Skills & Behavioural Competencies · Clear technical communication with technical and executive audiences · Strong own",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Security architect role focuses on cloud‑native/Kubernetes security, fitting senior cybersecurity family.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-10"
+    },
+    {
+      "id": "e20c6169f8a7f99ff7bf6d6ac01d2104584a141f216242614c2a8f6ee4a23e46",
+      "kind": "career",
+      "company": "Ericsson",
+      "title": "AI Architect",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777109780",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777109780",
+      "job_fingerprint": "ff9aaf068639ab64f3a145c3177592ddbdcd541f25c0ae7c932e748643417633",
+      "proposed": "senior",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "* 10+ years of experience in software development. * 3+ years of experience as an AI Architect. * Track record of working in architecture roles, presenting designs to stakeholders, technical authorities, or review boards.",
+      "original_corroboration": "",
+      "source": "rt the development of team members through hands-on guidance and structured training programs. ## The skills you bring: * Bachelor’s degree in computer science, engineering, or a related field. * 10+ years of experience in software development. * 3+ years of experience as an AI Architect. * Track record of working in architecture roles, presenting designs to stakeholders, technical authorities, or review boards. * Experience building enterprise-integrated solutions that deliver complete end-to-end value. * Proven expertise in architecture disciplines, including designing scalable and performant AI/ML systems. * Solid background in data science with deep knowledge of AI/ML concepts. * Working knowledge of using the current state-of-the-art machine learning frameworks such as Tensorflow, Keras, scikit-learn, Pytorch, etc. * Hands-on experience deploying cloud-based AI/ML workloads on major",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "AI Architect duties include designing scalable AI/ML systems and presenting designs, aligning with senior AI/ML family.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-10"
+    },
+    {
+      "id": "2afeed64cd716436ceb0b2172652e8905242b47f71ed0c9e17d388a34d175e69",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Project Scheduler & PMO SME",
+      "source_url": "https://careers.dxc.com/job/24060111/project-scheduler-pmo-sme--eg/",
+      "job_url": "https://careers.dxc.com/job/24060111/project-scheduler-pmo-sme--eg/",
+      "job_fingerprint": "fe632ef5ff715822bc6d1916b055c01290ad5976c629f1faad7c4535703d4a4d",
+      "proposed": "project",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Provides hands-on program controls and PMO support for the Maaden Transition and Transformation Program under the direction of the PMO Lead.",
+      "original_corroboration": "Maintains schedules, governance records, RAID and change logs, reporting inputs, deliverable evidence, and program documentation across the as-is transition, stabilization, and sequenced transformation lifecycle.",
+      "source": "Title: Project Scheduler & PMO SME Department: Duties: Job Description: Provides hands-on program controls and PMO support for the Maaden Transition and Transformation Program under the direction of the PMO Lead. Maintains schedules, governance records, RAID and change logs, reporting inputs, deliverable evidence, and program documentation across the as-is transition, stabilization, and sequenced transformation lifecycle. Ensures program information is accurate, current, traceable, and available to support timely decisions. Essential Job Functions Apply established PMO standards, templates, controls, and document management practices across transition and transformation workstreams. Maintain detailed project schedules and support updates to the",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "request-timeout",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "598400775d946e880f11081a17026be7f1a5a9250176fc72481eec12d0410919",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "BO IPSEC Engineer",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777638355",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777638355",
+      "job_fingerprint": "6565941a4e693bc2a76166caeb5758e9679600dd15939ae2a3088f1a5511575f",
+      "proposed": "cybersecurity",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Operate and manage the customer's IP-backbone network security.",
+      "original_corroboration": "Manage and troubleshoot multi-vendor firewalls, IPSs, authentication servers, load balancers and DDoS mitigation solutions.",
+      "source": "Title: BO IPSEC Engineer Department: Duties: ## Join our Team About this opportunity: Join our Managed Services (MS) team as a BO IPSEC Engineer. You will manage and operate a customer's IP security network and perform all 2nd-level operations activities. You'll work with multi-vendor security technologies and help keep critical telecom networks protected and performing. What you will do: * Operate and manage the customer's IP-backbone network security. * Carry out planned activities in maintenance windows, and troubleshoot and resolve IPBB security problems. * Manage and troubleshoot multi-vendor firewalls, IPSs, authentication servers, load balancers and DDoS mitigation solutions. * Own the performance of data traffic passing through",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "request-timeout",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "adc6b38073d8dee9d4c342d26b5debcee8193497675a68cb7c9604e419e56f0a",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Modernization & Application Architect .Customer and Partner Management",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=24000197&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=24000197&lang=en",
+      "job_fingerprint": "beebcd694f5a60634f20271a6f2d01213a6115a6614370bc2c1ec394a176bbbb",
+      "proposed": "cloud",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "teams to identify applications that can be redesigned to be cloud-native.",
+      "original_corroboration": "Support in developing and maintaining the PaaS platform.",
+      "source": "Title: Modernization & Application Architect .Customer and Partner Management Department: Duties: teams to identify applications that can be redesigned to be cloud-native. •Collaborate with the DevOps team to create deployment and automation strategies for cloud-native applications. •Identify and manage risks associated with the modernization processes. •Support in developing and maintaining the PaaS platform. •Conduct regular training and knowledge-sharing sessions for other teams on cloud-native development and deployment best practices. •Work with the team to Identify and manage risks associated with the modernization processes. •Collaborate with other professionals to determine functional and non-functional requirements for new software or applications. •Develop high-level product sp",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "request-timeout",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "edf9903c8e18688dcb369e3c01452786adb6ad20f3024e847de8776256fb8d89",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "Cloud Security Lead",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777487482",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777487482",
+      "job_fingerprint": "65df8801bd992bbf8d61e3dee5d086c32ef45e2f33e6a1f902c20ae329c4b55c",
+      "proposed": "cybersecurity",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design secure systems in line with Ericsson Security Design Rules and relevant industry standards; guide architecture consistency across products.",
+      "original_corroboration": "establish best practices, optimize service reliability, and continuously improve security and performance across a multi-tenant SaaS environment.",
+      "source": "Title: Cloud Security Lead Department: Duties: ands in-depth expertise in AWS technologies, you will establish best practices, optimize service reliability, and continuously improve security and performance across a multi-tenant SaaS environment. You will collaborate with cross-functional teams, including product owners, domain experts, and technical leads, to provide our products with reliability and scalability. ## What you will Do * Lead architecture and implementation for Cognitive Software products, assessing functional and non-functional requirements, dependencies and risks. * Design secure systems in line with Ericsson Security Design Rules and relevant industry standards; guide architecture consistency across products. * Embed se",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-spare-budget-or-time-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "ffb4070423539cc6acf2d2781b1d9b1f77daf3e9b756825a1336a07acf1dece5",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Oracle Exadata Senior Administrator",
+      "source_url": "https://careers.dxc.com/job/23944223/oracle-exadata-senior-administrator-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23944223/oracle-exadata-senior-administrator-cairo-eg/",
+      "job_fingerprint": "e504005613028cbe2dde209c44be823c590599b78200ada9cc051915a05f85c6",
+      "proposed": "database",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Configure and manage Oracle RAC and RAC One Node across Exadata environments.",
+      "original_corroboration": "Manage RMAN backup strategies including backup to OCI Object Storage, Zero Data Loss Recovery Appliance (ZDLRA), and local FRA.",
+      "source": "Title: Oracle Exadata Senior Administrator Department: Duties: ns) and manage elastic configurations. Automate provisioning and lifecycle operations using Terraform OCI provider and OCI Resource Manager stacks. High Availability & Disaster Recovery Configure and manage Oracle RAC and RAC One Node across Exadata environments. Implement and maintain Oracle Data Guard (Active Data Guard) for HA/DR across on-premises and cloud. Design and test switchover/failover procedures, including cross-platform DR (on-prem ↔ ExaCS). Manage RMAN backup strategies including backup to OCI Object Storage, Zero Data Loss Recovery Appliance (ZDLRA), and local FRA. Implement and monitor Oracle Maximum Availability Architecture (MAA) best practices. Performance Engineering & T",
+      "day": "2026-12-10",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-spare-budget-or-time-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-09",
-    "model": "gemini-4-hydrogen",
+    "day": "2026-12-10",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
     "names": [
-      "VOIS",
-      "Bosta",
-      "Thndr",
-      "Klivvr",
-      "Emergence",
-      "Lean Technologies",
-      "Chatbase",
-      "Lua Global",
-      "IBM",
-      "Schneider Electric"
+      "Ericsson",
+      "Capgemini Egypt",
+      "DXC Technology",
+      "Luxoft Egypt",
+      "Nokia",
+      "SAP",
+      "Orange Egypt",
+      "e& / Etisalat",
+      "Telecom Egypt (WE)",
+      "Paymob"
     ]
   }
 }
