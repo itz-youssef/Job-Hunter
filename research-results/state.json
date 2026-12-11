@@ -442,66 +442,84 @@
         "gemini-4-hydrogen"
       ],
       "status": "candidate"
+    },
+    {
+      "key": "1d9cb48d11ccebe1873ef2d20b1ac14de771d4b5444778681a1259f07aa458e3",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Flying Squad Finance Specialist (German)",
+      "job_fingerprint": "c87669c142ce162fb437567e3b3651f25096265908725b3b4e47f592e0902bdb",
+      "family": "finance",
+      "evidence": {
+        "url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
+        "quote": "provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations",
+        "corroboration": "Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities: We are seeking a Flying Squad Finance Specialist to join our growing team in Egypt.",
+        "checked_at": "2026-12-11"
+      },
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "candidate"
     }
   ],
   "usage": {
     "month": "2026-12",
-    "search": 100,
-    "day": "2026-12-10",
+    "search": 110,
+    "day": "2026-12-11",
     "model": 21,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1796890573979
+        "last_at": 1796976971102
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
         "day_count": 9,
         "provider_count": 9,
-        "last_at": 1796890785243
+        "last_at": 1796977062085
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1796890573160
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
+        "day_count": 3,
+        "provider_count": 3,
+        "last_at": 1796976980987
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1796890583552
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1796977018312
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1796890764590
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
+        "day_count": 7,
+        "provider_count": 7,
+        "last_at": 1796977100381
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
-        "day_count": 1,
-        "provider_count": 1,
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1796890770764
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-10",
-        "provider_day": "2026-12-10",
-        "day_count": 1,
-        "provider_count": 1,
+        "day": "2026-12-11",
+        "provider_day": "2026-12-11",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1796890806297
       }
     },
-    "preprocess": 2,
+    "preprocess": 3,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -518,8 +536,8 @@
     "groq_provider_tpm_reset_at": "2026-12-10T08:19:45.513Z",
     "groq_provider_tpm_observed_at": "2026-12-10T08:19:32.621Z"
   },
-  "cursor": 10,
-  "last_attempt": "2026-12-10",
+  "cursor": 20,
+  "last_attempt": "2026-12-11",
   "last_completed": "2026-12-07",
   "history": [
     {
@@ -710,24 +728,18 @@
       "validated": 0,
       "changed_family": 10,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-11",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 21,
+      "validated": 1,
+      "changed_family": 9,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-10",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Ericsson",
-      "Capgemini Egypt",
-      "DXC Technology",
-      "Luxoft Egypt",
-      "Nokia",
-      "SAP",
-      "Orange Egypt",
-      "e& / Etisalat",
-      "Telecom Egypt (WE)",
-      "Paymob"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -4980,11 +4992,352 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "2f4a2058dac70e2ec61785fcb0f49b339b69ebe3c498ccdf7590441bc6c0e9a1",
+      "kind": "family",
+      "company": "Ericsson",
+      "title": "BO IPSEC Engineer",
+      "source_url": "https://jobs.ericsson.com/careers/job/563121777638355",
+      "job_url": "https://jobs.ericsson.com/careers/job/563121777638355",
+      "job_fingerprint": "6565941a4e693bc2a76166caeb5758e9679600dd15939ae2a3088f1a5511575f",
+      "proposed": "network",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Operate and manage the customer's IP-backbone network security. * Carry out planned activities in maintenance windows, and troubleshoot and resolve IPBB security problems. * Manage and troubleshoot multi-vendor firewalls, IPSs, authentication servers, load balancers and DDoS mitigation solutions.",
+      "original_corroboration": "Own the performance of data traffic passing through",
+      "source": "Title: BO IPSEC Engineer Department: Duties: ## Join our Team About this opportunity: Join our Managed Services (MS) team as a BO IPSEC Engineer. You will manage and operate a customer's IP security network and perform all 2nd-level operations activities. You'll work with multi-vendor security technologies and help keep critical telecom networks protected and performing. What you will do: * Operate and manage the customer's IP-backbone network security. * Carry out planned activities in maintenance windows, and troubleshoot and resolve IPBB security problems. * Manage and troubleshoot multi-vendor firewalls, IPSs, authentication servers, load balancers and DDoS mitigation solutions. * Own the performance of data traffic passing through",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties center on managing and operating IP-backbone network security and multi-vendor firewalls, which fits network/cybersecurity infrastructure operations.",
+      "alternative": "cybersecurity",
+      "verified_quotes": [
+        "Operate and manage the customer's IP-backbone network security. * Carry out planned activities in maintenance windows, and troubleshoot and resolve IPBB security problems. * Manage and troubleshoot multi-vendor firewalls, IPSs, authentication servers, load balancers and DDoS mitigation solutions.",
+        "Own the performance of data traffic passing through"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "6406d9c7a34d9c2776b8e58065500b69e0f63eac8b7f7ded3d7e9e70a3fab3ce",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Customer Insight Senior Specialist.MKT, Planning, Pricing & Support",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=240002RW&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=240002RW&lang=en",
+      "job_fingerprint": "f70f4a2d6df814d83a924b0fa8a0600ba81d3252e7b3c936d21bf24da8974c95",
+      "proposed": "data_analytics",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Gather & analyse revenue data in order to Report Etisalat revenue status for the top management",
+      "original_corroboration": "Gather, validate, and analyse data to conduct pre launch assessment and communicate it to the pricing team to support in creating the Business Case",
+      "source": "Title: Customer Insight Senior Specialist.MKT, Planning, Pricing & Support Department: Duties: ired data to the commercial team  Update Daily Tracker report with all ongoing promotions analysis status track analysis progress.  Provide different Commercial teams with required data in order to support with their needs.  On time update tracker report  On time providing the required data to the commercial team Gather & analyse revenue data in order to Report Etisalat revenue status for the top management. Gather, validate, and analyse data to conduct pre launch assessment and communicate it to the pricing team to support in creating the Business Case. Gather & analyse data, integrate with Marketing Research team & Pricing team in order to conduct post launch assessment for new promoti",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties involve gathering, validating, and analyzing revenue and commercial data to provide reports for management and pricing assessments.",
+      "alternative": "",
+      "verified_quotes": [
+        "Gather & analyse revenue data in order to Report Etisalat revenue status for the top management",
+        "Gather, validate, and analyse data to conduct pre launch assessment and communicate it to the pricing team to support in creating the Business Case"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "6d4bd2b2d5352eb6e0f0a0d5c9d91c8e2aff11662d6f81fe309777b6a404e3f5",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Global Buyer - Facility - French Speaker",
+      "source_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
+      "job_fingerprint": "aea22c88f6fc0385f90ea12ae0bc91bd5b4e257a0977915352b4ad431814b876",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Conduire des appels d’offres (RFI/RFP), de l’analyse du besoin à la sélection fournisseur- Participer aux négociations commerciales et contractuelles- Contribuer à la contractualisation en lien avec les équipes juridiques",
+      "original_corroboration": "Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)- Suivre la performance (qualité, coûts, délais)- Contribuer à la gestion et à la mise à jour du panel fournisseurs (PSL)",
+      "source": "Title: Global Buyer - Facility - French Speaker Department: Duties: cution des projets achats et la génération d’économies- Garantir la qualité de service et la conformitéMissions principales1. Sourcing & exécution achats- Conduire des appels d’offres (RFI/RFP), de l’analyse du besoin à la sélection fournisseur- Participer aux négociations commerciales et contractuelles- Contribuer à la contractualisation en lien avec les équipes juridiques2. Gestion des fournisseurs- Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)- Suivre la performance (qualité, coûts, délais)- Contribuer à la gestion et à la mise à jour du panel fournisseurs (PSL)3. Support au pilotage de catégorie- Participer à la mise en œuvre des st",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Role focuses on procurement, conducting tenders, supplier management, and negotiations for facilities, which aligns directly with operations/procurement.",
+      "alternative": "",
+      "verified_quotes": [
+        "Conduire des appels d’offres (RFI/RFP), de l’analyse du besoin à la sélection fournisseur- Participer aux négociations commerciales et contractuelles- Contribuer à la contractualisation en lien avec les équipes juridiques",
+        "Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)- Suivre la performance (qualité, coûts, délais)- Contribuer à la gestion et à la mise à jour du panel fournisseurs (PSL)"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "b5b10c7fbdadf3cb2d48c3c30c359259ec863c0ef036d283187dc1b6dbce0897",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Oracle Exadata Senior Administrator",
+      "source_url": "https://careers.dxc.com/job/23944223/oracle-exadata-senior-administrator-cairo-eg/",
+      "job_url": "https://careers.dxc.com/job/23944223/oracle-exadata-senior-administrator-cairo-eg/",
+      "job_fingerprint": "e504005613028cbe2dde209c44be823c590599b78200ada9cc051915a05f85c6",
+      "proposed": "database",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Configure and manage Oracle RAC and RAC One Node across Exadata environments. Implement and maintain Oracle Data Guard (Active Data Guard) for HA/DR across on-premises and cloud.",
+      "original_corroboration": "Manage RMAN backup strategies including backup to OCI Object Storage, Zero Data Loss Recovery Appliance (ZDLRA), and local FRA. Implement and monitor Oracle Maximum Availability Architecture (MAA) best practices.",
+      "source": "Title: Oracle Exadata Senior Administrator Department: Duties: ns) and manage elastic configurations. Automate provisioning and lifecycle operations using Terraform OCI provider and OCI Resource Manager stacks. High Availability & Disaster Recovery Configure and manage Oracle RAC and RAC One Node across Exadata environments. Implement and maintain Oracle Data Guard (Active Data Guard) for HA/DR across on-premises and cloud. Design and test switchover/failover procedures, including cross-platform DR (on-prem ↔ ExaCS). Manage RMAN backup strategies including backup to OCI Object Storage, Zero Data Loss Recovery Appliance (ZDLRA), and local FRA. Implement and monitor Oracle Maximum Availability Architecture (MAA) best practices. Performance Engineering & T",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Primary duties center around Oracle RAC, Data Guard, and RMAN database administration, fitting the database family well.",
+      "alternative": "",
+      "verified_quotes": [
+        "Configure and manage Oracle RAC and RAC One Node across Exadata environments. Implement and maintain Oracle Data Guard (Active Data Guard) for HA/DR across on-premises and cloud.",
+        "Manage RMAN backup strategies including backup to OCI Object Storage, Zero Data Loss Recovery Appliance (ZDLRA), and local FRA. Implement and monitor Oracle Maximum Availability Architecture (MAA) best practices."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "c9a13a5637dbc255d26635cc8e9dbab309924b62f5bfce3c05eb86380c4454ab",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Regulatory Affairs Manager",
+      "source_url": "https://app.recruitera.ai/careers/paymob/regulatory-affairs-manager",
+      "job_url": "https://app.recruitera.ai/careers/paymob/regulatory-affairs-manager",
+      "job_fingerprint": "37c499ee84701179f5e4ebed7a0e97e5fdab8a7f9fc9b74d8a7e47d42a88528f",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Department: International Business",
+      "original_corroboration": "Title: Regulatory Affairs Manager",
+      "source": "Title: Regulatory Affairs Manager Department: International Business Duties: About Paymob Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive by...",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "The source text lacks specific actual primary duties for regulatory affairs or operations beyond general company boilerplate.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: International Business",
+        "Title: Regulatory Affairs Manager"
+      ],
+      "checks": {
+        "primary_work": "fail",
+        "classification_fit": "fail",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "e6d63757af54ba7da6b6087118c4f703bb8704ea4a99b055c7de12c87b956e07",
+      "kind": "family",
+      "company": "DXC Technology",
+      "title": "Project Scheduler & PMO SME",
+      "source_url": "https://careers.dxc.com/job/24060111/project-scheduler-pmo-sme--eg/",
+      "job_url": "https://careers.dxc.com/job/24060111/project-scheduler-pmo-sme--eg/",
+      "job_fingerprint": "fe632ef5ff715822bc6d1916b055c01290ad5976c629f1faad7c4535703d4a4d",
+      "proposed": "project",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Provides hands-on program controls and PMO support for the Maaden Transition and Transformation Program under the direction of the PMO Lead. Maintains schedules, governance records, RAID and change logs, reporting inputs, deliverable evidence, and program documentation",
+      "original_corroboration": "Apply established PMO standards, templates, controls, and document management practices across transition and transformation workstreams. Maintain detailed project schedules and support updates to the",
+      "source": "Title: Project Scheduler & PMO SME Department: Duties: Job Description: Provides hands-on program controls and PMO support for the Maaden Transition and Transformation Program under the direction of the PMO Lead. Maintains schedules, governance records, RAID and change logs, reporting inputs, deliverable evidence, and program documentation across the as-is transition, stabilization, and sequenced transformation lifecycle. Ensures program information is accurate, current, traceable, and available to support timely decisions. Essential Job Functions Apply established PMO standards, templates, controls, and document management practices across transition and transformation workstreams. Maintain detailed project schedules and support updates to the",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "The duties clearly involve maintaining project schedules, PMO standards, and governance records, which fit the project management family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Provides hands-on program controls and PMO support for the Maaden Transition and Transformation Program under the direction of the PMO Lead. Maintains schedules, governance records, RAID and change logs, reporting inputs, deliverable evidence, and program documentation",
+        "Apply established PMO standards, templates, controls, and document management practices across transition and transformation workstreams. Maintain detailed project schedules and support updates to the"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "60839a3ce2468d72ed258685943b75049fc3e01a4473dcefee0e086b763f9964",
+      "kind": "family",
+      "company": "e& / Etisalat",
+      "title": "Digital Testing Analyst.Revenue Management & Broadband",
+      "source_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=250000FX&lang=en",
+      "job_url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=250000FX&lang=en",
+      "job_fingerprint": "2c32c1cffcfb17bbcce4a1bc3ca26935442e95c0093d8eacfc0c6ead1193eac8",
+      "proposed": "web",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Web development using java technologies, and modern web development frameworks and libraries",
+      "original_corroboration": "Utilize client side technologies to develop web applications",
+      "source": "Title: Digital Testing Analyst.Revenue Management & Broadband Department: Duties: lopment of web and mobile applications for the vast digital spectrum of Etisalat • Utilize the newest technologies of for developing cutting edge web experiences • Utilize client side technologies to develop web applications • Web development using java technologies, and modern web development frameworks and libraries • Knowledge of analytical models and diagrams including but not limited to UML • Implement process, documents and governance of the digital program • The candidate will develop, unit test code based on architectural and design requirements • Work closely with internal digital teams including technology, network, marketing, sales, customer care and others to reach the best digit",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties explicitly focus on developing web applications using Java technologies and client-side web frameworks.",
+      "alternative": "",
+      "verified_quotes": [
+        "Web development using java technologies, and modern web development frameworks and libraries",
+        "Utilize client side technologies to develop web applications"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "935c28355b830a84a1a70912d4ecc8aa2edcc0ac88a7da2a05f2bc095bd1ff9c",
+      "kind": "family",
+      "company": "Paymob",
+      "title": "Payment Acquisition Executive (B2B Outdoor Sales)",
+      "source_url": "https://app.recruitera.ai/careers/paymob/b2b-outdoor-sales-payment-acquisition-executive-paymob-cairo-egypt-0900",
+      "job_url": "https://app.recruitera.ai/careers/paymob/b2b-outdoor-sales-payment-acquisition-executive-paymob-cairo-egypt-0900",
+      "job_fingerprint": "02cb5d12aa14b050e1dc4dddaa0e1123c3d2aeca0ad2c4c51ec4080235c5e32f",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-duty-signal",
+      "original_quote": "Department: Commercial Sales",
+      "original_corroboration": "Title: Payment Acquisition Executive (B2B Outdoor Sales)",
+      "source": "Title: Payment Acquisition Executive (B2B Outdoor Sales) Department: Commercial Sales Duties: About Paymob: Paymob is a leading FinTech company revolutionizing payment solutions in the MENA region. At Paymob, we believe in enabling businesses to thrive b...",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Title clearly specifies B2B Outdoor Sales and the Commercial Sales department provides strong evidence for the sales family.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Commercial Sales",
+        "Title: Payment Acquisition Executive (B2B Outdoor Sales)"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
+    },
+    {
+      "id": "cb6e9182097f425705bb208536c9d6efbeb17a32e0d55881ec6e5af754418b39",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Flying Squad Finance Specialist (German)",
+      "source_url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
+      "job_url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
+      "job_fingerprint": "c87669c142ce162fb437567e3b3651f25096265908725b3b4e47f592e0902bdb",
+      "proposed": "finance",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations",
+      "original_corroboration": "",
+      "source": "Title: Flying Squad Finance Specialist (German) Department: Duties: About Company: Choosing Capgemini means choosing a company where you will be empowered to shape your career according to your aspirations. With the support and inspiration of a global community of experts, you will be able to reimagine your future. Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities: We are seeking a Flying Squad Finance Specialist to join our growing team in Egypt. In this role, you will provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations. Y",
+      "day": "2026-12-11",
+      "review_version": "semantic-process-v2",
+      "judge_model": "gemini-3.6-flash",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Only one distinct evidence quote for finance duties is provided in the source and corroboration text; lacks a second distinct quote.",
+      "alternative": "",
+      "verified_quotes": [
+        "provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "fail",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-11"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-10",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-11",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Ericsson",
       "Capgemini Egypt",

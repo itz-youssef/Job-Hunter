@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-10",
+  "version": "2026-12-11",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -406,6 +406,24 @@
       },
       "models": [
         "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "1d9cb48d11ccebe1873ef2d20b1ac14de771d4b5444778681a1259f07aa458e3",
+      "kind": "family",
+      "company": "Capgemini Egypt",
+      "title": "Flying Squad Finance Specialist (German)",
+      "job_fingerprint": "c87669c142ce162fb437567e3b3651f25096265908725b3b4e47f592e0902bdb",
+      "family": "finance",
+      "evidence": {
+        "url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
+        "quote": "provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations",
+        "corroboration": "Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities: We are seeking a Flying Squad Finance Specialist to join our growing team in Egypt.",
+        "checked_at": "2026-12-11"
+      },
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "candidate"
     }
