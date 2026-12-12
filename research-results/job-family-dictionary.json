@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-11",
+  "version": "2026-12-12",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -424,6 +424,24 @@
       },
       "models": [
         "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "a1ccd5f4ddfc6d45512929b0ebd4b97da0798e0db2c094a8032e8976377150c8",
+      "kind": "family",
+      "company": "Breadfast",
+      "title": "Key Partner Growth Manager",
+      "job_fingerprint": "4bfdfda074818170832d9c3cd3845e3414b09471f5635bc2884323b8f233095a",
+      "family": "sales",
+      "evidence": {
+        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/102211847-key-partner-growth-manager",
+        "quote": "Manage a portfolio of high value 3P & Marketplace partners, ensuring their success, growth, and operational excellence. Develop and execute data-driven strategies to increase merchant sales, profitability, and customer satisfaction.",
+        "corroboration": "Performance Optimization & Operational Excellence Monitor and analyze partner performance metrics (sales, fulfillment rate, on-time d",
+        "checked_at": "2026-12-12"
+      },
+      "models": [
+        "gemini-4-hydrogen"
       ],
       "status": "candidate"
     }
