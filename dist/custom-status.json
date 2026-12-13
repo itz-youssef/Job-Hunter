@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-13T21:47:06.305772+00:00",
-  "scan_started_at": "2026-12-13T21:45:53.076958+00:00",
+  "checked_at": "2026-12-13T21:52:44.493045+00:00",
+  "scan_started_at": "2026-12-13T21:50:53.376232+00:00",
   "emails_accepted_by_smtp": 0,
   "pending_alerts": 0,
   "companies": [
@@ -17,7 +17,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 22,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.635411+00:00"
+      "checked_at": "2026-12-13T21:52:43.423726+00:00"
     },
     {
       "name": "Bosta",
@@ -32,7 +32,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 57,
         "Excluded: job location is not explicitly in Egypt": 6
       },
-      "checked_at": "2026-12-13T21:47:05.676864+00:00"
+      "checked_at": "2026-12-13T21:52:43.494062+00:00"
     },
     {
       "name": "Thndr",
@@ -48,7 +48,7 @@
         "Excluded: job location is not explicitly in Egypt": 10,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.679582+00:00"
+      "checked_at": "2026-12-13T21:52:43.498426+00:00"
     },
     {
       "name": "Klivvr",
@@ -62,7 +62,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 6
       },
-      "checked_at": "2026-12-13T21:47:05.680435+00:00"
+      "checked_at": "2026-12-13T21:52:43.499869+00:00"
     },
     {
       "name": "Emergence",
@@ -77,7 +77,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1,
         "Excluded: job location is not explicitly in Egypt": 3
       },
-      "checked_at": "2026-12-13T21:47:05.680745+00:00"
+      "checked_at": "2026-12-13T21:52:43.500393+00:00"
     },
     {
       "name": "Lean Technologies",
@@ -91,7 +91,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 6
       },
-      "checked_at": "2026-12-13T21:47:05.681195+00:00"
+      "checked_at": "2026-12-13T21:52:43.501141+00:00"
     },
     {
       "name": "Chatbase",
@@ -106,7 +106,7 @@
         "Excluded: job location is not explicitly in Egypt": 13,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-13T21:47:05.682492+00:00"
+      "checked_at": "2026-12-13T21:52:43.503190+00:00"
     },
     {
       "name": "Lua Global",
@@ -118,7 +118,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.683368+00:00"
+      "checked_at": "2026-12-13T21:52:43.504614+00:00"
     },
     {
       "name": "IBM",
@@ -134,7 +134,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.684358+00:00"
+      "checked_at": "2026-12-13T21:52:43.506196+00:00"
     },
     {
       "name": "Schneider Electric",
@@ -150,7 +150,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.687042+00:00"
+      "checked_at": "2026-12-13T21:52:43.510465+00:00"
     },
     {
       "name": "Ericsson",
@@ -164,7 +164,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7
       },
-      "checked_at": "2026-12-13T21:47:05.689301+00:00"
+      "checked_at": "2026-12-13T21:52:43.513902+00:00"
     },
     {
       "name": "Capgemini Egypt",
@@ -180,7 +180,7 @@
         "Excluded: ATS explicitly labels career level as senior": 9,
         "Excluded: explicit senior title": 4
       },
-      "checked_at": "2026-12-13T21:47:05.696410+00:00"
+      "checked_at": "2026-12-13T21:52:43.525426+00:00"
     },
     {
       "name": "DXC Technology",
@@ -196,22 +196,19 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.706161+00:00"
+      "checked_at": "2026-12-13T21:52:43.539581+00:00"
     },
     {
       "name": "Luxoft Egypt",
       "url": "https://career.luxoft.com/locations/egypt?utm_source=chatgpt.com",
-      "status": "monitoring",
-      "message": "11 jobs parsed from luxoft_egypt",
-      "parsed_jobs": 11,
+      "status": "access_blocked",
+      "message": "Careers website returned HTTP 403",
+      "parsed_jobs": 0,
       "matched_jobs": 0,
-      "public_jobs": 11,
-      "excluded_jobs": 11,
-      "exclusion_reasons": {
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10,
-        "Uncertain: early-career level not confirmed by source": 1
-      },
-      "checked_at": "2026-12-13T21:47:05.708451+00:00"
+      "public_jobs": 0,
+      "excluded_jobs": 0,
+      "exclusion_reasons": {},
+      "checked_at": "2026-12-13T21:52:43.542387+00:00"
     },
     {
       "name": "Nokia",
@@ -223,7 +220,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.708859+00:00"
+      "checked_at": "2026-12-13T21:52:43.542972+00:00"
     },
     {
       "name": "SAP",
@@ -237,7 +234,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-13T21:47:05.708988+00:00"
+      "checked_at": "2026-12-13T21:52:43.543177+00:00"
     },
     {
       "name": "Orange Egypt",
@@ -251,7 +248,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 11
       },
-      "checked_at": "2026-12-13T21:47:05.709441+00:00"
+      "checked_at": "2026-12-13T21:52:43.543911+00:00"
     },
     {
       "name": "e& / Etisalat",
@@ -265,7 +262,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 321
       },
-      "checked_at": "2026-12-13T21:47:05.712044+00:00"
+      "checked_at": "2026-12-13T21:52:43.548072+00:00"
     },
     {
       "name": "Telecom Egypt (WE)",
@@ -277,7 +274,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.714852+00:00"
+      "checked_at": "2026-12-13T21:52:43.552273+00:00"
     },
     {
       "name": "Paymob",
@@ -292,7 +289,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 47,
         "Excluded: job location is not explicitly in Egypt": 18
       },
-      "checked_at": "2026-12-13T21:47:05.716912+00:00"
+      "checked_at": "2026-12-13T21:52:43.555513+00:00"
     },
     {
       "name": "Breadfast",
@@ -306,7 +303,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 9
       },
-      "checked_at": "2026-12-13T21:47:05.718947+00:00"
+      "checked_at": "2026-12-13T21:52:43.558809+00:00"
     },
     {
       "name": "ITWorx",
@@ -320,7 +317,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-13T21:47:05.719244+00:00"
+      "checked_at": "2026-12-13T21:52:43.559279+00:00"
     },
     {
       "name": "Sumerge",
@@ -335,7 +332,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 15,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.721214+00:00"
+      "checked_at": "2026-12-13T21:52:43.562438+00:00"
     },
     {
       "name": "Luciq (formerly Instabug)",
@@ -350,7 +347,7 @@
         "Excluded: job location is not explicitly in Egypt": 2,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-13T21:47:05.723135+00:00"
+      "checked_at": "2026-12-13T21:52:43.565552+00:00"
     },
     {
       "name": "Breadfast Technology",
@@ -362,7 +359,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.723211+00:00"
+      "checked_at": "2026-12-13T21:52:43.565678+00:00"
     },
     {
       "name": "Link Development",
@@ -378,7 +375,7 @@
         "Excluded: explicit senior title": 1,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-13T21:47:05.723752+00:00"
+      "checked_at": "2026-12-13T21:52:43.566580+00:00"
     },
     {
       "name": "Fawry",
@@ -392,7 +389,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 12
       },
-      "checked_at": "2026-12-13T21:47:05.724723+00:00"
+      "checked_at": "2026-12-13T21:52:43.568184+00:00"
     },
     {
       "name": "Siemens",
@@ -408,7 +405,7 @@
         "Excluded: explicit senior title": 2,
         "Uncertain: early-career level not confirmed by source": 3
       },
-      "checked_at": "2026-12-13T21:47:05.727384+00:00"
+      "checked_at": "2026-12-13T21:52:43.572245+00:00"
     },
     {
       "name": "Deloitte",
@@ -423,7 +420,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 37,
         "Excluded: explicit senior title": 5
       },
-      "checked_at": "2026-12-13T21:47:05.731558+00:00"
+      "checked_at": "2026-12-13T21:52:43.578575+00:00"
     },
     {
       "name": "BlackStone eIT",
@@ -439,7 +436,7 @@
         "Excluded: ATS explicitly labels career level as senior": 1,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.734407+00:00"
+      "checked_at": "2026-12-13T21:52:43.582855+00:00"
     },
     {
       "name": "Lamdax",
@@ -454,7 +451,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.742225+00:00"
+      "checked_at": "2026-12-13T21:52:43.595882+00:00"
     },
     {
       "name": "Yassir",
@@ -471,7 +468,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 19
       },
-      "checked_at": "2026-12-13T21:47:05.754652+00:00"
+      "checked_at": "2026-12-13T21:52:43.616694+00:00"
     },
     {
       "name": "Integrant",
@@ -486,7 +483,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 19,
         "Excluded: explicit senior title": 7
       },
-      "checked_at": "2026-12-13T21:47:05.760435+00:00"
+      "checked_at": "2026-12-13T21:52:43.626096+00:00"
     },
     {
       "name": "inDrive",
@@ -501,7 +498,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.761241+00:00"
+      "checked_at": "2026-12-13T21:52:43.627373+00:00"
     },
     {
       "name": "robusta / RTG",
@@ -517,7 +514,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.763441+00:00"
+      "checked_at": "2026-12-13T21:52:43.630672+00:00"
     },
     {
       "name": "Incorta",
@@ -531,7 +528,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 2
       },
-      "checked_at": "2026-12-13T21:47:05.765455+00:00"
+      "checked_at": "2026-12-13T21:52:43.633647+00:00"
     },
     {
       "name": "SOUM",
@@ -547,7 +544,7 @@
         "Excluded: job location is not explicitly in Egypt": 25,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-13T21:47:05.767022+00:00"
+      "checked_at": "2026-12-13T21:52:43.636194+00:00"
     },
     {
       "name": "econstruct",
@@ -562,7 +559,7 @@
         "Excluded: job location is not explicitly in Egypt": 8,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-13T21:47:05.770186+00:00"
+      "checked_at": "2026-12-13T21:52:43.641479+00:00"
     },
     {
       "name": "PetroApp",
@@ -577,7 +574,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 22,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.772561+00:00"
+      "checked_at": "2026-12-13T21:52:43.645373+00:00"
     },
     {
       "name": "SSC HR Solutions",
@@ -595,7 +592,7 @@
         "Excluded: explicit minimum experience exceeds 2 years": 1,
         "Excluded: explicit senior title": 12
       },
-      "checked_at": "2026-12-13T21:47:05.779547+00:00"
+      "checked_at": "2026-12-13T21:52:43.656391+00:00"
     },
     {
       "name": "Mondia Group",
@@ -609,7 +606,7 @@
       "exclusion_reasons": {
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-13T21:47:05.786610+00:00"
+      "checked_at": "2026-12-13T21:52:43.668818+00:00"
     },
     {
       "name": "mylo by B.TECH",
@@ -624,7 +621,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 8,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.787167+00:00"
+      "checked_at": "2026-12-13T21:52:43.669701+00:00"
     },
     {
       "name": "Infomineo",
@@ -639,7 +636,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 2,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.787521+00:00"
+      "checked_at": "2026-12-13T21:52:43.670276+00:00"
     },
     {
       "name": "ArpuPlus",
@@ -654,7 +651,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.787961+00:00"
+      "checked_at": "2026-12-13T21:52:43.670943+00:00"
     },
     {
       "name": "Madar",
@@ -666,7 +663,7 @@
       "public_jobs": 1,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.792013+00:00"
+      "checked_at": "2026-12-13T21:52:43.677793+00:00"
     },
     {
       "name": "EY Egypt",
@@ -681,7 +678,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 14,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.796473+00:00"
+      "checked_at": "2026-12-13T21:52:43.685244+00:00"
     },
     {
       "name": "PwC Egypt",
@@ -693,7 +690,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.797142+00:00"
+      "checked_at": "2026-12-13T21:52:43.686183+00:00"
     },
     {
       "name": "Blink22",
@@ -707,7 +704,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 16
       },
-      "checked_at": "2026-12-13T21:47:05.797993+00:00"
+      "checked_at": "2026-12-13T21:52:43.687001+00:00"
     },
     {
       "name": "Amazon Egypt",
@@ -722,7 +719,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 82,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-13T21:47:05.806224+00:00"
+      "checked_at": "2026-12-13T21:52:43.700816+00:00"
     },
     {
       "name": "AWS Egypt",
@@ -734,7 +731,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.814172+00:00"
+      "checked_at": "2026-12-13T21:52:43.713804+00:00"
     },
     {
       "name": "Talabat Egypt",
@@ -749,7 +746,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 39,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-13T21:47:05.815245+00:00"
+      "checked_at": "2026-12-13T21:52:43.715475+00:00"
     },
     {
       "name": "Uber Egypt",
@@ -763,7 +760,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 2
       },
-      "checked_at": "2026-12-13T21:47:05.816234+00:00"
+      "checked_at": "2026-12-13T21:52:43.717012+00:00"
     },
     {
       "name": "Teleperformance Egypt",
@@ -777,7 +774,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-13T21:47:05.816375+00:00"
+      "checked_at": "2026-12-13T21:52:43.717231+00:00"
     },
     {
       "name": "Finaira",
@@ -789,7 +786,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.816449+00:00"
+      "checked_at": "2026-12-13T21:52:43.717349+00:00"
     },
     {
       "name": "CIB Egypt",
@@ -803,7 +800,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 48
       },
-      "checked_at": "2026-12-13T21:47:05.818633+00:00"
+      "checked_at": "2026-12-13T21:52:43.720168+00:00"
     },
     {
       "name": "Konecta Egypt",
@@ -815,7 +812,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-13T21:47:05.820011+00:00"
+      "checked_at": "2026-12-13T21:52:43.722200+00:00"
     },
     {
       "name": "ADCB Egypt",
@@ -829,7 +826,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7
       },
-      "checked_at": "2026-12-13T21:47:05.820540+00:00"
+      "checked_at": "2026-12-13T21:52:43.722878+00:00"
     },
     {
       "name": "Fab Minds Egypt",
@@ -843,7 +840,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-13T21:47:05.820780+00:00"
+      "checked_at": "2026-12-13T21:52:43.723248+00:00"
     }
   ]
 }
