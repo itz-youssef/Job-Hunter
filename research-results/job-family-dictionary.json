@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-13",
+  "version": "2026-12-14",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -461,6 +461,24 @@
       },
       "models": [
         "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "2f2ce767f2c2ce30d480f244f20936de5c1f9d93bd5baf1762c7fbc437dab05a",
+      "kind": "family",
+      "company": "Integrant",
+      "title": "B2B Marketing Lead",
+      "job_fingerprint": "6c70ff5773f76b183dfa384d28e194f09c0247868c64db1b320dc35ddda0480b",
+      "family": "marketing",
+      "evidence": {
+        "url": "https://apply.workable.com/j/0826CF8777",
+        "quote": "Department: Marketing",
+        "corroboration": "Official department: Marketing",
+        "checked_at": "2026-12-14"
+      },
+      "models": [
+        "gemini-4-hydrogen"
       ],
       "status": "candidate"
     }
