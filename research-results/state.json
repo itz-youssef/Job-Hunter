@@ -519,76 +519,97 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 140,
-    "day": "2026-12-14",
-    "model": 24,
+    "search": 150,
+    "day": "2026-12-15",
+    "model": 21,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
-        "day_count": 8,
-        "provider_count": 8,
-        "last_at": 1797236354682
-      },
-      "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
-        "day_count": 10,
-        "provider_count": 10,
-        "last_at": 1797236559194
-      },
-      "gemini-3.5-flash-lite": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
-        "day_count": 15,
-        "provider_count": 15,
-        "last_at": 1797236470376
-      },
-      "gemini-3.8-flash": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1797236444685
+        "last_at": 1797322585716
       },
-      "gemini-3.6-flash": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1797236521346
+      "nvidia/nemotron-3-ultra-550b-a55b:free": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
+        "day_count": 10,
+        "provider_count": 10,
+        "last_at": 1797323059061
       },
-      "openai/gpt-oss-120b": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1796890770764
+      "gemini-3.5-flash-lite": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
+        "day_count": 13,
+        "provider_count": 13,
+        "last_at": 1797322867713
       },
-      "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-14",
-        "provider_day": "2026-12-14",
+      "gemini-3.8-flash": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
         "day_count": 2,
         "provider_count": 2,
+        "last_at": 1797322611852
+      },
+      "gemini-3.6-flash": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
+        "day_count": 3,
+        "provider_count": 3,
+        "last_at": 1797322707294
+      },
+      "openai/gpt-oss-120b": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
+        "day_count": 5,
+        "provider_count": 5,
+        "last_at": 1797323057368
+      },
+      "@cf/zai-org/glm-4.7-flash": {
+        "day": "2026-12-15",
+        "provider_day": "2026-12-15",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1797236588181
       }
     },
-    "preprocess": 15,
+    "preprocess": 13,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
-    "groq_token_reservations": [],
-    "groq_provider_reset_at": "2026-12-10T08:20:59.021Z",
-    "groq_provider_reset_observed_at": "2026-12-10T08:19:32.621Z",
-    "groq_provider_tpm_reset_at": "2026-12-10T08:19:45.513Z",
-    "groq_provider_tpm_observed_at": "2026-12-10T08:19:32.621Z"
+    "groq_token_reservations": [
+      {
+        "at": 1797322797299,
+        "tokens": 820
+      },
+      {
+        "at": 1797322862310,
+        "tokens": 998
+      },
+      {
+        "at": 1797322927323,
+        "tokens": 674
+      },
+      {
+        "at": 1797322992356,
+        "tokens": 2053
+      },
+      {
+        "at": 1797323057368,
+        "tokens": 8850
+      }
+    ],
+    "groq_provider_reset_at": "2026-12-15T09:36:19.056Z",
+    "groq_provider_reset_observed_at": "2026-12-15T08:24:19.056Z",
+    "groq_provider_tpm_reset_at": "2026-12-15T08:24:28.543Z",
+    "groq_provider_tpm_observed_at": "2026-12-15T08:24:19.056Z"
   },
-  "cursor": 30,
-  "last_attempt": "2026-12-14",
-  "last_completed": "2026-12-14",
+  "cursor": 40,
+  "last_attempt": "2026-12-15",
+  "last_completed": "2026-12-15",
   "history": [
     {
       "day": "2026-11-25",
@@ -814,24 +835,18 @@
       "validated": 1,
       "changed_family": 9,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-15",
+      "run_type": "daily",
+      "status": "completed",
+      "model_requests": 21,
+      "validated": 0,
+      "changed_family": 9,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-14",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Lamdax",
-      "Yassir",
-      "Integrant",
-      "inDrive",
-      "robusta / RTG",
-      "Incorta",
-      "SOUM",
-      "econstruct",
-      "PetroApp",
-      "SSC HR Solutions"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -6157,11 +6172,238 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "1e268334cbac7e462bff4c159c0f6485d4ab04481595bc7dfcd39c277578d015",
+      "kind": "family",
+      "company": "PetroApp",
+      "title": "Customer Support Specialist",
+      "source_url": "https://apply.workable.com/j/AA9D3618D3",
+      "job_url": "https://apply.workable.com/j/AA9D3618D3",
+      "job_fingerprint": "f0a554eb5b5e59437512b0410a667a4fbb5fae6c66d9af66e01aa8b3076373c0",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Respond to customer inquiries through phone calls, emails, and other communication channels. Provide accurate information and assist customers with their questions and concerns. Handle customer complaints professionally and work toward effective solutions.",
+      "original_corroboration": "Follow up on customer issues to ensure timely resolution and satisfaction. Coordinate with internal departments to address customer needs and resolve escalated cases. Maintain accurate records of customer interactions and fee",
+      "source": "Title: Customer Support Specialist Department: Human Resources Duties: nding across 4 countries: Saudi Arabia, Egypt, Thailand, and Nigeria, with a growing international team building technology solutions for the energy, transportation, and fleet management sectors. Key Responsibilities: Respond to customer inquiries through phone calls, emails, and other communication channels. Provide accurate information and assist customers with their questions and concerns. Handle customer complaints professionally and work toward effective solutions. Follow up on customer issues to ensure timely resolution and satisfaction. Coordinate with internal departments to address customer needs and resolve escalated cases. Maintain accurate records of customer interactions and fee",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties include responding to inquiries and handling complaints, clearly primary support work; fits customer_success; two distinct duties provided; no stronger category than support.",
+      "alternative": "",
+      "verified_quotes": [
+        "Respond to customer inquiries through phone calls, emails, and other communication channels. Provide accurate information and assist customers with their questions and concerns. Handle customer complaints professionally and work toward effective solutions.",
+        "Follow up on customer issues to ensure timely resolution and satisfaction. Coordinate with internal departments to address customer needs and resolve escalated cases."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-15"
+    },
+    {
+      "id": "5ad2db5c1a0e263232cf68a7847f703547526ed4d3d9254834b655abdcd52269",
+      "kind": "family",
+      "company": "PetroApp",
+      "title": "Account Management Specialist",
+      "source_url": "https://apply.workable.com/j/5F8A48E517",
+      "job_url": "https://apply.workable.com/j/5F8A48E517",
+      "job_fingerprint": "5fe4be2b014e7b89f49259eec052379c1c59712935c7c10f5c4745a1034dbcf1",
+      "proposed": "sales",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Manage and maintain strong relationships with existing clients. Act as the main point of contact and ensure a positive customer experience. Understand client needs and recommend suitable PetroApp products and services. Identify and maximize upselling and cross-selling opportunities . Achieve monthly account management and sales targets.",
+      "original_corroboration": "Follow up on client requests, issues, and escalations to ensure timely resolution. Coordinate with internal teams to address client requirements. Monitor account",
+      "source": "Title: Account Management Specialist Department: Human Resources Duties: s 4 countries: Saudi Arabia, Egypt, Thailand, and Nigeria, with a growing international team building technology solutions for the energy, transportation, and fleet management sectors. What You’ll Do Manage and maintain strong relationships with existing clients. Act as the main point of contact and ensure a positive customer experience. Understand client needs and recommend suitable PetroApp products and services. Identify and maximize upselling and cross-selling opportunities . Achieve monthly account management and sales targets. Follow up on client requests, issues, and escalations to ensure timely resolution. Coordinate with internal teams to address client requirements. Monitor account",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Roles involve managing client relationships and upselling, primary sales work; aligns with sales family; provides multiple duties; no clearer alternative category.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-15"
+    },
+    {
+      "id": "6eb05af3d0f3358589f7e2a88c95dc939157e5f0803c263a235368e122f30def",
+      "kind": "family",
+      "company": "SOUM",
+      "title": "CX Escalation Specialist",
+      "source_url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+      "job_url": "https://jobs.lever.co/soum/80134549-dcd6-4878-b96f-bc0414ce2862",
+      "job_fingerprint": "4584ba9e410c445328048d4429d34eede1c8e79224c02f441cf5566f2d71eb9c",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Department: Operations",
+      "original_corroboration": "Own customer support tickets from creation through resolution, ensuring timely, accurate, and professional handling of every case.",
+      "source": "Title: CX Escalation Specialist Department: Operations Duties: n both our team and product offerings. In recognition of our impact and growth, we are proud to have been named one of the Top 10 LinkedIn Startups in Saudi Arabia for 2024. Job Overview Own customer support tickets from creation through resolution, ensuring timely, accurate, and professional handling of every case. Deliver high-quality support by resolving customer issues efficiently, maintaining clear communication throughout the process, documenting interactions accurately, and collaborating with internal teams when escalation is required to provide the best possible customer experience. Role & Responsibilities:: Pick up unassigned tickets from the queue within the assignment SLA and take",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Owns and resolves support tickets, primary customer support work; matches customer_success; includes multiple duties; operations not a stronger fit than support.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-15"
+    },
+    {
+      "id": "82e9a150ae0e90d0f7047518f7edeb6af285f01eb22cc17c0fcd53292868a593",
+      "kind": "family",
+      "company": "SSC HR Solutions",
+      "title": "Senior Kubernetes Engineer",
+      "source_url": "https://apply.workable.com/j/C7091ADCF0",
+      "job_url": "https://apply.workable.com/j/C7091ADCF0",
+      "job_fingerprint": "3c5c6bbb48d1603f21a20091ee7680f765d4693e888d39b8f5775c6091b2ac78",
+      "proposed": "devops",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Design and manage CNI networking, CSI integrations, persistent storage, ingress, and load balancing. Manage etcd operations, including backup, recovery, health monitoring, and disaster recovery procedures.",
+      "original_corroboration": "Build and maintain deployment workflows using Helm and GitOps tools such as ArgoCD or Flux. Use Terraform to automate infrastructure and Kubernetes platform provisioning where appropriate.",
+      "source": "Title: Senior Kubernetes Engineer Department: Engineering Duties: ernetes platform architecture from cluster design through deployment and ongoing operations. Define reference Kubernetes deployments that can be installed and operated by client infrastructure teams. Design and manage CNI networking, CSI integrations, persistent storage, ingress, and load balancing. Manage etcd operations, including backup, recovery, health monitoring, and disaster recovery procedures. Build and maintain deployment workflows using Helm and GitOps tools such as ArgoCD or Flux. Use Terraform to automate infrastructure and Kubernetes platform provisioning where appropriate. Design and implement air-gapped and restricted-network Kubernetes deployments. Manage container image mir",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "provider-http-400",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "b96c99533d338bb15506640b961c5e4980f9148ebfba537f9a2b09146aa15325",
+      "kind": "family",
+      "company": "Lamdax",
+      "title": "Sr QC Engineer",
+      "source_url": "https://apply.workable.com/j/C307369347",
+      "job_url": "https://apply.workable.com/j/C307369347",
+      "job_fingerprint": "704854474dfbb8388037be5f9afa532658deddf7e4bd6fba3ef9b780ad7bf0b4",
+      "proposed": "qa",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality. Conduct manual and automated testing for web, mobile, and backend applications.",
+      "original_corroboration": "Identify, record, and track defects, working closely with development teams to resolve issues. Implement and enhance testing frameworks and tools to improve test coverage and efficiency.",
+      "source": "Title: Sr QC Engineer Department: Technology Duties: vent, and resolve defects. This role requires a detail-oriented professional dedicated to maintaining high standards and improving processes to deliver exceptional software products. Responsibilities Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality. Conduct manual and automated testing for web, mobile, and backend applications. Identify, record, and track defects, working closely with development teams to resolve issues. Implement and enhance testing frameworks and tools to improve test coverage and efficiency. Collaborate with cross-functional teams to understand requirements and define quality standards. Analyze test",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "provider-http-400",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "d78307bdf807e4d4e48b38d3c5d08dd901434d529d93f645f1df7bd2276b6c88",
+      "kind": "family",
+      "company": "SOUM",
+      "title": "Junior Merchandising Specialist",
+      "source_url": "https://jobs.lever.co/soum/6f0dcfc9-dd7b-4039-b7f0-24fa67204a60",
+      "job_url": "https://jobs.lever.co/soum/6f0dcfc9-dd7b-4039-b7f0-24fa67204a60",
+      "job_fingerprint": "a9371e75225e080e0c48dcda862c02dc7259a0989a1eff8fe0bbbe6da72187cb",
+      "proposed": "marketing",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Department: Commercial",
+      "original_corroboration": "Plan and run the homepage, category pages, collections and banners on app and web, managed weekly around demand, stock and campaigns.",
+      "source": "Title: Junior Merchandising Specialist Department: Commercial Duties: he work is about 70% execution and 30% strategy, so we want a junior go-getter who ships fast, likes running many small launches at once, and combines commercial judgment with strong data skills. Key Responsibilities:: Merchandising and homepage Plan and run the homepage, category pages, collections and banners on app and web, managed weekly around demand, stock and campaigns. Campaign planning and execution Plan and run campaigns end to end (calendar moments, themed campaigns, vouchers and offers): SKU selection, discount strategy and margin protection. Coordinate with Design and Marketing on creatives, banners, push and in-app notifications, and stories for each campaign. Track each campai",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "provider-http-400",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "397cab47be6ce01dd23524061fc1b7216bbade44be53f17d8da08be849db90c9",
+      "kind": "career",
+      "company": "Yassir",
+      "title": "Graphiste",
+      "source_url": "https://jobs.lever.co/Yassir/c52e4858-355b-470f-93d2-346dbe011351",
+      "job_url": "https://jobs.lever.co/Yassir/c52e4858-355b-470f-93d2-346dbe011351",
+      "job_fingerprint": "34d515658eea228210004892a201cb296f371596fa4c29063bbd2afeacc9f3b5",
+      "proposed": "mid",
+      "origin_model": "gemini-3.8-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "En tant que graphiste confirmé, tu interviens au cœur de la production créative. Tu traduis des intentions en visuels impactants",
+      "original_corroboration": "",
+      "source": "En tant que graphiste confirmé, tu interviens au cœur de la production créative. Tu traduis des intentions en visuels impactants, cohérents et exigeants, tout en contribuant activement à élever le niveau créatif global. Missions et tâches : Concevoir et décliner des supports visuels (digitaux et print) Interpréter des briefs créatifs et les transformer en propositions pertinentes Garantir la qualité d’exécution et la cohérence graphique sur l’ensemble des livrables Collaborer étroitement avec les équipes créatives (DA, copywriters, marketing…) Proposer des pistes créatives et challenger les demandes si nécessaire Gérer plusieurs projets en parallèle en respectant les délai Profil recherché : Minimum 4 ans d’expérience en tant que graphiste Sens aigu du détail et exigence élevée sur les finitions Œil artistique développé et bonne culture visuelle Sensibilité forte aux tendances actuelles",
+      "day": "2026-12-15",
+      "review_version": "semantic-process-v2",
+      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Primary duties are graphic design production (visuals, print/digital, brand consistency) matching graphic family; 'confirmé' + 4 years experience explicitly supports mid level.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-15"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-14",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-15",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Lamdax",
       "Yassir",
