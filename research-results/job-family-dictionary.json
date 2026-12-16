@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-15",
+  "version": "2026-12-16",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -476,6 +476,42 @@
         "quote": "Department: Marketing",
         "corroboration": "Official department: Marketing",
         "checked_at": "2026-12-14"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "7052e5e052efc66f9ca6b0d5e7df5f24870519708dfc4692e04c0079ee6f779f",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "CX Operations Senior Specialist",
+      "job_fingerprint": "141d32535d9dbf8fe8b2c3fb4858059a8024419b4a0a3bae6e658aee677c5324",
+      "family": "operations",
+      "evidence": {
+        "url": "https://apply.workable.com/j/6742E6B779",
+        "quote": "Department: Operations",
+        "corroboration": "Official department: Operations",
+        "checked_at": "2026-12-16"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "f2796ac169580a172588677b96dcd0cbed3c3e16347b940f65becfefa4fea8d8",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "Senior Auditor Financial and Operational",
+      "job_fingerprint": "ea20036bf991206246c1392408d77158bc1a859989b4897cc5f8076d60407009",
+      "family": "finance",
+      "evidence": {
+        "url": "https://apply.workable.com/j/A2EC58B499",
+        "quote": "Department: Finance",
+        "corroboration": "Official department: Finance",
+        "checked_at": "2026-12-16"
       },
       "models": [
         "gemini-4-hydrogen"
