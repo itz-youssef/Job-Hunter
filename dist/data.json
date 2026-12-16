@@ -1,6 +1,6 @@
 {
   "mode": "snapshot",
-  "generated_at": "2026-12-16T08:41:54.996803+00:00",
+  "generated_at": "2026-12-16T08:47:01.811356+00:00",
   "sources": [
     {
       "id": 2,
@@ -8605,41 +8605,6 @@
       "careers_url": "https://jobs.ashbyhq.com/thndr?"
     },
     {
-      "id": "custom-c6f57bd25f8a676ca1f863b2",
-      "company": "Thndr",
-      "title": "Senior AI Engineer",
-      "location": "Cairo Office",
-      "url": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
-      "description": "ABOUT THE ROLE Alpha isn’t a chatbot sitting on top of a product. It’s an agent that reads a customer’s account, reasons about their plan, and prepares real orders for them to confirm. The model is the easy part. The hard part is everything around it: the tools it calls, the context it sees, how a request gets routed, the guardrails that keep it away from anything that must be exact, and the deterministic systems underneath that place orders, move money and consume events. You’ll own parts of that system end to end, from spec to production. When something goes wrong in a conversation, you’ll be the one who opens the traces and finds where the run went wrong. You’ll decide whether the fix belongs in a tool, a prompt, the routing, the backend or the model, and prove it with an eval. Then you’ll explain it so product, design and other squads can act on it. Much of the work crosses squads. Alpha integrates with Thndr’s order, funding, savings and market-data services, so you’ll write proposals other teams adopt as well as code. We also work with served models beyond Alpha, so some of the work goes below the API: choosing, evaluating, fine-tuning and serving models for other Thndr products. We work through coding agents every day. We expect you to be very good at running your own and at helping others fix their workflows. This is an R&D role, and we hire for breadth on purpose. Most of your time goes to Alpha, but the same person who fixes a routing failure on Monday might be benchmarking an open model, prototyping an agent for another squad, or testing whether a new technique is worth adopting by Friday. We expect you to pick up unfamiliar problems quickly, take them from research to something running in production, and know when an experiment should stop. WHAT YOU'LL DO • Own parts of Alpha end to end. Take a module, such as a tool family, the evaluation pipeline or an integration, and be accountable for how it behaves, its quality in production, and its long-term health. Don’t just follow the design we have: change it when it’s wrong. • Design the harness. Tool contracts that read as the model’s instructions, context the model can use, routing between capabilities, and guardrails that move must-have rules out of prompt text and into code. Start from the behaviour a customer needs and work back to the component. • Build observability and evaluation that people trust. Read traces before building dashboards. Categorise real failures and fix the most upstream one first. Build evals that check the resulting state, not just the final message. Validate LLM judges against human labels. Know the noise floor before calling something a win or a regression. • Run Alpha like a production service. Own latency, reliability and cost for your area: time to first token, end-to-end turn latency, streaming, provider rate limits and fallbacks, and cost per conversation. Set the budgets, monitor them, and get paged when they break. • Engineer the deterministic parts properly. Retrieval, event consumers that drive automated execution, planning and allocation logic, and integrations with money-moving services, with idempotency, retries and reconciliation. Keep the LLM away from anything that has to be exact. • Work below the API when it pays off. Evaluate, fine-tune and serve transformer models for Alpha and other Thndr products. Run the model lifecycle like software: versioned data and evals, reproducible training, safe rollout and rollback. • Turn questions into decisions. Take a vague “is this working?” and answer it with data: SQL over production traces, experiment design, and choosing between prompting, routing, fine-tuning or a different model. Then communicate the answer so non-specialists act on it. • Lead cross-squad proposals. Write designs that other squads adopt for integrating Alpha with their systems, and take them from proposal to shipped. • Raise the team’s bar. Review other engineers’ designs and evals, and help teammates improve how they work with coding agents: instructions, verification, review discipline. • Take R&D beyond Alpha. Prototype and evaluate AI solutions for other Thndr products and squads, research new models and techniques, and turn the ones that earn it into production systems. Write up what you learned whether the experiment worked or not. WHAT YOU’LL NEED • Strong software engineering in production. You’ve built and run backend systems, ideally in Python with FastAPI, PostgreSQL and queues, and you understand how they behave under failure: slow dependencies, retries, duplicate events, deploys mid-flight. • You’ve shipped an LLM agent or tool-calling system to real users, and you can explain the design choices: what went into the context, how tools were described, how you handled routing and failure, and what you’d change. • You’ve owned the operations of an LLM-backed service: latency budgets including time to first token, streaming, timeouts and fallbacks, cost, and incidents. • Measurement discipline. You’ve built evals from real traces, you know why one green run proves little, and you’ve caught a metric that looked good while the product was wrong. • Hands-on with transformers and MLOps. You’ve fine-tuned and evaluated transformer models (SFT or LoRA) and taken a model from training to serving, with versioning and monitoring. • Data fluency. You’re comfortable in SQL and Python analysis, and you can design an experiment and defend its conclusion. • Ownership across the full stack. You own outcomes, not tickets: production incidents, monitoring, and the follow-up fix. You push back on the brief when it’s wrong. • Agentic coding fluency. You work through coding agents daily, verify what they produce, and can explain how you structure that work. • Clear written communication. Your design docs and findings get read and acted on by people outside engineering. • Breadth and speed of learning. You’ve worked across more than one kind of problem, such as agents, retrieval, models, data or backend, and you can get productive in an unfamiliar area fast. You’re comfortable deciding what to explore and when to stop.",
-      "published_at": "2026-11-11T19:39:16.409+00:00",
-      "employment": "FullTime",
-      "source": "Custom Careers",
-      "source_facets": {
-        "provider": "ashby",
-        "team": "Research and Development",
-        "department": "Tech",
-        "employment_type": "FullTime",
-        "location": "Cairo Office"
-      },
-      "department": "Tech",
-      "requirements": "",
-      "source_detail_status": "ashby-public-posting",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: explicit senior title"
-      ],
-      "match_reasons": [
-        "Excluded: explicit senior title"
-      ],
-      "discovered_at": "2026-11-14T11:46:34.510997+00:00",
-      "apply_url": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
-      "link": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
-      "careers_url": "https://jobs.ashbyhq.com/thndr?"
-    },
-    {
       "id": "custom-61eee47147c716f50a638c2d",
       "company": "Thndr",
       "title": "Senior DevOps/Infrastructure Engineer",
@@ -10038,33 +10003,6 @@
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
-      "id": "custom-ibm-147980",
-      "company": "IBM",
-      "title": "Package Consultant-SAP HANA FIN FI",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
-      "description": "A career in IBM Consulting is rooted by long-term relationships and close collaboration with clients across the globe. You'll work with visionaries across multiple industries to improve the hybrid cloud and AI journey for the most innovative and...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Consulting",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-10T19:05:49.794791+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
       "id": "custom-ibm-145347",
       "company": "IBM",
       "title": "Senior SAP EWM Consultant",
@@ -10089,6 +10027,33 @@
       "discovered_at": "2026-11-22T22:11:33.594268+00:00",
       "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145347",
       "link": "https://careers.ibm.com/careers/JobDetail?jobId=145347",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-147980",
+      "company": "IBM",
+      "title": "Package Consultant-SAP HANA FIN FI",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
+      "description": "A career in IBM Consulting is rooted by long-term relationships and close collaboration with clients across the globe. You'll work with visionaries across multiple industries to improve the hybrid cloud and AI journey for the most innovative and...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Consulting",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-10T19:05:49.794791+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10146,6 +10111,60 @@
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
+      "id": "custom-ibm-145345",
+      "company": "IBM",
+      "title": "SAP Ariba CIG Integration Consultant",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Consulting",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-22T22:11:33.594694+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-145344",
+      "company": "IBM",
+      "title": "Senior SAP Ariba Supplier Management Consultant",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Consulting",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-22T22:11:33.594660+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
       "id": "custom-ibm-139922",
       "company": "IBM",
       "title": "Senior MERN Cloud Full Stack Developer - Openshift",
@@ -10197,33 +10216,6 @@
       "discovered_at": "2026-11-22T22:11:33.594487+00:00",
       "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145352",
       "link": "https://careers.ibm.com/careers/JobDetail?jobId=145352",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-145350",
-      "company": "IBM",
-      "title": "Package Consultant - SuccessFactors Recruiting",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Consulting",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-22T22:11:33.594590+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10281,11 +10273,11 @@
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
-      "id": "custom-ibm-145345",
+      "id": "custom-ibm-145350",
       "company": "IBM",
-      "title": "SAP Ariba CIG Integration Consultant",
+      "title": "Package Consultant - SuccessFactors Recruiting",
       "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
       "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
       "published_at": "",
       "employment": "",
@@ -10302,63 +10294,9 @@
       "match_reasons": [
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
       ],
-      "discovered_at": "2026-11-22T22:11:33.594694+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145345",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-145344",
-      "company": "IBM",
-      "title": "Senior SAP Ariba Supplier Management Consultant",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Consulting",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-22T22:11:33.594660+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-140863",
-      "company": "IBM",
-      "title": "Data Engineer-Data Integration",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Data & Analytics",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-14T11:46:34.513869+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
+      "discovered_at": "2026-11-22T22:11:33.594590+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145350",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10386,6 +10324,33 @@
       "discovered_at": "2026-12-03T14:50:07.972249+00:00",
       "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
       "link": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-140863",
+      "company": "IBM",
+      "title": "Data Engineer-Data Integration",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Data & Analytics",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-14T11:46:34.513869+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=140863",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -12777,33 +12742,6 @@
       "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
     },
     {
-      "id": "custom-3a689f74a0278f8810925b17",
-      "company": "Capgemini Egypt",
-      "title": "SAP PP Consultant",
-      "location": "Cairo, Egypt",
-      "url": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
-      "description": "Choosing Capgemini Choosing Capgemini means choosing a company where you will be empowered to shape your career according to your aspirations. With the support and inspiration of a global community of experts, you will be able to reimagine your future. Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities We are seeking an SAP PP Consultant to join our growing SAP team in Egypt. In this role, you will participate in SAP implementation, enhancement, rollout, and support projects, helping clients optimize their production planning and manufacturing processes. You will collaborate with business stakeholders, functional teams, and technical consultants to deliver high-quality SAP solutions. As an SAP PP Consultant, your main responsibilities will include:Analyze business requirements and translate them into SAP PP solutions.Configure and customize SAP Production Planning (PP) modules based on client needs.Participate in end-to-end SAP implementation and transformation projects.Conduct workshops, requirement gathering sessions, and solution design discussions with clients.Prepare functional specifications and collaborate with technical teams for developments and integrations.Support system testing activities, including unit testing, integration testing, and user acceptance testing (UAT).Identify process improvement opportunities and recommend SAP best practices.Provide post-go-live support and resolve production issues.Collaborate with cross-functional teams, including MM, SD, QM, PM, and APO/PPDS consultants.Create and maintain project documentation and knowledge-transfer materials.Your ProfileBachelor's degree in Engineering, Computer Science, Information Systems, Business, or a related field.2 to 8 years of experience in SAP Production Planning (PP).Strong knowledge of manufacturing and production planning processes. Experience participating in end-to-end SAP implementation project.Knowledge of SAP S/4HANA is highly preferred.Experience with SAP PP-DS is a strong advantage.Strong problem-solving, communication, and stakeholder management skills.Fluent or very good command of English.Why Join Us?SAP Community: Join a global network of SAP professionals delivering large-scale transformation programs across industries including Manufacturing, Consumer Products, Energy, Life Sciences, and Retail.Strategic SAP Partnership: Work with one of SAP's leading global partners and contribute to innovative business transformation initiatives.Innovation at the Core: Participate in S/4HANA transformation programs and explore the latest technologies, including SAP BTP, AI, Automation, and Intelligent Manufacturing solutions.Structured Learning & Growth: Access continuous learning opportunities, industry-recognized SAP certifications, mentorship programs, and leadership development initiatives.Collaborative Environment: Work alongside experienced SAP architects, consultants, developers, and project managers in a highly collaborative and knowledge-sharing culture. Our Commitments and PrioritiesAt Capgemini, we foster an inclusive culture within a diverse and multicultural environment. By joining us, you become part of a team that values diversity, develops talent, supports social impact initiatives, and actively contributes to reducing environmental impact across our operations and client engagements.Capgemini is a global business and technology transformation partner, helping organizations accelerate their transition to a digital and sustainable future. With a strong heritage and a global presence across more than 50 countries, Capgemini delivers end-to-end services and solutions leveraging strengths in cloud, data, artificial intelligence, software, digital engineering, and platforms.",
-      "published_at": "",
-      "employment": "Permanent",
-      "source": "Custom Careers",
-      "seniority": "Experienced Professionals",
-      "department": "",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-14T11:46:34.521578+00:00",
-      "apply_url": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
-      "link": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
-      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
-    },
-    {
       "id": "custom-8cebbb3d9fae7b79bc38ec3c",
       "company": "Capgemini Egypt",
       "title": "Technical Associate - German Speaker",
@@ -12828,6 +12766,33 @@
       "discovered_at": "2026-11-17T09:56:42.822406+00:00",
       "apply_url": "https://careers.capgemini.com/job/Cairo-Technical-Associate-German-Speaker/1441839433/",
       "link": "https://careers.capgemini.com/job/Cairo-Technical-Associate-German-Speaker/1441839433/",
+      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
+    },
+    {
+      "id": "custom-3a689f74a0278f8810925b17",
+      "company": "Capgemini Egypt",
+      "title": "SAP PP Consultant",
+      "location": "Cairo, Egypt",
+      "url": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
+      "description": "Choosing Capgemini Choosing Capgemini means choosing a company where you will be empowered to shape your career according to your aspirations. With the support and inspiration of a global community of experts, you will be able to reimagine your future. Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities We are seeking an SAP PP Consultant to join our growing SAP team in Egypt. In this role, you will participate in SAP implementation, enhancement, rollout, and support projects, helping clients optimize their production planning and manufacturing processes. You will collaborate with business stakeholders, functional teams, and technical consultants to deliver high-quality SAP solutions. As an SAP PP Consultant, your main responsibilities will include:Analyze business requirements and translate them into SAP PP solutions.Configure and customize SAP Production Planning (PP) modules based on client needs.Participate in end-to-end SAP implementation and transformation projects.Conduct workshops, requirement gathering sessions, and solution design discussions with clients.Prepare functional specifications and collaborate with technical teams for developments and integrations.Support system testing activities, including unit testing, integration testing, and user acceptance testing (UAT).Identify process improvement opportunities and recommend SAP best practices.Provide post-go-live support and resolve production issues.Collaborate with cross-functional teams, including MM, SD, QM, PM, and APO/PPDS consultants.Create and maintain project documentation and knowledge-transfer materials.Your ProfileBachelor's degree in Engineering, Computer Science, Information Systems, Business, or a related field.2 to 8 years of experience in SAP Production Planning (PP).Strong knowledge of manufacturing and production planning processes. Experience participating in end-to-end SAP implementation project.Knowledge of SAP S/4HANA is highly preferred.Experience with SAP PP-DS is a strong advantage.Strong problem-solving, communication, and stakeholder management skills.Fluent or very good command of English.Why Join Us?SAP Community: Join a global network of SAP professionals delivering large-scale transformation programs across industries including Manufacturing, Consumer Products, Energy, Life Sciences, and Retail.Strategic SAP Partnership: Work with one of SAP's leading global partners and contribute to innovative business transformation initiatives.Innovation at the Core: Participate in S/4HANA transformation programs and explore the latest technologies, including SAP BTP, AI, Automation, and Intelligent Manufacturing solutions.Structured Learning & Growth: Access continuous learning opportunities, industry-recognized SAP certifications, mentorship programs, and leadership development initiatives.Collaborative Environment: Work alongside experienced SAP architects, consultants, developers, and project managers in a highly collaborative and knowledge-sharing culture. Our Commitments and PrioritiesAt Capgemini, we foster an inclusive culture within a diverse and multicultural environment. By joining us, you become part of a team that values diversity, develops talent, supports social impact initiatives, and actively contributes to reducing environmental impact across our operations and client engagements.Capgemini is a global business and technology transformation partner, helping organizations accelerate their transition to a digital and sustainable future. With a strong heritage and a global presence across more than 50 countries, Capgemini delivers end-to-end services and solutions leveraging strengths in cloud, data, artificial intelligence, software, digital engineering, and platforms.",
+      "published_at": "",
+      "employment": "Permanent",
+      "source": "Custom Careers",
+      "seniority": "Experienced Professionals",
+      "department": "",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-14T11:46:34.521578+00:00",
+      "apply_url": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
+      "link": "https://careers.capgemini.com/job/Cairo-SAP-PP-Consultant/1437523533/",
       "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
     },
     {
@@ -13209,60 +13174,6 @@
       "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
     },
     {
-      "id": "custom-c5264c2b4ddab45ab9341ebd",
-      "company": "Capgemini Egypt",
-      "title": "External Resources Manager",
-      "location": "Cairo, Egypt",
-      "url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
-      "description": "Job DescriptionTHE ROLEAs External Resource Manager (ERM), you will be responsible for the full subcontracting process end-to-end: validating requests from the business, selecting the appropriate sourcing route, contacting our suppliers, reviewing proposals and CV quality, following up on candidates, negotiating rates, and ensuring the service is successfully closed.You will collaborate closely with other ERMs, procurement/category teams and suppliers to ensure compliant, timely and cost-efficient staffing.Job Description - Grade SpecificKEY RESPONSIBILITIESEnd-to-End Subcontracting & DeliveryCoordinate the subcontracting process from start to finish: validate requests, manage approvals, launch sourcing, follow up candidates, and close the service in line with internal policies.Review incoming job requests and distribute them to the relevant suppliers; clarify requirements and challenge demand where needed to ensure a right-first-time brief.Contact suppliers, review proposals and CV quality, coordinate interview steps, and negotiate rates to secure the best match within budget and timelines.Drive active follow-up with suppliers to fill requests as quickly as possible (emails, calls, regular touchpoints) and advise on the most effective route to find the right experts; stay up to date on MEA supplier market and rate trends.Stakeholder & Supplier CollaborationAct as the day-to-day point of contact for MEA hiring managers and stakeholders, guiding them through the subcontracting process to ensure a balanced, fair and business-oriented outcome.Work closely with procurement/category teams and suppliers to ensure alignment on budgets, approvals, supplier usage and internal policy compliance.Support the vendor management/category lead in the operational maintenance of supplier relationships (service reviews, SLAs, cycle time, quality, compliance) and drive follow-up actions to closure.SAP Fieldglass (VMS) Ownership & Process GovernanceOwn the end-to-end process in SAP Fieldglass: job postings, supplier distribution, candidate tracking until candidate selection and the handover to the back-office.Maintain high data quality and documentation in SAP Fieldglass to enable compliance, auditability and accurate reporting.Provide user support and guidance for stakeholders and suppliers, and contribute to system/process improvements (templates, workflows, controls).Compliance, Risk & ControlsEnsure compliance with internal policies and local requirements relevant to managing external resources (documentation, onboarding controls, approvals, and supplier usage).Monitor key risk areas (misclassification, tenure/extension controls, rate compliance, supplier performance) and escalate issues early with clear options and recommendations.Reporting, Insights & Continuous ImprovementTrack and report key metrics (cycle time, supplier performance, compliance indicators) and provide actionable insights.Identify and implement improvements to simplify processes, increase adoption and enhance stakeholder satisfaction (templates, playbooks, communications).Contribute to global/regional external workforce initiatives by sharing best practices and supporting rollout of changes.Experience4–6+ years proven experience coordinating end-to-end subcontracting / staffing processes (MSP, recruitment, vendor management or similar), including active supplier follow-up and rate negotiation.Strong experience in External Resources (contingent workforce, SOW) categories.Experience operating in complex, multicultural environments, ideally across MEA or other emerging markets.",
-      "published_at": "",
-      "employment": "Permanent",
-      "source": "Custom Careers",
-      "seniority": "Experienced Professionals",
-      "department": "",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-14T11:46:34.517114+00:00",
-      "apply_url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
-      "link": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
-      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
-    },
-    {
-      "id": "custom-4c3e8f5a3d2fb43bc0afa5b7",
-      "company": "Capgemini Egypt",
-      "title": "Lead Application Consultant",
-      "location": "Cairo, Egypt",
-      "url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
-      "description": "Job DescriptionSAP MM ManagerJob SummaryWe are seeking an experienced Senior SAP MM Senior Manager with a minimum of 12 years of hands-on experience in SAP Materials Management (MM) to join our team. The ideal candidate will possess strong expertise in procurement, inventory management, logistics execution, and integration with other SAP modules. The consultant will lead SAP MM implementations, enhancements, support activities, business process optimization initiatives, and stakeholder engagements across complex enterprise environments. Key ResponsibilitiesLead end-to-end SAP MM implementations, rollouts, upgrades, and support projects.Analyze business requirements and translate them into SAP MM functional solutions.Design and optimize procurement and supply chain business processes.Work closely with business stakeholders to gather requirements and recommend best practices.Lead fit-gap analysis workshops and solution design sessions.Coordinate with technical teams for enhancements, interfaces, reports, forms, and workflow developments.Support SAP S/4HANA transformation and migration projects.Ensure seamless integration between SAP MM and related modules such as:Prepare functional specifications and review technical designs.Provide production support and troubleshoot complex issues.Participate in project planning, estimation, risk management, and governance activities.Ensure adherence to SAP standards, compliance requirements, and organizational policies.Job Description - Grade Specific Required QualificationsBachelor's degree in Computer Science, Information Systems, Engineering, Business Administration, or a related field.Minimum 12 years of SAP MM consulting experience.Proven experience in at least 2 full-cycle SAP implementation projects.Strong configuration experience in SAP MM procurement and inventory management processes.Experience working in SAP ECC and SAP S/4HANA environments.Strong understanding of purchasing, inventory control, warehouse operations, and supply chain processes.Experience in integration with SAP FI, SD, PP, WM/EWM, and QM modules.Ability to work independently and lead discussions with business and technical teams._____Why Join Us? Meaningful Impact: Contribute to innovative projects that help clients achieve their business and technology transformation goals.Professional Growth: Access continuous learning opportunities, certifications, mentorship, and career development programs.Global Exposure: Collaborate with diverse teams, clients, and stakeholders across industries and geographies.Cutting-Edge Projects: Work with leading technologies, methodologies, and business solutions.Collaborative Culture: Join an inclusive, supportive, and people-centric work environment.Capgemini is an AI-powered global business and technology transformation partner, delivering tangible business value. We imagine the future of organizations and make it real with AI, technology and people. With our strong heritage of nearly 60 years, we are a responsible and diverse group of 420,000 team members in more than 50 countries. We deliver end-to-end services and solutions with our deep industry expertise and strong partner ecosystem, leveraging our capabilities across strategy, technology, design, engineering and business operations. The Group reported 2024 global revenues of €22.1 billion.Make it real | www.capgemini.com",
-      "published_at": "",
-      "employment": "Permanent",
-      "source": "Custom Careers",
-      "seniority": "Experienced Professionals",
-      "department": "",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-14T11:46:34.516884+00:00",
-      "apply_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
-      "link": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
-      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
-    },
-    {
       "id": "custom-0274fae1c265685e5537becb",
       "company": "Capgemini Egypt",
       "title": "(Kubernetes) DevOps Engineer",
@@ -13290,6 +13201,33 @@
       "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
     },
     {
+      "id": "custom-c5264c2b4ddab45ab9341ebd",
+      "company": "Capgemini Egypt",
+      "title": "External Resources Manager",
+      "location": "Cairo, Egypt",
+      "url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
+      "description": "Job DescriptionTHE ROLEAs External Resource Manager (ERM), you will be responsible for the full subcontracting process end-to-end: validating requests from the business, selecting the appropriate sourcing route, contacting our suppliers, reviewing proposals and CV quality, following up on candidates, negotiating rates, and ensuring the service is successfully closed.You will collaborate closely with other ERMs, procurement/category teams and suppliers to ensure compliant, timely and cost-efficient staffing.Job Description - Grade SpecificKEY RESPONSIBILITIESEnd-to-End Subcontracting & DeliveryCoordinate the subcontracting process from start to finish: validate requests, manage approvals, launch sourcing, follow up candidates, and close the service in line with internal policies.Review incoming job requests and distribute them to the relevant suppliers; clarify requirements and challenge demand where needed to ensure a right-first-time brief.Contact suppliers, review proposals and CV quality, coordinate interview steps, and negotiate rates to secure the best match within budget and timelines.Drive active follow-up with suppliers to fill requests as quickly as possible (emails, calls, regular touchpoints) and advise on the most effective route to find the right experts; stay up to date on MEA supplier market and rate trends.Stakeholder & Supplier CollaborationAct as the day-to-day point of contact for MEA hiring managers and stakeholders, guiding them through the subcontracting process to ensure a balanced, fair and business-oriented outcome.Work closely with procurement/category teams and suppliers to ensure alignment on budgets, approvals, supplier usage and internal policy compliance.Support the vendor management/category lead in the operational maintenance of supplier relationships (service reviews, SLAs, cycle time, quality, compliance) and drive follow-up actions to closure.SAP Fieldglass (VMS) Ownership & Process GovernanceOwn the end-to-end process in SAP Fieldglass: job postings, supplier distribution, candidate tracking until candidate selection and the handover to the back-office.Maintain high data quality and documentation in SAP Fieldglass to enable compliance, auditability and accurate reporting.Provide user support and guidance for stakeholders and suppliers, and contribute to system/process improvements (templates, workflows, controls).Compliance, Risk & ControlsEnsure compliance with internal policies and local requirements relevant to managing external resources (documentation, onboarding controls, approvals, and supplier usage).Monitor key risk areas (misclassification, tenure/extension controls, rate compliance, supplier performance) and escalate issues early with clear options and recommendations.Reporting, Insights & Continuous ImprovementTrack and report key metrics (cycle time, supplier performance, compliance indicators) and provide actionable insights.Identify and implement improvements to simplify processes, increase adoption and enhance stakeholder satisfaction (templates, playbooks, communications).Contribute to global/regional external workforce initiatives by sharing best practices and supporting rollout of changes.Experience4–6+ years proven experience coordinating end-to-end subcontracting / staffing processes (MSP, recruitment, vendor management or similar), including active supplier follow-up and rate negotiation.Strong experience in External Resources (contingent workforce, SOW) categories.Experience operating in complex, multicultural environments, ideally across MEA or other emerging markets.",
+      "published_at": "",
+      "employment": "Permanent",
+      "source": "Custom Careers",
+      "seniority": "Experienced Professionals",
+      "department": "",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-14T11:46:34.517114+00:00",
+      "apply_url": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
+      "link": "https://careers.capgemini.com/job/Cairo-External-Resources-Manager/1456389533/",
+      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
+    },
+    {
       "id": "custom-afe63a124be2caf711aa859f",
       "company": "Capgemini Egypt",
       "title": "Senior DevOps Engineer",
@@ -13314,6 +13252,33 @@
       "discovered_at": "2026-11-16T11:16:55.491450+00:00",
       "apply_url": "https://careers.capgemini.com/job/Cairo-Senior-DevOps-Engineer/1457509733/",
       "link": "https://careers.capgemini.com/job/Cairo-Senior-DevOps-Engineer/1457509733/",
+      "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
+    },
+    {
+      "id": "custom-4c3e8f5a3d2fb43bc0afa5b7",
+      "company": "Capgemini Egypt",
+      "title": "Lead Application Consultant",
+      "location": "Cairo, Egypt",
+      "url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
+      "description": "Job DescriptionSAP MM ManagerJob SummaryWe are seeking an experienced Senior SAP MM Senior Manager with a minimum of 12 years of hands-on experience in SAP Materials Management (MM) to join our team. The ideal candidate will possess strong expertise in procurement, inventory management, logistics execution, and integration with other SAP modules. The consultant will lead SAP MM implementations, enhancements, support activities, business process optimization initiatives, and stakeholder engagements across complex enterprise environments. Key ResponsibilitiesLead end-to-end SAP MM implementations, rollouts, upgrades, and support projects.Analyze business requirements and translate them into SAP MM functional solutions.Design and optimize procurement and supply chain business processes.Work closely with business stakeholders to gather requirements and recommend best practices.Lead fit-gap analysis workshops and solution design sessions.Coordinate with technical teams for enhancements, interfaces, reports, forms, and workflow developments.Support SAP S/4HANA transformation and migration projects.Ensure seamless integration between SAP MM and related modules such as:Prepare functional specifications and review technical designs.Provide production support and troubleshoot complex issues.Participate in project planning, estimation, risk management, and governance activities.Ensure adherence to SAP standards, compliance requirements, and organizational policies.Job Description - Grade Specific Required QualificationsBachelor's degree in Computer Science, Information Systems, Engineering, Business Administration, or a related field.Minimum 12 years of SAP MM consulting experience.Proven experience in at least 2 full-cycle SAP implementation projects.Strong configuration experience in SAP MM procurement and inventory management processes.Experience working in SAP ECC and SAP S/4HANA environments.Strong understanding of purchasing, inventory control, warehouse operations, and supply chain processes.Experience in integration with SAP FI, SD, PP, WM/EWM, and QM modules.Ability to work independently and lead discussions with business and technical teams._____Why Join Us? Meaningful Impact: Contribute to innovative projects that help clients achieve their business and technology transformation goals.Professional Growth: Access continuous learning opportunities, certifications, mentorship, and career development programs.Global Exposure: Collaborate with diverse teams, clients, and stakeholders across industries and geographies.Cutting-Edge Projects: Work with leading technologies, methodologies, and business solutions.Collaborative Culture: Join an inclusive, supportive, and people-centric work environment.Capgemini is an AI-powered global business and technology transformation partner, delivering tangible business value. We imagine the future of organizations and make it real with AI, technology and people. With our strong heritage of nearly 60 years, we are a responsible and diverse group of 420,000 team members in more than 50 countries. We deliver end-to-end services and solutions with our deep industry expertise and strong partner ecosystem, leveraging our capabilities across strategy, technology, design, engineering and business operations. The Group reported 2024 global revenues of €22.1 billion.Make it real | www.capgemini.com",
+      "published_at": "",
+      "employment": "Permanent",
+      "source": "Custom Careers",
+      "seniority": "Experienced Professionals",
+      "department": "",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-14T11:46:34.516884+00:00",
+      "apply_url": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
+      "link": "https://careers.capgemini.com/job/Cairo-Lead-Application-Consultant/1456746633/",
       "careers_url": "https://www.capgemini.com/eg-en/careers/join-us/?utm_source=chatgpt.com"
     },
     {
@@ -16347,7 +16312,7 @@
       "title": "Cloud & ICT Support Analyst.Customer and Partner Management",
       "location": "",
       "url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=260002AN&lang=en",
-      "description": "Job Description Cloud & ICT Support Analyst.Customer and Partner Management - (260002AN) Description Job Purpose To provide on time technical application support and problem solving during all operational hours to ensure healthy environment of the supported systems and uninterrupted smooth business operations. Report To Position Name Ensure that supported Applications are up and running 24/7. ensure that applications are closely monitored. Provide proactive support to avoid application issues. Review Applications KPIs for any room for enhancement. Handle Global issues related to supported applications. Perform on-call duties Qualifications QUALIFICATIONS_ESSENTIAL Bsc. In Computer Science or equivalent related degree. QUALIFICATIONS_DESIRABLE Excellent Computer skills, Advanced MS office and scripting are required. Very Good in Arabic & English (Reading, Writing & Oral). Strong interpersonal and Negotiation skills. Strong knowledge in ORACLE environment (SQL,PLSQL) is a must Strong knowledge in UNIX/linux Operating systems is a must Strong knowledge in Unix/linux shell scripting is a must Very good communication skills. Presentation skills. EXPERIENCE_ESSENTIAL Minimum 2 to 4 years' Experience in Applications Support, EXPERIENCE_DESIRABLE Experience with large scale systems. experience diagnosing, troubleshooting and identifying solutions to resolve issues. CERTIFICATIONS_ESSENTIAL NA Job: Analyst Organization: Etisalat-Misr Entry Level Job Posting: 15/Dec/2026, 1:15:20 PM Job 1 out of 324 Previous | 1 2 3 4 5 | Next",
+      "description": "Job Description Cloud & ICT Support Analyst.Customer and Partner Management - (260002AN) Description Job Purpose To provide on time technical application support and problem solving during all operational hours to ensure healthy environment of the supported systems and uninterrupted smooth business operations. Report To Position Name Ensure that supported Applications are up and running 24/7. ensure that applications are closely monitored. Provide proactive support to avoid application issues. Review Applications KPIs for any room for enhancement. Handle Global issues related to supported applications. Perform on-call duties Qualifications QUALIFICATIONS_ESSENTIAL Bsc. In Computer Science or equivalent related degree. QUALIFICATIONS_DESIRABLE Excellent Computer skills, Advanced MS office and scripting are required. Very Good in Arabic & English (Reading, Writing & Oral). Strong interpersonal and Negotiation skills. Strong knowledge in ORACLE environment (SQL,PLSQL) is a must Strong knowledge in UNIX/linux Operating systems is a must Strong knowledge in Unix/linux shell scripting is a must Very good communication skills. Presentation skills. EXPERIENCE_ESSENTIAL Minimum 2 to 4 years' Experience in Applications Support, EXPERIENCE_DESIRABLE Experience with large scale systems. experience diagnosing, troubleshooting and identifying solutions to resolve issues. CERTIFICATIONS_ESSENTIAL NA Job: Analyst Organization: Etisalat-Misr Entry Level Job Posting: 15/Dec/2026, 3:15:20 PM Job 1 out of 324 Previous | 1 2 3 4 5 | Next",
       "published_at": "2026-12-15",
       "employment": "",
       "source": "Custom Careers",
@@ -66718,7 +66683,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 20
       },
-      "checked_at": "2026-12-16T08:41:54.618047+00:00"
+      "checked_at": "2026-12-16T08:47:01.252631+00:00"
     },
     {
       "name": "Bosta",
@@ -66733,23 +66698,22 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 59,
         "Excluded: job location is not explicitly in Egypt": 6
       },
-      "checked_at": "2026-12-16T08:41:54.633870+00:00"
+      "checked_at": "2026-12-16T08:47:01.278615+00:00"
     },
     {
       "name": "Thndr",
       "url": "https://jobs.ashbyhq.com/thndr?",
       "status": "monitoring",
-      "message": "18 jobs parsed from ashby",
-      "parsed_jobs": 18,
+      "message": "17 jobs parsed from ashby",
+      "parsed_jobs": 17,
       "matched_jobs": 0,
-      "public_jobs": 18,
-      "excluded_jobs": 18,
+      "public_jobs": 17,
+      "excluded_jobs": 17,
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 8,
-        "Excluded: job location is not explicitly in Egypt": 9,
-        "Excluded: explicit senior title": 1
+        "Excluded: job location is not explicitly in Egypt": 9
       },
-      "checked_at": "2026-12-16T08:41:54.636145+00:00"
+      "checked_at": "2026-12-16T08:47:01.282119+00:00"
     },
     {
       "name": "Klivvr",
@@ -66763,7 +66727,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7
       },
-      "checked_at": "2026-12-16T08:41:54.636840+00:00"
+      "checked_at": "2026-12-16T08:47:01.283180+00:00"
     },
     {
       "name": "Emergence",
@@ -66777,7 +66741,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 4
       },
-      "checked_at": "2026-12-16T08:41:54.637138+00:00"
+      "checked_at": "2026-12-16T08:47:01.283649+00:00"
     },
     {
       "name": "Lean Technologies",
@@ -66791,7 +66755,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 6
       },
-      "checked_at": "2026-12-16T08:41:54.637533+00:00"
+      "checked_at": "2026-12-16T08:47:01.284246+00:00"
     },
     {
       "name": "Chatbase",
@@ -66807,7 +66771,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-16T08:41:54.638641+00:00"
+      "checked_at": "2026-12-16T08:47:01.285958+00:00"
     },
     {
       "name": "Lua Global",
@@ -66819,7 +66783,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.639394+00:00"
+      "checked_at": "2026-12-16T08:47:01.287191+00:00"
     },
     {
       "name": "IBM",
@@ -66835,7 +66799,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.640569+00:00"
+      "checked_at": "2026-12-16T08:47:01.288636+00:00"
     },
     {
       "name": "Schneider Electric",
@@ -66851,7 +66815,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.642754+00:00"
+      "checked_at": "2026-12-16T08:47:01.292457+00:00"
     },
     {
       "name": "Ericsson",
@@ -66865,7 +66829,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 8
       },
-      "checked_at": "2026-12-16T08:41:54.644611+00:00"
+      "checked_at": "2026-12-16T08:47:01.295661+00:00"
     },
     {
       "name": "Capgemini Egypt",
@@ -66881,7 +66845,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 81,
         "Excluded: ATS explicitly labels career level as senior": 9
       },
-      "checked_at": "2026-12-16T08:41:54.648692+00:00"
+      "checked_at": "2026-12-16T08:47:01.302069+00:00"
     },
     {
       "name": "DXC Technology",
@@ -66897,7 +66861,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.654193+00:00"
+      "checked_at": "2026-12-16T08:47:01.310804+00:00"
     },
     {
       "name": "Luxoft Egypt",
@@ -66912,7 +66876,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-16T08:41:54.656031+00:00"
+      "checked_at": "2026-12-16T08:47:01.313918+00:00"
     },
     {
       "name": "Nokia",
@@ -66924,7 +66888,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.656349+00:00"
+      "checked_at": "2026-12-16T08:47:01.314400+00:00"
     },
     {
       "name": "SAP",
@@ -66938,7 +66902,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-16T08:41:54.656453+00:00"
+      "checked_at": "2026-12-16T08:47:01.314551+00:00"
     },
     {
       "name": "Orange Egypt",
@@ -66952,7 +66916,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 11
       },
-      "checked_at": "2026-12-16T08:41:54.656818+00:00"
+      "checked_at": "2026-12-16T08:47:01.315105+00:00"
     },
     {
       "name": "e& / Etisalat",
@@ -66966,7 +66930,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 324
       },
-      "checked_at": "2026-12-16T08:41:54.658994+00:00"
+      "checked_at": "2026-12-16T08:47:01.318387+00:00"
     },
     {
       "name": "Telecom Egypt (WE)",
@@ -66978,7 +66942,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.661341+00:00"
+      "checked_at": "2026-12-16T08:47:01.323358+00:00"
     },
     {
       "name": "Paymob",
@@ -66993,7 +66957,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 47,
         "Excluded: job location is not explicitly in Egypt": 21
       },
-      "checked_at": "2026-12-16T08:41:54.663084+00:00"
+      "checked_at": "2026-12-16T08:47:01.326205+00:00"
     },
     {
       "name": "Breadfast",
@@ -67007,7 +66971,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 6
       },
-      "checked_at": "2026-12-16T08:41:54.664795+00:00"
+      "checked_at": "2026-12-16T08:47:01.329087+00:00"
     },
     {
       "name": "ITWorx",
@@ -67022,7 +66986,7 @@
         "Excluded: explicit senior title": 1,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-16T08:41:54.665005+00:00"
+      "checked_at": "2026-12-16T08:47:01.329448+00:00"
     },
     {
       "name": "Sumerge",
@@ -67037,7 +67001,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 15,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.666689+00:00"
+      "checked_at": "2026-12-16T08:47:01.332295+00:00"
     },
     {
       "name": "Luciq (formerly Instabug)",
@@ -67052,7 +67016,7 @@
         "Excluded: job location is not explicitly in Egypt": 2,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-16T08:41:54.668339+00:00"
+      "checked_at": "2026-12-16T08:47:01.335047+00:00"
     },
     {
       "name": "Breadfast Technology",
@@ -67064,7 +67028,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.668410+00:00"
+      "checked_at": "2026-12-16T08:47:01.335157+00:00"
     },
     {
       "name": "Link Development",
@@ -67080,7 +67044,7 @@
         "Excluded: explicit senior title": 1,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-16T08:41:54.668856+00:00"
+      "checked_at": "2026-12-16T08:47:01.335902+00:00"
     },
     {
       "name": "Fawry",
@@ -67094,23 +67058,19 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 12
       },
-      "checked_at": "2026-12-16T08:41:54.669665+00:00"
+      "checked_at": "2026-12-16T08:47:01.337291+00:00"
     },
     {
       "name": "Siemens",
       "url": "https://jobs.sw.siemens.com/business-structure/electronic-design-automation-eda/jobs/?location=Cairo&utm_source=chatgpt.com",
-      "status": "monitoring",
-      "message": "14 jobs parsed from siemens_software",
-      "parsed_jobs": 14,
+      "status": "error",
+      "message": "Careers website returned HTTP 504",
+      "parsed_jobs": 0,
       "matched_jobs": 0,
-      "public_jobs": 14,
-      "excluded_jobs": 14,
-      "exclusion_reasons": {
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10,
-        "Excluded: explicit senior title": 2,
-        "Uncertain: early-career level not confirmed by source": 2
-      },
-      "checked_at": "2026-12-16T08:41:54.671206+00:00"
+      "public_jobs": 0,
+      "excluded_jobs": 0,
+      "exclusion_reasons": {},
+      "checked_at": "2026-12-16T08:47:01.337873+00:00"
     },
     {
       "name": "Deloitte",
@@ -67125,7 +67085,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 38,
         "Excluded: explicit senior title": 5
       },
-      "checked_at": "2026-12-16T08:41:54.674044+00:00"
+      "checked_at": "2026-12-16T08:47:01.341337+00:00"
     },
     {
       "name": "BlackStone eIT",
@@ -67141,7 +67101,7 @@
         "Excluded: ATS explicitly labels career level as senior": 1,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.676264+00:00"
+      "checked_at": "2026-12-16T08:47:01.344923+00:00"
     },
     {
       "name": "Lamdax",
@@ -67156,7 +67116,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.682848+00:00"
+      "checked_at": "2026-12-16T08:47:01.354411+00:00"
     },
     {
       "name": "Yassir",
@@ -67173,7 +67133,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 18
       },
-      "checked_at": "2026-12-16T08:41:54.694843+00:00"
+      "checked_at": "2026-12-16T08:47:01.369150+00:00"
     },
     {
       "name": "Integrant",
@@ -67188,7 +67148,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 19,
         "Excluded: explicit senior title": 7
       },
-      "checked_at": "2026-12-16T08:41:54.699581+00:00"
+      "checked_at": "2026-12-16T08:47:01.375923+00:00"
     },
     {
       "name": "inDrive",
@@ -67203,7 +67163,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 6,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.700225+00:00"
+      "checked_at": "2026-12-16T08:47:01.376961+00:00"
     },
     {
       "name": "robusta / RTG",
@@ -67219,7 +67179,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.701908+00:00"
+      "checked_at": "2026-12-16T08:47:01.379455+00:00"
     },
     {
       "name": "Incorta",
@@ -67233,7 +67193,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 3
       },
-      "checked_at": "2026-12-16T08:41:54.703542+00:00"
+      "checked_at": "2026-12-16T08:47:01.381793+00:00"
     },
     {
       "name": "SOUM",
@@ -67249,7 +67209,7 @@
         "Excluded: job location is not explicitly in Egypt": 25,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-16T08:41:54.704876+00:00"
+      "checked_at": "2026-12-16T08:47:01.383682+00:00"
     },
     {
       "name": "econstruct",
@@ -67264,7 +67224,7 @@
         "Excluded: job location is not explicitly in Egypt": 8,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-16T08:41:54.707553+00:00"
+      "checked_at": "2026-12-16T08:47:01.387830+00:00"
     },
     {
       "name": "PetroApp",
@@ -67279,7 +67239,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 22,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.709537+00:00"
+      "checked_at": "2026-12-16T08:47:01.390888+00:00"
     },
     {
       "name": "SSC HR Solutions",
@@ -67297,7 +67257,7 @@
         "Excluded: explicit minimum experience exceeds 2 years": 1,
         "Excluded: explicit senior title": 12
       },
-      "checked_at": "2026-12-16T08:41:54.715188+00:00"
+      "checked_at": "2026-12-16T08:47:01.399258+00:00"
     },
     {
       "name": "Mondia Group",
@@ -67311,7 +67271,7 @@
       "exclusion_reasons": {
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-16T08:41:54.720905+00:00"
+      "checked_at": "2026-12-16T08:47:01.409055+00:00"
     },
     {
       "name": "mylo by B.TECH",
@@ -67326,7 +67286,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 8,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.721354+00:00"
+      "checked_at": "2026-12-16T08:47:01.409798+00:00"
     },
     {
       "name": "Infomineo",
@@ -67341,7 +67301,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.721673+00:00"
+      "checked_at": "2026-12-16T08:47:01.410197+00:00"
     },
     {
       "name": "ArpuPlus",
@@ -67356,7 +67316,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 9,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.722054+00:00"
+      "checked_at": "2026-12-16T08:47:01.410609+00:00"
     },
     {
       "name": "Madar",
@@ -67368,7 +67328,7 @@
       "public_jobs": 1,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.725620+00:00"
+      "checked_at": "2026-12-16T08:47:01.415395+00:00"
     },
     {
       "name": "EY Egypt",
@@ -67383,7 +67343,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 12,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.729298+00:00"
+      "checked_at": "2026-12-16T08:47:01.421099+00:00"
     },
     {
       "name": "PwC Egypt",
@@ -67395,7 +67355,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.729692+00:00"
+      "checked_at": "2026-12-16T08:47:01.421734+00:00"
     },
     {
       "name": "Blink22",
@@ -67409,7 +67369,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 16
       },
-      "checked_at": "2026-12-16T08:41:54.730546+00:00"
+      "checked_at": "2026-12-16T08:47:01.422506+00:00"
     },
     {
       "name": "Amazon Egypt",
@@ -67424,7 +67384,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 76,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-16T08:41:54.737287+00:00"
+      "checked_at": "2026-12-16T08:47:01.432195+00:00"
     },
     {
       "name": "AWS Egypt",
@@ -67436,7 +67396,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.743803+00:00"
+      "checked_at": "2026-12-16T08:47:01.442260+00:00"
     },
     {
       "name": "Talabat Egypt",
@@ -67451,7 +67411,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 37,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-16T08:41:54.744604+00:00"
+      "checked_at": "2026-12-16T08:47:01.443418+00:00"
     },
     {
       "name": "Uber Egypt",
@@ -67465,7 +67425,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 2
       },
-      "checked_at": "2026-12-16T08:41:54.745345+00:00"
+      "checked_at": "2026-12-16T08:47:01.444488+00:00"
     },
     {
       "name": "Teleperformance Egypt",
@@ -67479,7 +67439,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-16T08:41:54.745465+00:00"
+      "checked_at": "2026-12-16T08:47:01.444653+00:00"
     },
     {
       "name": "Finaira",
@@ -67491,7 +67451,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.745526+00:00"
+      "checked_at": "2026-12-16T08:47:01.444741+00:00"
     },
     {
       "name": "CIB Egypt",
@@ -67505,7 +67465,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 49
       },
-      "checked_at": "2026-12-16T08:41:54.747461+00:00"
+      "checked_at": "2026-12-16T08:47:01.447150+00:00"
     },
     {
       "name": "Konecta Egypt",
@@ -67517,7 +67477,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-16T08:41:54.748603+00:00"
+      "checked_at": "2026-12-16T08:47:01.449048+00:00"
     },
     {
       "name": "ADCB Egypt",
@@ -67531,7 +67491,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7
       },
-      "checked_at": "2026-12-16T08:41:54.749343+00:00"
+      "checked_at": "2026-12-16T08:47:01.449657+00:00"
     },
     {
       "name": "Fab Minds Egypt",
@@ -67545,7 +67505,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-16T08:41:54.749548+00:00"
+      "checked_at": "2026-12-16T08:47:01.449989+00:00"
     }
   ]
 }
