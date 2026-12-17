@@ -530,9 +530,10 @@
         "checked_at": "2026-12-16"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "f2796ac169580a172588677b96dcd0cbed3c3e16347b940f65becfefa4fea8d8",
@@ -548,69 +549,70 @@
         "checked_at": "2026-12-16"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     }
   ],
   "usage": {
     "month": "2026-12",
-    "search": 160,
-    "day": "2026-12-16",
-    "model": 15,
+    "search": 170,
+    "day": "2026-12-17",
+    "model": 17,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1797408971793
+        "last_at": 1797495386190
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
-        "day_count": 4,
-        "provider_count": 4,
-        "last_at": 1797409191308
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
+        "day_count": 8,
+        "provider_count": 8,
+        "last_at": 1797495671871
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
-        "day_count": 9,
-        "provider_count": 9,
-        "last_at": 1797409139294
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
+        "day_count": 11,
+        "provider_count": 11,
+        "last_at": 1797495670617
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1797408972724
+        "last_at": 1797495442501
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
-        "day_count": 7,
-        "provider_count": 7,
-        "last_at": 1797409140989
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1797495532506
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
-        "day_count": 0,
-        "provider_count": 0,
-        "last_at": 1797323057368
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
+        "day_count": 6,
+        "provider_count": 6,
+        "last_at": 1797495857854
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-16",
-        "provider_day": "2026-12-16",
-        "day_count": 2,
-        "provider_count": 2,
+        "day": "2026-12-17",
+        "provider_day": "2026-12-17",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1797409244173
       }
     },
-    "preprocess": 9,
+    "preprocess": 11,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
@@ -618,25 +620,37 @@
     },
     "groq_token_reservations": [
       {
-        "at": 1797322927323,
-        "tokens": 674
+        "at": 1797495532819,
+        "tokens": 780
       },
       {
-        "at": 1797322992356,
-        "tokens": 2053
+        "at": 1797495597829,
+        "tokens": 650
       },
       {
-        "at": 1797323057368,
-        "tokens": 8850
+        "at": 1797495662833,
+        "tokens": 1014
+      },
+      {
+        "at": 1797495727835,
+        "tokens": 1996
+      },
+      {
+        "at": 1797495792845,
+        "tokens": 2176
+      },
+      {
+        "at": 1797495857855,
+        "tokens": 941
       }
     ],
-    "groq_provider_reset_at": "2026-12-15T09:36:19.056Z",
-    "groq_provider_reset_observed_at": "2026-12-15T08:24:19.056Z",
-    "groq_provider_tpm_reset_at": "2026-12-15T08:24:28.543Z",
-    "groq_provider_tpm_observed_at": "2026-12-15T08:24:19.056Z"
+    "groq_provider_reset_at": "2026-12-17T09:50:42.491Z",
+    "groq_provider_reset_observed_at": "2026-12-17T08:24:18.491Z",
+    "groq_provider_tpm_reset_at": "2026-12-17T08:24:29.335Z",
+    "groq_provider_tpm_observed_at": "2026-12-17T08:24:18.491Z"
   },
-  "cursor": 40,
-  "last_attempt": "2026-12-16",
+  "cursor": 50,
+  "last_attempt": "2026-12-17",
   "last_completed": "2026-12-15",
   "history": [
     {
@@ -881,188 +895,20 @@
       "validated": 2,
       "changed_family": 9,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-17",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 17,
+      "validated": 3,
+      "changed_family": 12,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-16",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Mondia Group",
-      "mylo by B.TECH",
-      "Infomineo",
-      "ArpuPlus",
-      "Madar",
-      "EY Egypt",
-      "PwC Egypt",
-      "Blink22",
-      "Amazon Egypt",
-      "AWS Egypt"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
-    {
-      "id": "fa4ffeb1468e5f6d524758faf47de28460a0d3aa9bbbb6f69b1d9e0aa06e1087",
-      "kind": "family",
-      "company": "VOIS",
-      "title": "Product GTM Activation Manager - VOIS",
-      "source_url": "https://jobs.vodafone.com/careers/job/563018698421260",
-      "job_url": "https://jobs.vodafone.com/careers/job/563018698421260",
-      "proposed": "marketing",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "rejected",
-      "initial_reason": "corroboration-missing-family-anchor",
-      "original_quote": "Define and implement product activation and go-to-market strategies for SoHo and SME customer segments. Translate customer behaviours, pain points, market dynamics, sales drivers and sales motions into actionable activation strategies.",
-      "original_corroboration": "Drive the execution of activation plans across key Vodafone OpCos, ensuring plans and launches are delivered on time. Develop and execute sales launch campaigns with OpCos to support customer acquisition and growth ambitions.",
-      "source": "Title: Product GTM Activation Manager - VOIS Department: Duties: al Vodafone operating companies (OpCos), you will drive launches, campaigns and targeted acceleration initiatives that support customer acquisition and commercial growth. ## What you’ll do Define and implement product activation and go-to-market strategies for SoHo and SME customer segments. Translate customer behaviours, pain points, market dynamics, sales drivers and sales motions into actionable activation strategies. Drive the execution of activation plans across key Vodafone OpCos, ensuring plans and launches are delivered on time. Develop and execute sales launch campaigns with OpCos to support customer acquisition and growth ambitions. Create demand-generation frameworks, guidelines a",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
-    {
-      "id": "b873d86fecdc474d80707139587b05726fe257cedc940311647d59553c29a02d",
-      "kind": "family",
-      "company": "Bosta",
-      "title": "Last Mile - Senior Hub Coordinator ( Shorouk )",
-      "source_url": "https://jobs.lever.co/Bosta/e2b2907d-77a1-4e09-9ae1-39f08d94478d",
-      "job_url": "https://jobs.lever.co/Bosta/e2b2907d-77a1-4e09-9ae1-39f08d94478d",
-      "proposed": "operations",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Department: Operations",
-      "original_corroboration": "Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards.",
-      "source": "Title: Last Mile - Senior Hub Coordinator ( Shorouk ) Department: Operations Duties: le : Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards. Job Code : 2025OPER-133 Job Responsibilities: 1. Receive the new pickups closed in bosta flyers. 2. Ensure that the tracking number was written correctly on the flyer with the marker by the couriers. 3. Receive the shipments(new pickups) on the system and add the tracking numbers on the “Receiving Pickups” sheet. 4. Arrange day-to-day dispatch of the shipments and sort shipments based on delivery addresses. 5. Add the cash collection and Refund shipments to the courier’s routes. Send the routes directly to the stars’ App.",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
-    {
-      "id": "a42b3ba33ed76f8a6e09d78be44fa8c471a80595518f2a9b3439118eba7c062c",
-      "kind": "family",
-      "company": "Bosta",
-      "title": "Last Mile - Senior Hub Coordinator ( Qalyub)",
-      "source_url": "https://jobs.lever.co/Bosta/9e5ee64a-e171-4edb-9da2-c3247310e610",
-      "job_url": "https://jobs.lever.co/Bosta/9e5ee64a-e171-4edb-9da2-c3247310e610",
-      "proposed": "operations",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Department: Operations",
-      "original_corroboration": "Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards.",
-      "source": "Title: Last Mile - Senior Hub Coordinator ( Qalyub) Department: Operations Duties: le : Responsible for managing daily hub operations, coordinating shipments, tracking KPIs, and ensuring smooth workflow and service quality in line with Bosta’s standards. Job Code : 2024OPER-364 Job Responsibilities: 1. Receive the new pickups closed in bosta flyers. 2. Ensure that the tracking number was written correctly on the flyer with the marker by the couriers. 3. Receive the shipments(new pickups) on the system and add the tracking numbers on the “Receiving Pickups” sheet. 4. Arrange day-to-day dispatch of the shipments and sort shipments based on delivery addresses. 5. Add the cash collection and Refund shipments to the courier’s routes. Send the routes directly to the stars’ App.",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
-    {
-      "id": "7eeb9920e6d5220b969bf833a434dbd0a2056c7d2c4d98a835cb38bbc25042f8",
-      "kind": "family",
-      "company": "Klivvr",
-      "title": "Back-office Credit Activation Officer",
-      "source_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-      "job_url": "https://jobs.lever.co/klivvr/e23452ed-dd1c-435d-a1ee-3ac51f359760",
-      "proposed": "operations",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Department: Operations",
-      "original_corroboration": "Review credit applications and financial statements to assess eligibility for credit limit activation. Verify the accuracy, completeness, and authenticity of all submitted documentation.",
-      "source": "Title: Back-office Credit Activation Officer Department: Operations Duties: e credit activation officer. In this role, you’ll be responsible for meticulously reviewing credit applications and financial documents to ensure they meet regulatory standards and internal policies. You will also manage the activation of approved credit limits within our systems. What you will do:: Review credit applications and financial statements to assess eligibility for credit limit activation. Verify the accuracy, completeness, and authenticity of all submitted documentation. Ensure adherence to internal risk policies and regulatory standards throughout the review process. Collaborate with internal teams to resolve discrepancies and gather any missing information. Activate approved cr",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
-    {
-      "id": "f8ff71db9552de65c2facb86054b392cbb67ea4406227e2d599da9fde71f44a7",
-      "kind": "family",
-      "company": "Klivvr",
-      "title": "Credit Documents & KYC Archiving Officer",
-      "source_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-      "job_url": "https://jobs.lever.co/klivvr/f1c65c65-725b-432c-8c33-09b4bc6559c1",
-      "proposed": "operations",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Department: Operations",
-      "original_corroboration": "Establish and maintain an efficient physical filing system for credit and KYC documentation. Archive all records in line with regulatory standards and company policies for accessibility and security.",
-      "source": "Title: Credit Documents & KYC Archiving Officer Department: Operations Duties: We’re seeking a highly organized and detail-oriented Credit Documents & KYC Archiving Officer to manage the secure storage and systematic archiving of credit and Know Your Customer (KYC) documents. This role is vital to ensuring compliance with regulatory requirements and internal policies related to document retention and data protection. What you will do:: Establish and maintain an efficient physical filing system for credit and KYC documentation. Archive all records in line with regulatory standards and company policies for accessibility and security. Perform routine audits of archived files to verify compliance and identify any gaps or incomplete documentation. Coordinate with Compliance",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
-    {
-      "id": "5affc41f5c3598fa54d847c639cb92b7834a6b4d54000d78cf5e278af488e16a",
-      "kind": "family",
-      "company": "Emergence",
-      "title": "VP, Finance, Emergence Automotive",
-      "source_url": "https://jobs.ashbyhq.com/emergence/5541bbe5-4b8c-4263-8c32-e9ab13d3c1e5",
-      "job_url": "https://jobs.ashbyhq.com/emergence/5541bbe5-4b8c-4263-8c32-e9ab13d3c1e5",
-      "proposed": "finance",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Own the finance cadence across the automotive portfolio: forecasting, performance management, KPI reporting, operating reviews, and decision support for CEOs.",
-      "original_corroboration": "Build operating models that go well beyond a budget, covering scenario planning, retention and cohort economics, cash and working capital, unit econ",
-      "source": "Title: VP, Finance, Emergence Automotive Department: Emergence Duties: at moves easily between the boardroom and the day-to-day. You can sit with a CEO and dig into retention, sales productivity, cash conversion, or pricing, then step back and ask whether we should buy, build, integrate, finance, or change course. We want a thought partner who produces analyst-level work and also has the judgment and point of view to change our decisions. WHAT YOU WILL DO - Own the finance cadence across the automotive portfolio: forecasting, performance management, KPI reporting, operating reviews, and decision support for CEOs. - Build operating models that go well beyond a budget, covering scenario planning, retention and cohort economics, cash and working capital, unit econ",
-      "day": "2026-11-27",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "core-research-priority",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
     {
       "id": "eb4a10127393c05c6cb3c378cce24ba3b76b73fed3407e2a949d45439ed674a9",
       "kind": "family",
@@ -3569,19 +3415,16 @@
       "original_quote": "Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products.",
       "original_corroboration": "Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes.",
       "source": "Title: Growth Marketer Department: Duties: or executing creative growth loops, a keen eye for product metrics, and a genuine enthusiasm for taking digital products to scale, this role might be the perfect fit for you! Your technical expertise Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products. Collaborate with cross-functional teams to turn creative growth ideas into live product features and marketing assets. Stay up-to-date with industry trends, growth hacking tactics, and emerging technologies to generate innovative scaling ideas. Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes. Your soft skills Havi",
-      "day": "2026-12-05",
+      "day": "2026-12-17",
       "review_version": "semantic-process-v2",
-      "judge_model": "gemini-4-hydrogen",
+      "judge_model": "openai/gpt-oss-120b",
       "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
+      "verdict": "uncertain",
       "decision": "human-review",
-      "reason": null,
-      "explanation": "Primary duties are executing marketing experiments for user acquisition, retention, engagement, and optimizing campaigns, which directly fit marketing.",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Job involves developing marketing experiments and analyzing product metrics, primary marketing duties; aligns with marketing family; two distinct duties and title confirm; no clearer alternative.",
       "alternative": "",
-      "verified_quotes": [
-        "Develop and execute marketing experiments to enhance user acquisition, retention, and drive engagement across our digital products.",
-        "Analyze product performance metrics and user data to optimize campaigns and achieve desired outcomes."
-      ],
+      "verified_quotes": [],
       "checks": {
         "primary_work": "pass",
         "classification_fit": "pass",
@@ -3589,7 +3432,7 @@
         "no_stronger_alternative": "pass"
       },
       "cache_hit": false,
-      "reviewed_day": "2026-12-05"
+      "reviewed_day": "2026-12-17"
     },
     {
       "id": "99f16b5edb773408c1a993e0a154f36109613824b4d080cc380a031984217714",
@@ -3607,27 +3450,27 @@
       "original_quote": "Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process.",
       "original_corroboration": "Troubleshoot issues across A2P SMS, P2A, CPaaS and network APIs: delivery failures, DLRs, SMPP binds, routing, campaigns and API integrations. Keep customers informed during incidents and close every ticket with a clear resolution.",
       "source": "Title: Customer Support & Ops Team Leader Department: Cloud Communication Duties: About the role We are looking for a hands-on Customer Support & Operations Manager to lead our L1 & L2 Support team across all our messaging products. You will own customer issues from first contact to closure, set up the team's ticketing and processes, and help the team solve more issues on its own. What you will do Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process. Troubleshoot issues across A2P SMS, P2A, CPaaS and network APIs: delivery failures, DLRs, SMPP binds, routing, campaigns and API integrations. Keep customers informed during incidents and close every ticket with a clear resolution. Escalat",
-      "day": "2026-12-05",
+      "day": "2026-12-17",
       "review_version": "semantic-process-v2",
-      "judge_model": "gemini-4-hydrogen",
+      "judge_model": "openai/gpt-oss-120b",
       "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
+      "verdict": "uncertain",
       "decision": "human-review",
       "reason": null,
-      "explanation": "Duties center on leading a 24/7 L1 & L2 customer support team, managing ticketing/SLAs, and resolving customer product issues, fitting customer_success.",
+      "explanation": "Roles involve leading support team and handling tickets, primary support work; fits customer_success but department not explicitly labeled as such, evidence of family ambiguous; other categories like operations possible.",
       "alternative": "",
       "verified_quotes": [
-        "Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process.",
+        "Lead and coach a 24/7 L1 & L2 support team, including shifts and handovers. Set up and run the ticketing system, SLAs and escalation process. Troubleshoot issues across A2P SMS, P2A, CPaaS and network APIs: delivery failures, DLRs, SMPP binds, routing, campaigns and API integrations.",
         "Keep customers informed during incidents and close every ticket with a clear resolution."
       ],
       "checks": {
         "primary_work": "pass",
         "classification_fit": "pass",
-        "evidence_sufficiency": "pass",
-        "no_stronger_alternative": "pass"
+        "evidence_sufficiency": "unknown",
+        "no_stronger_alternative": "unknown"
       },
       "cache_hit": false,
-      "reviewed_day": "2026-12-05"
+      "reviewed_day": "2026-12-17"
     },
     {
       "id": "a759f43bb0655a16b939f9e39edaa23400ec2b91536aa4a8e1ed5c3fdc4cbea5",
@@ -3683,27 +3526,17 @@
       "original_quote": "Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support",
       "original_corroboration": "Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews",
       "source": "Title: Junior Microsoft 365 Engineer Department: Technology Duties: ecosystem. Key Responsibilities Tenant Administration Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support Identity & Access Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews Security & Compliance Help improve Secure Score Configure and maintain email protection (anti-phishing, anti-spam, anti-malware) Manage SPF, DKIM, and DMARC Monitor sign-in and audit logs Apply sharing and retention policies and support incident response Licensing & Cost Maintain an accurate license invento",
-      "day": "2026-12-05",
+      "day": "2026-12-17",
       "review_version": "semantic-process-v2",
-      "judge_model": "gemini-4-hydrogen",
-      "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
       "decision": "human-review",
-      "reason": null,
-      "explanation": "Duties cover M365 tenant administration, user lifecycle in Entra ID, access management, and support escalation, fitting it_support.",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
       "alternative": "",
-      "verified_quotes": [
-        "Manage Exchange Online, Teams, SharePoint, and OneDrive Maintain domains and DNS records Monitor service health and escalate issues to Microsoft Support",
-        "Handle the user lifecycle (onboarding to offboarding) in Entra ID Manage groups, roles, MFA, Conditional Access, SSO, and guest access Support regular access reviews"
-      ],
-      "checks": {
-        "primary_work": "pass",
-        "classification_fit": "pass",
-        "evidence_sufficiency": "pass",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-12-05"
+      "verified_quotes": [],
+      "checks": null
     },
     {
       "id": "da4d0ec25014bd527336bfecc7f4a072a1a85b66c1d3b7a9f5151aef5f84af58",
@@ -3759,27 +3592,17 @@
       "original_quote": "Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition.",
       "original_corroboration": "Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting.",
       "source": "Title: Ads Specialist Department: Duties: for building high-converting campaigns, a keen eye for ROI, and a genuine enthusiasm for emerging technologies and AI integration, this role might be the perfect fit for you! Your technical expertise Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition. Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting. Collaborate with cross-functional teams to ensure ad campaigns align with company objectives and product initiatives. Stay up-to-date with industry trends, ad policies, and emerging technologies to generate innovative growth strategies",
-      "day": "2026-12-05",
+      "day": "2026-12-17",
       "review_version": "semantic-process-v2",
-      "judge_model": "gemini-3.6-flash",
-      "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
       "decision": "human-review",
-      "reason": null,
-      "explanation": "Primary duties focus on paid ad strategies, campaign creation, and brand visibility across platforms, fitting marketing.",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
       "alternative": "",
-      "verified_quotes": [
-        "Develop and execute paid ad strategies across major platforms (Meta, Google, LinkedIn) to enhance brand visibility and drive user acquisition.",
-        "Integrate AI tools and modern automation frameworks for ad targeting, creative optimization, and performance forecasting."
-      ],
-      "checks": {
-        "primary_work": "pass",
-        "classification_fit": "pass",
-        "evidence_sufficiency": "pass",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-12-05"
+      "verified_quotes": [],
+      "checks": null
     },
     {
       "id": "73b6a66ee9537ff83095a36e8be909f374740d12b72a974b31049221bcbd54b7",
@@ -6676,11 +6499,199 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "58c3c914d26d0c5275a46d4c5abb37bdd952b5a0c55d7cdf44f957ebd44f9d50",
+      "kind": "family",
+      "company": "Amazon Egypt",
+      "title": "Area Manager, Fulfillment & Operations Management",
+      "source_url": "https://www.amazon.jobs/en/jobs/10599705/area-manager-fulfillment-operations-management",
+      "job_url": "https://www.amazon.jobs/en/jobs/10599705/area-manager-fulfillment-operations-management",
+      "job_fingerprint": "e9c4f89636d45e3dbb887d6bbdb0fa01d259af0ef45b7da6a158bfd01d430dcc",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Analyse and implement corrective actions to make sure quality and productivity are at consistently high levels, and business objectives are met across all shifts",
+      "original_corroboration": "Analyse performance and suggest process improvements to optimise work and improve customer service",
+      "source": "Title: Area Manager, Fulfillment & Operations Management Department: Duties: a culture of safety and wellbeing - Analyse and implement corrective actions to make sure quality and productivity are at consistently high levels, and business objectives are met across all shifts - Support and lead a team and handle administrative work alongside building and supporting a strong team culture - Analyse performance and suggest process improvements to optimise work and improve customer service - Collaborate with other managers to standardise shift processes A day in the life You’ll work shifts and be based at one of our operational sites. Your main focus will be to maintain safety standards within your team and across your site. You’ll also monitor and maintain process efficie",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties focus on analysing productivity, leading teams and process improvement, clearly operations work; fits operations family; multiple duties and title show operations focus; no stronger category evident.",
+      "alternative": "",
+      "verified_quotes": [
+        "Analyse and implement corrective actions to make sure quality and productivity are at consistently high levels, and business objectives are met across all shifts - Support and lead a team and handle administrative work alongside building and supporting a strong team culture - Analyse performance and suggest process improvements to optimise work and improve customer service",
+        "Collaborate with other managers to standardise shift processes"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-17"
+    },
+    {
+      "id": "bee57d3d6ee3512ca3ed8e8422af03e0d5aef8c0999626858244cf701551a6f1",
+      "kind": "family",
+      "company": "ArpuPlus",
+      "title": "Video Editor & Filmmaking",
+      "source_url": "https://apply.workable.com/j/7DA8144001",
+      "job_url": "https://apply.workable.com/j/7DA8144001",
+      "job_fingerprint": "bc3b34a4769a302c8de4716164c048ff65790bb1db2eb0e3b73948345bd2215a",
+      "proposed": "graphic",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Edit promotional videos, trailers, teasers, and social media content for films, series, and entertainment campaigns Create platform and brand content optimized for digital and social channels",
+      "original_corroboration": "Select and assemble footage, graphics, music, sound effects, and motion elements to produce polished final assets Adapt content into multiple formats and aspect ratios for different platforms",
+      "source": "Title: Video Editor & Filmmaking Department: Shofha Duties: ed entertainment materials across digital and streaming platforms. Responsibilities Edit promotional videos, trailers, teasers, and social media content for films, series, and entertainment campaigns Create platform and brand content optimized for digital and social channels Collaborate closely with marketing, content, and creative teams to develop compelling visual storytelling Select and assemble footage, graphics, music, sound effects, and motion elements to produce polished final assets Adapt content into multiple formats and aspect ratios for different platforms Maintain brand consistency across all video content Manage multiple projects simultaneously while meeting tight deadlines Stay",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "fc500b81ea53f2b33a4aab35e4b6e9a951b5f2d27049ca250e3dacc38ce364e3",
+      "kind": "family",
+      "company": "Amazon Egypt",
+      "title": "Central Operations Support Executive, EF MENA",
+      "source_url": "https://www.amazon.jobs/en/jobs/10619803/central-operations-support-executive-ef-mena",
+      "job_url": "https://www.amazon.jobs/en/jobs/10619803/central-operations-support-executive-ef-mena",
+      "job_fingerprint": "c341cd60ef6d0a824b1d14599a45e5e40fc25f43f5603fcb24170a2143732bd0",
+      "proposed": "customer_success",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Provide operational support to sellers through outbound and inbound communication channels, including calls, emails, and virtual meetings, ensuring timely resolution of issues and inquiries.",
+      "original_corroboration": "Analyze operational performance metrics, identify root causes of defects, and implement corrective actions to i",
+      "source": "Title: Central Operations Support Executive, EF MENA Department: Duties: uld demonstrate strong communication skills, ownership, and a continuous improvement mindset to support sellers, reduce operational defects, and contribute to business growth and scalability. Key job responsibilities 1.Provide operational support to sellers through outbound and inbound communication channels, including calls, emails, and virtual meetings, ensuring timely resolution of issues and inquiries. 2.Act as the primary point of contact for sellers, partnering with internal stakeholders and external partners to resolve operational challenges and drive successful execution. 3.Analyze operational performance metrics, identify root causes of defects, and implement corrective actions to i",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "4e9ebdc8509b2eabcf1e31f8829a1ccfdfe09f4ef60fe670f5491bfe375fd771",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "Senior Auditor Financial and Operational",
+      "source_url": "https://apply.workable.com/j/A2EC58B499",
+      "job_url": "https://apply.workable.com/j/A2EC58B499",
+      "job_fingerprint": "ea20036bf991206246c1392408d77158bc1a859989b4897cc5f8076d60407009",
+      "proposed": "finance",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Finance",
+      "original_corroboration": "Evaluate control design and effectiveness; identify gaps, root causes, and business impact, coordinating with IT Audit on system-based controls",
+      "source": "Title: Senior Auditor Financial and Operational Department: Finance Duties: risk assessments, audit programs, and testing approach Evaluate control design and effectiveness; identify gaps, root causes, and business impact, coordinating with IT Audit on system-based controls Maintain quality work papers and stay current on audit practices, FRA regulations, and emerging risks Draft and discuss audit findings/reports with auditee management, and support the Audit Manager with reporting packages and performance tracking Maintain the issue tracking log and perform follow-up audits to confirm corrective actions, escalating overdue or high-risk issues Guide and coach junior auditors, support onboarding, and pursue CIA/CPA or equivalent certifications Build strong relation",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "846bc97ab0f1ccdf74cc1169a0d2e8fe0cc6c7b7b2c9a950950ccb0550e87651",
+      "kind": "family",
+      "company": "mylo by B.TECH",
+      "title": "CX Operations Senior Specialist",
+      "source_url": "https://apply.workable.com/j/6742E6B779",
+      "job_url": "https://apply.workable.com/j/6742E6B779",
+      "job_fingerprint": "141d32535d9dbf8fe8b2c3fb4858059a8024419b4a0a3bae6e658aee677c5324",
+      "proposed": "operations",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Operations",
+      "original_corroboration": "Build and maintain the CX dashboard using telephony reports, CRM data, and our BI tool. Ticket Reporting: Report ticket ageing and SLA breaches for the teams that resolve customer cases.",
+      "source": "Title: CX Operations Senior Specialist Department: Operations Duties: s reviews. Invoice & SLA Checks: Check the monthly invoice against the contract, roster, and actual performance, track SLAs, and keep a record of every variance and how it was resolved. CX Reporting: Build and maintain the CX dashboard using telephony reports, CRM data, and our BI tool. Ticket Reporting: Report ticket ageing and SLA breaches for the teams that resolve customer cases. Contact Reason Insights: Show what’s driving calls, what’s growing, and what can be fixed at the source. Forecasting & Staffing: Support volume forecasts, including campaigns and product launches, and advise on the headcount needed for the queues and what new channels can take off the phones. Requirements 1-2 ye",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "judge-token-reserve",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
+    },
+    {
+      "id": "fdf112357f2f0ce1001c3474f182a24bbe0fbc6a0c188c29e4a3d4ae633f5385",
+      "kind": "family",
+      "company": "Infomineo",
+      "title": "Finance - Finance Operations Associate - Cairo",
+      "source_url": "https://apply.workable.com/j/2951349E07",
+      "job_url": "https://apply.workable.com/j/2951349E07",
+      "job_fingerprint": "6ff7ae4d5091968c63abe3072cf7674f64e1c0818d8d6b46e0c95818a00f1dcd",
+      "proposed": "finance",
+      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Department: Finance",
+      "original_corroboration": "you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up within your scope",
+      "source": "Title: Finance - Finance Operations Associate - Cairo Department: Finance Duties: offices (Cairo, Casablanca, Mexico City, Dubai, Barcelona). Our proprietary AI orchestrator. Extensive knowledge assets combining 500,000+ delivered case studies and database subscriptions. Ready to build the next chapter of AI-driven insights with us? About this role As a Finance Operations Associate at Infomineo, you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up within your scope. This role requires sound technical discipline, good judgment, and the ability to work independently while coordinating with internal and external stakeholders.",
+      "day": "2026-12-17",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Dept listed as Finance and duties include transaction recording, reconciliations, reporting, cash control, compliance, meeting criteria.",
+      "alternative": "",
+      "verified_quotes": [
+        "Department: Finance",
+        "you own defined local finance operations processes end-to-end. You are responsible for accurate transaction recording, reconciliations, reporting support, cash position control, and compliance follow-up"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-17"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-16",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-17",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Mondia Group",
       "mylo by B.TECH",
