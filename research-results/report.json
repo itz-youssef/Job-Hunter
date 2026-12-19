@@ -3,9 +3,9 @@
   "mode": "shadow",
   "run_type": "daily",
   "production_unchanged": true,
-  "updated_at": "2026-12-18T08:29:53.948Z",
-  "cairo_day": "2026-12-18",
-  "preferred_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated_at": "2026-12-19T08:26:34.181Z",
+  "cairo_day": "2026-12-19",
+  "preferred_model": "gemini-4-hydrogen",
   "architecture": "independent-judge-fallback-v11",
   "first_slot": {
     "identity": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -18,7 +18,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -26,7 +26,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -34,7 +34,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -42,7 +42,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -50,7 +50,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -58,7 +58,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -66,7 +66,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -74,7 +74,15 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
+        "outcome": "success",
+        "tier": "normal",
+        "format_retry": false
+      },
+      {
+        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -91,31 +99,11 @@
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "invalid-model-schema",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "output-token-limit",
-        "tier": "normal"
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "semantic-judge",
-        "outcome": "failed",
-        "code": "invalid-model-schema",
+        "outcome": "success",
         "tier": "normal"
       }
     ],
-    "unavailable_models": [
-      "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "@cf/zai-org/glm-4.7-flash"
-    ]
+    "unavailable_models": []
   },
   "google_slot": {
     "identity": "gemini-4-hydrogen",
@@ -135,7 +123,7 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
         "code": "provider-http-503",
         "tier": "normal"
@@ -143,15 +131,22 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.8-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
-        "code": "request-timeout",
+        "code": "provider-http-503",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
+        "outcome": "success",
+        "tier": "normal"
+      },
+      {
+        "slot": "gemini-4-hydrogen",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "failed",
         "code": "request-timeout",
         "tier": "normal"
@@ -159,63 +154,49 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       }
@@ -243,59 +224,60 @@
   "evidence_preparation": {
     "model": "gemini-3.5-flash-lite",
     "planned": 17,
-    "completed": 7,
-    "excerpts_used": 4,
-    "fallback": 15,
-    "requests": 8
+    "completed": 17,
+    "excerpts_used": 13,
+    "fallback": 9,
+    "requests": 17
   },
   "companies_total": 60,
   "companies_reviewed": 10,
   "companies_with_evidence": 10,
-  "live_sources": 12,
+  "live_sources": 15,
   "job_documents": 33,
-  "proposals": 14,
-  "rejected": 14,
-  "validated": 0,
+  "proposals": 11,
+  "rejected": 10,
+  "validated": 1,
   "failed_batches": 0,
   "models_used": [
+    "gemini-3.6-flash",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "openai/gpt-oss-120b"
   ],
-  "model_requests": 24,
+  "model_requests": 22,
   "search_credits": 10,
   "semantic_validation": {
     "version": "semantic-process-v2",
     "eligible": 7,
     "selected": 7,
-    "reviewed": 0,
+    "reviewed": 1,
     "recovered": 0,
-    "requests": 4,
+    "requests": 2,
     "cache_hits": 0,
     "core_complete": true,
     "review_allowed": true,
-    "initial_rejected": 14,
+    "initial_rejected": 10,
     "policy": "all-eligible",
-    "proposals_total": 14,
-    "hard_blocked": 7,
-    "unreviewed": 7,
+    "proposals_total": 11,
+    "hard_blocked": 4,
+    "unreviewed": 6,
     "reviews": [
       {
-        "id": "24c9f26e85d5463df1442b1743fe41745580e8585520bee808c6c192778fd69f",
-        "kind": "career",
-        "company": "Talabat Egypt",
-        "title": "Supervisor Distribution Center - tMart",
-        "source_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
-        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
-        "job_fingerprint": "be5aac3d3a047d53def272385d73b2598a246e85ad1f559f77a041a70fc2d5a5",
-        "proposed": "junior",
+        "id": "606f667ad7536c4066d25f72ac52db34c85e63b9643b42c5b68d7ee38a6410c1",
+        "kind": "family",
+        "company": "Konecta Egypt",
+        "title": "CONSEILLER_E RELATION CLIENT F/H",
+        "source_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/Le-Mans-72/CONSEILLER-E-RELATION-CLIENT-F-H_JR0003009",
+        "job_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/Le-Mans-72/CONSEILLER-E-RELATION-CLIENT-F-H_JR0003009",
+        "job_fingerprint": "bdf8de734372ca68870a87bb996e9166da633af3a4a1d99ff89c7805d3550972",
+        "proposed": "customer_success",
         "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
-        "initial_reason": "missing-career-level-signal",
-        "original_quote": "Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir",
-        "original_corroboration": "",
-        "source": "Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir Reference 21da2435-f5b1-4dc0-a1ac-5ce4fab448d4 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply",
-        "day": "2026-12-18",
+        "initial_reason": "missing-job-family-anchor",
+        "original_quote": "nous accompagnons nos clients dans des secteurs variés : assurance, mobilité, services du quotidien… Nous recherchons 16 Conseillers en Relation Client F/H pour renforcer nos équipes",
+        "original_corroboration": "chaque client satisfait et chaque vente réussie se traduisent en reconnaissance et en primes concrètes",
+        "source": "Title: CONSEILLER_E RELATION CLIENT F/H Department: Duties: Chez Konecta, nous recrutons des talents engagés et passionnés Conseiller·e Relation Client (F/H) – Transformez vos talents en résultats Vous aimez convaincre, atteindre vos objectifs et voir vos efforts récompensés ? Chez Konecta , nous savons reconnaître la performance. Ici, chaque client satisfait et chaque vente réussie se traduisent en reconnaissance et en primes concrètes. Sur notre site du Mans , nous accompagnons nos clients dans des secteurs variés : assurance, mobilité, services du quotidien… Nous recherchons 16 Conseillers en Relation Client F/H pour renforcer nos équipes à partir du 04 janvier 2027 jusqu’au 31 mars 2027. Nous proposons des CDD pour renforcer nos équipes sur une p",
+        "day": "2026-12-19",
         "review_version": "semantic-process-v2",
         "verdict": "unavailable",
         "reason": "judge-token-reserve",
@@ -308,22 +290,22 @@
         "checks": null
       },
       {
-        "id": "875c8cc364d5f3fbad0e8494c7e606bcd31131d7ce6229252b21d46cc3cd5fed",
-        "kind": "career",
+        "id": "671b2af4a204e5a83173aa13eac24aca80ce4e1d2e7843c59b2f24628827e469",
+        "kind": "family",
         "company": "Talabat Egypt",
         "title": "Assistant Store Supervisor",
         "source_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
         "job_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
         "job_fingerprint": "33d8e568f767790ab251b594d3da71b83993dd0209e4d232dcf89a584c3be31e",
-        "proposed": "junior",
+        "proposed": "operations",
         "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
-        "initial_reason": "missing-career-level-signal",
-        "original_quote": "Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv",
-        "original_corroboration": "",
-        "source": "Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv Reference 3122513c-aea5-400c-b6ac-0a2de63ef669 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply",
-        "day": "2026-12-18",
+        "initial_reason": "missing-job-family-anchor",
+        "original_quote": "Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders",
+        "original_corroboration": "Job Category Operations",
+        "source": "Title: Assistant Store Supervisor Department: Duties: Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv Reference 3122513c-aea5-400c-b6ac-0a2de63ef669 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply",
+        "day": "2026-12-19",
         "review_version": "semantic-process-v2",
         "verdict": "unavailable",
         "reason": "judge-token-reserve",
@@ -336,63 +318,7 @@
         "checks": null
       },
       {
-        "id": "1f1d0f8578a753ba9139d87cf6e19d257166c9fcc429d49036859bf73b9a6d36",
-        "kind": "family",
-        "company": "Fab Minds Egypt",
-        "title": "Careers",
-        "source_url": "https://www.fab-minds.com/careers/customer-support-specialist",
-        "job_url": "https://www.fab-minds.com/careers/customer-support-specialist",
-        "job_fingerprint": "605a497fed7ccbe6a035b123f9597f9574d39435cdb4fbdf123eafd3debb0537",
-        "proposed": "customer_success",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "managing and responding to customer inquiries, comments, and messages on our social media platforms.",
-        "original_corroboration": "handling phone calls to confirm orders, resolving",
-        "source": "Title: Careers Department: Duties: Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team. The ideal candidate will be responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
-        "day": "2026-12-18",
-        "review_version": "semantic-process-v2",
-        "verdict": "unavailable",
-        "reason": "invalid-model-schema",
-        "decision": "human-review",
-        "judge_model": null,
-        "judge_slot": null,
-        "explanation": "",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": null
-      },
-      {
-        "id": "3948dbab2dfdb75a9d0017839868308be4fc29ddd572c42eb81aeee769de5b98",
-        "kind": "family",
-        "company": "ADCB Egypt",
-        "title": "Branch Relationship officer / Senior Branch Relationship officer",
-        "source_url": "https://www.adcb.com.eg/adcb_careers/branch-relationship-officer-senior-branch-relationship-officer/",
-        "job_url": "https://www.adcb.com.eg/adcb_careers/branch-relationship-officer-senior-branch-relationship-officer/",
-        "job_fingerprint": "4d2974838715ca29549d4323a0569da77c004c8b668928cffef2fdec2f1b95f4",
-        "proposed": "sales",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Establish and develop relationship with clients to introduce the bank’s products / services.",
-        "original_corroboration": "Promote and sell the bank’s products / service to potential and existing clients to achieve business target",
-        "source": "Title: Branch Relationship officer / Senior Branch Relationship officer Department: Duties: r / Senior Branch Relationship officer Branch Relationship officer / Senior Branch Relationship officer Branch Relationship officer / Senior Branch Relationship officer Job Description: Establish and develop relationship with clients to introduce the bank’s products / services. Promote and sell the bank’s products / service to potential and existing clients to achieve business target and maximize the bank’s profitability. Qualifications: University Degree in Finance, Economics, Business Administration, Commerce or a related field From 1 to 3 years of Experience in Customer service or Relationship Management in banking Apply Now Sign up to get the latest ADCB updates in your inbox Don’t miss",
-        "day": "2026-12-18",
-        "review_version": "semantic-process-v2",
-        "verdict": "unavailable",
-        "reason": "invalid-model-schema",
-        "decision": "human-review",
-        "judge_model": null,
-        "judge_slot": null,
-        "explanation": "",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": null
-      },
-      {
-        "id": "81b197c611573739a150154c3670630b36ba3271199a7c56d983b4266e2f0e72",
+        "id": "8f7e57e76b13b215b5d46e8e73082a2351f6d7db0735f549efa1a2b285fb7905",
         "kind": "family",
         "company": "Microsoft",
         "title": "Senior Applied Science Lead",
@@ -400,17 +326,17 @@
         "job_url": "https://apply.careers.microsoft.com/careers/job/1970393557038540",
         "job_fingerprint": "74fed42e50ce9f8626718c8a0ebfc8a2e4bbeb9c8c4a4f8ee492d76bccbc7cbb",
         "proposed": "ai_ml",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "corroboration-missing-family-anchor",
         "original_quote": "Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data.",
         "original_corroboration": "Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data.",
         "source": "Title: Senior Applied Science Lead Department: Duties: Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data. Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data. Address quality and trust challenges such as hallucination risk, stale data, and recommendation reliability. Define evaluation frameworks and experimentation strategies for conversational and proactive shopping scenarios, including offline metrics and online experiments. Partner closely with product, engineering, and design teams to translate mo",
-        "day": "2026-12-18",
+        "day": "2026-12-19",
         "review_version": "semantic-process-v2",
         "verdict": "unavailable",
-        "reason": "invalid-model-schema",
+        "reason": "judge-token-reserve",
         "decision": "human-review",
         "judge_model": null,
         "judge_slot": null,
@@ -420,7 +346,7 @@
         "checks": null
       },
       {
-        "id": "8b01264db5d06f15a0140a977690b5a14b375f9cddea71560dda538239686186",
+        "id": "9a8f71468531f13c90828448608fbca39b7a555354e59301acda81bdf25abfd3",
         "kind": "family",
         "company": "Valeo",
         "title": "System Design Engineer, POWER",
@@ -428,17 +354,17 @@
         "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/System-Design-Engineer--POWER_REQ2026081903",
         "job_fingerprint": "eedbdaee12d7870864a31ded8ba46d1e915d8ae396968a991f8f23a3d6aa32d4",
         "proposed": "embedded",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
         "original_quote": "Simulate Electromagnetic behavior of synchronous machines (PMSM,EESM) and the associated power electronics equipment (Inverters, DC/DC converters etc...)",
-        "original_corroboration": "Work with the system architect regarding the interfaces, and the system requirements in close coordination with the HW / SW / MD architects",
+        "original_corroboration": "Support the different stakeholders from SW, Sys, HW, Testing Conduct reviews for the SW Reqs, SW Architecture, System integration test cases, System Test cases",
         "source": "Title: System Design Engineer, POWER Department: Duties: lyze and Review detailed system requirements. Simulate Electromagnetic behavior of synchronous machines (PMSM,EESM) and the associated power electronics equipment (Inverters, DC/DC converters etc...) Create all the necessary technical documents, data sheets and descriptions, worst case analysis Work with the system architect regarding the interfaces, and the system requirements in close coordination with the HW / SW / MD architects Support the different stakeholders from SW, Sys, HW, Testing Conduct reviews for the SW Reqs, SW Architecture, System integration test cases, System Test cases Support the construction team in creating an efficient cross-project system architecture and ensuring co",
-        "day": "2026-12-18",
+        "day": "2026-12-19",
         "review_version": "semantic-process-v2",
         "verdict": "unavailable",
-        "reason": "judge-spare-budget-or-time-unavailable",
+        "reason": "judge-token-reserve",
         "decision": "human-review",
         "judge_model": null,
         "judge_slot": null,
@@ -448,25 +374,25 @@
         "checks": null
       },
       {
-        "id": "a0d9e27e7b3e0f56327f8d549a52c72b1b6d2e5ac76b425957394eb33d35381a",
+        "id": "c069eaf31aa94120e7470e4a04185c22853e4c74fc70e21122d87698ab4a58c1",
         "kind": "family",
-        "company": "Konecta Egypt",
-        "title": "RESPONSABLE OPERATIONNEL F/H",
-        "source_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/AMIENS-80/RESPONSABLE-OPERATIONNEL-F-H_JR0003136-1",
-        "job_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/AMIENS-80/RESPONSABLE-OPERATIONNEL-F-H_JR0003136-1",
-        "job_fingerprint": "57ac276030c7920ea07d312ed4bdee474b1a69fe27550591192e5dd59697f951",
+        "company": "Talabat Egypt",
+        "title": "Supervisor Distribution Center - tMart",
+        "source_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
+        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
+        "job_fingerprint": "be5aac3d3a047d53def272385d73b2598a246e85ad1f559f77a041a70fc2d5a5",
         "proposed": "operations",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Encadrer, motiver et animer une équipe de chef de plateau",
-        "original_corroboration": "Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau.",
-        "source": "Title: RESPONSABLE OPERATIONNEL F/H Department: Duties: Chez Konecta, nous recrutons des talents engagés et passionnés Operation Manager (F/H)– Rejoignez une entreprise dynamique Vous avez déjà piloté une équipe et vous aimez accompagner, motiver, et développer les talents ? Alors cette offre est faite pour vous. Chez Konecta, nous savons que la qualité de service passe par la qualité du management. Ce que vous ferez : Encadrer, motiver et animer une équipe de chef de plateau Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau. Contrôle des résultats, des analyses et contrôle des actions correctives proposée Assure l’interface entre les services opérationnels, informatiques",
-        "day": "2026-12-18",
+        "original_quote": "Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality",
+        "original_corroboration": "Job Category Logistics",
+        "source": "Title: Supervisor Distribution Center - tMart Department: Duties: Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir Reference 21da2435-f5b1-4dc0-a1ac-5ce4fab448d4 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply",
+        "day": "2026-12-19",
         "review_version": "semantic-process-v2",
         "verdict": "unavailable",
-        "reason": "judge-spare-budget-or-time-unavailable",
+        "reason": "judge-token-reserve",
         "decision": "human-review",
         "judge_model": null,
         "judge_slot": null,
@@ -474,73 +400,80 @@
         "alternative": "",
         "verified_quotes": [],
         "checks": null
+      },
+      {
+        "id": "c2c5c4b6da33c876c5540d23e7bbbb9246a28f471ee6c070b5f5cc3dcbf7072d",
+        "kind": "family",
+        "company": "Fab Minds Egypt",
+        "title": "Careers",
+        "source_url": "https://www.fab-minds.com/careers/customer-support-specialist",
+        "job_url": "https://www.fab-minds.com/careers/customer-support-specialist",
+        "job_fingerprint": "605a497fed7ccbe6a035b123f9597f9574d39435cdb4fbdf123eafd3debb0537",
+        "proposed": "customer_success",
+        "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "initial_status": "rejected",
+        "initial_reason": "missing-job-family-anchor",
+        "original_quote": "responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+        "original_corroboration": "Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team.",
+        "source": "Title: Careers Department: Duties: Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team. The ideal candidate will be responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+        "day": "2026-12-19",
+        "review_version": "semantic-process-v2",
+        "verdict": "unavailable",
+        "reason": "judge-token-reserve",
+        "decision": "human-review",
+        "judge_model": null,
+        "judge_slot": null,
+        "explanation": "",
+        "alternative": "",
+        "verified_quotes": [],
+        "checks": null
+      },
+      {
+        "id": "e5e80c355ce49c03d7a6bd88b1d5cb4f9dffd2bd83076bc898e00440b59b0eb4",
+        "kind": "career",
+        "company": "Fab Minds Egypt",
+        "title": "WandDo Shop - Careers",
+        "source_url": "https://www.fab-minds.com/careers/head-of-marketing",
+        "job_url": "https://www.fab-minds.com/careers/head-of-marketing",
+        "job_fingerprint": "a385766e775a56125f1611e8b3c862da7408acb837e5bf2b096979de8efe32c0",
+        "proposed": "senior",
+        "origin_model": "openai/gpt-oss-120b",
+        "origin_slot": "gemini-4-hydrogen",
+        "initial_status": "candidate",
+        "initial_reason": null,
+        "original_quote": "This is a senior marketing leadership role",
+        "original_corroboration": "",
+        "source": "irectly powers and proves. Every order, every preference, every demand signal feeds into it. This isn't just a consumer brand: it's the proof of concept for a new category of manufacturing. This is a senior marketing leadership role with two simultaneous mandates. Scale our strong and growing paid-media-driven revenue, doubling and tripling it with better ROAS. And build the kind of brand that earns its own gravity, where people seek WandDo out, share it, and buy from it because they believe in it, not because an ad found them. This role reports to the VP of Marketing & Business Development. This is a performance-based role. You will own WandDo's monthly revenue and growth number, judged on results. We are looking for someone who has already delivered at this scale: a proven track record of leading marketing for a recognized local brand, with real personal accountability for a revenue nu",
+        "day": "2026-12-19",
+        "review_version": "semantic-process-v2",
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "verdict": "uncertain",
+        "decision": "human-review",
+        "reason": "judge-evidence-not-grounded",
+        "explanation": "Explicit senior marketing leadership role reporting to VP Marketing with revenue ownership and proven track record requirement.",
+        "alternative": "",
+        "verified_quotes": [],
+        "checks": {
+          "primary_work": "pass",
+          "classification_fit": "pass",
+          "evidence_sufficiency": "pass",
+          "no_stronger_alternative": "pass"
+        },
+        "cache_hit": false,
+        "reviewed_day": "2026-12-19"
       }
     ]
   },
   "rejected_proposals_log": [
     {
       "company": "Talabat Egypt",
-      "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-career-level-signal",
-      "day": "2026-12-18",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "junior",
-        "family": "",
-        "job_title": "Assistant Store Supervisor",
-        "job_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
-        "evidence_id": "job-33d8e568f767790ab251b594d3da71b83993dd0209e4d232dcf89a584c3be31e",
-        "quote": "Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
-        "job_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
-        "job_title": "Assistant Store Supervisor",
-        "quote_found": true,
-        "source_excerpt": "Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv Reference 3122513c-aea5-400c-b6ac-0a2de63ef669 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply"
-      },
-      "semantic_review_id": "875c8cc364d5f3fbad0e8494c7e606bcd31131d7ce6229252b21d46cc3cd5fed",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Talabat Egypt",
-      "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-career-level-signal",
-      "day": "2026-12-18",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "junior",
-        "family": "",
-        "job_title": "Supervisor Distribution Center - tMart",
-        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
-        "evidence_id": "job-be5aac3d3a047d53def272385d73b2598a246e85ad1f559f77a041a70fc2d5a5",
-        "quote": "Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
-        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
-        "job_title": "Supervisor Distribution Center - tMart",
-        "quote_found": true,
-        "source_excerpt": "Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir Reference 21da2435-f5b1-4dc0-a1ac-5ce4fab448d4 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply"
-      },
-      "semantic_review_id": "24c9f26e85d5463df1442b1743fe41745580e8585520bee808c6c192778fd69f",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Talabat Egypt",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-18",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "missing-job-family-anchor",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -549,24 +482,54 @@
         "job_title": "Assistant Store Supervisor",
         "job_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
         "evidence_id": "job-33d8e568f767790ab251b594d3da71b83993dd0209e4d232dcf89a584c3be31e",
-        "quote": "Department: Operations",
-        "corroboration": ""
+        "quote": "Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders",
+        "corroboration": "Job Category Operations"
       },
       "evidence": {
         "url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
         "job_url": "https://careers.deliveryhero.com/job/assistant-store-supervisor-in-maadi-as-sarayat-al-gharbeyah-egypt-jid-10613",
         "job_title": "Assistant Store Supervisor",
-        "quote_found": false,
+        "quote_found": true,
         "source_excerpt": "Title: Assistant Store Supervisor Department: Duties: Assistant Store Supervisor Salary Location Maadi as Sarayat Al Gharbeyah, Egypt Job Category Operations Job Type Temporary Location Maadi as Sarayat Al Gharbeyah Remote working On-Site Brand talabat Description ● Responsible for the operations of the store during his shift, in terms of end to -end operation: managing staff, Ordering, Inbound receiving, stocking, Pick, and pack orders ● Assists Store superv Reference 3122513c-aea5-400c-b6ac-0a2de63ef669 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply"
-      }
+      },
+      "semantic_review_id": "671b2af4a204e5a83173aa13eac24aca80ce4e1d2e7843c59b2f24628827e469",
+      "semantic_decision": "human-review"
+    },
+    {
+      "company": "Talabat Egypt",
+      "kind": "family",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "missing-job-family-anchor",
+      "day": "2026-12-19",
+      "proposal": {
+        "kind": "family",
+        "alias": "",
+        "level": "",
+        "family": "operations",
+        "job_title": "Supervisor Distribution Center - tMart",
+        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
+        "evidence_id": "job-be5aac3d3a047d53def272385d73b2598a246e85ad1f559f77a041a70fc2d5a5",
+        "quote": "Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality",
+        "corroboration": "Job Category Logistics"
+      },
+      "evidence": {
+        "url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
+        "job_url": "https://careers.deliveryhero.com/job/supervisor-distribution-center-tmart-in-cairo-egypt-jid-11571",
+        "job_title": "Supervisor Distribution Center - tMart",
+        "quote_found": true,
+        "source_excerpt": "Title: Supervisor Distribution Center - tMart Department: Duties: Supervisor Distribution Center - tMart Salary Location Cairo, Egypt Job Category Logistics Job Type Temporary Location Cairo Remote working On-Site Brand talabat Description Responsible for running the DC operations which involves multiple functions like: Receiving, putaway, dispatch, inventory control & quality DC supervisor is responsible for DC level KPIs and is requir Reference 21da2435-f5b1-4dc0-a1ac-5ce4fab448d4 Expiry Date 01/01/0001 Author John Doe Author John Doe Apply Apply"
+      },
+      "semantic_review_id": "c069eaf31aa94120e7470e4a04185c22853e4c74fc70e21122d87698ab4a58c1",
+      "semantic_decision": "human-review"
     },
     {
       "company": "Konecta Egypt",
       "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "quote-length",
-      "day": "2026-12-18",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
+      "reason": "career-job-scope-not-explicit",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "career",
         "alias": "",
@@ -575,7 +538,7 @@
         "job_title": "RESPONSABLE OPERATIONNEL F/H",
         "job_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/AMIENS-80/RESPONSABLE-OPERATIONNEL-F-H_JR0003136-1",
         "evidence_id": "job-57ac276030c7920ea07d312ed4bdee474b1a69fe27550591192e5dd59697f951",
-        "quote": "Operation Manager (F/H)– Rejoignez une entreprise dynamique Vous avez déjà piloté une équipe et vous aimez accompagner, motiver, et développer les talents ? Alors cette offre est faite pour vous. Chez Konecta, nous savons que la qualité de service passe par la qualité du management. Ce que vous ferez : Encadrer, motiver et animer une équipe de chef de plateau Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau.",
+        "quote": "Operation Manager (F/H)– Rejoignez une entreprise dynamique",
         "corroboration": ""
       },
       "evidence": {
@@ -589,20 +552,20 @@
     {
       "company": "Konecta Egypt",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "sales",
+        "family": "customer_success",
         "job_title": "CONSEILLER_E RELATION CLIENT F/H",
         "job_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/Le-Mans-72/CONSEILLER-E-RELATION-CLIENT-F-H_JR0003009",
         "evidence_id": "job-bdf8de734372ca68870a87bb996e9166da633af3a4a1d99ff89c7805d3550972",
-        "quote": "Vous aimez convaincre, atteindre vos objectifs et voir vos efforts récompensés ?",
-        "corroboration": "Chaque client satisfait et chaque vente réussie se traduisent en reconnaissance et en primes concrètes."
+        "quote": "nous accompagnons nos clients dans des secteurs variés : assurance, mobilité, services du quotidien… Nous recherchons 16 Conseillers en Relation Client F/H pour renforcer nos équipes",
+        "corroboration": "chaque client satisfait et chaque vente réussie se traduisent en reconnaissance et en primes concrètes"
       },
       "evidence": {
         "url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/Le-Mans-72/CONSEILLER-E-RELATION-CLIENT-F-H_JR0003009",
@@ -610,15 +573,17 @@
         "job_title": "CONSEILLER_E RELATION CLIENT F/H",
         "quote_found": true,
         "source_excerpt": "Title: CONSEILLER_E RELATION CLIENT F/H Department: Duties: Chez Konecta, nous recrutons des talents engagés et passionnés Conseiller·e Relation Client (F/H) – Transformez vos talents en résultats Vous aimez convaincre, atteindre vos objectifs et voir vos efforts récompensés ? Chez Konecta , nous savons reconnaître la performance. Ici, chaque client satisfait et chaque vente réussie se traduisent en reconnaissance et en primes concrètes. Sur notre site du Mans , nous accompagnons nos clients dans des secteurs variés : assurance, mobilité, services du quotidien… Nous recherchons 16 Conseillers en Relation Client F/H pour renforcer nos équipes à partir du 04 janvier 2027 jusqu’au 31 mars 2027. Nous proposons des CDD pour renforcer nos équipes sur une p"
-      }
+      },
+      "semantic_review_id": "606f667ad7536c4066d25f72ac52db34c85e63b9643b42c5b68d7ee38a6410c1",
+      "semantic_decision": "human-review"
     },
     {
       "company": "Konecta Egypt",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -627,8 +592,8 @@
         "job_title": "RESPONSABLE OPERATIONNEL F/H",
         "job_url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/AMIENS-80/RESPONSABLE-OPERATIONNEL-F-H_JR0003136-1",
         "evidence_id": "job-57ac276030c7920ea07d312ed4bdee474b1a69fe27550591192e5dd59697f951",
-        "quote": "Encadrer, motiver et animer une équipe de chef de plateau",
-        "corroboration": "Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau."
+        "quote": "Encadrer, motiver et animer une équipe de chef de plateau Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau",
+        "corroboration": "Assure l'interface entre les services opérationnels, informatiques"
       },
       "evidence": {
         "url": "https://konectagroup.wd3.myworkdayjobs.com/Konecta/job/AMIENS-80/RESPONSABLE-OPERATIONNEL-F-H_JR0003136-1",
@@ -636,17 +601,15 @@
         "job_title": "RESPONSABLE OPERATIONNEL F/H",
         "quote_found": true,
         "source_excerpt": "Title: RESPONSABLE OPERATIONNEL F/H Department: Duties: Chez Konecta, nous recrutons des talents engagés et passionnés Operation Manager (F/H)– Rejoignez une entreprise dynamique Vous avez déjà piloté une équipe et vous aimez accompagner, motiver, et développer les talents ? Alors cette offre est faite pour vous. Chez Konecta, nous savons que la qualité de service passe par la qualité du management. Ce que vous ferez : Encadrer, motiver et animer une équipe de chef de plateau Suivre les indicateurs de performance (COPC CX, qualité, productivité, satisfaction) grâce aux remontées des chefs de plateau. Contrôle des résultats, des analyses et contrôle des actions correctives proposée Assure l’interface entre les services opérationnels, informatiques"
-      },
-      "semantic_review_id": "a0d9e27e7b3e0f56327f8d549a52c72b1b6d2e5ac76b425957394eb33d35381a",
-      "semantic_decision": "human-review"
+      }
     },
     {
       "company": "ADCB Egypt",
       "kind": "career",
-      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
       "reason": "career-job-scope-not-explicit",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "career",
         "alias": "",
@@ -655,7 +618,7 @@
         "job_title": "ADCB Academy",
         "job_url": "https://www.adcb.com.eg/adcb_careers/adcb-academy/",
         "evidence_id": "job-49e437f64e085f2372b5e81733dc20e6e5903019e522061860b27b6edc07fe1c",
-        "quote": "Qualifications: Bachelor degree in Business, Finance, Economics, Accounting or any relevant field. 0-1 Year of experience. Fresh Graduate Analytical, quantitative, interpersonal, written, and verbal communication skills.",
+        "quote": "0-1 Year of experience. Fresh Graduate",
         "corroboration": ""
       },
       "evidence": {
@@ -669,10 +632,10 @@
     {
       "company": "ADCB Egypt",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-18",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reason": "quote-not-in-source",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -681,78 +644,24 @@
         "job_title": "Branch Relationship officer / Senior Branch Relationship officer",
         "job_url": "https://www.adcb.com.eg/adcb_careers/branch-relationship-officer-senior-branch-relationship-officer/",
         "evidence_id": "job-4d2974838715ca29549d4323a0569da77c004c8b668928cffef2fdec2f1b95f4",
-        "quote": "Establish and develop relationship with clients to introduce the bank’s products / services.",
-        "corroboration": "Promote and sell the bank’s products / service to potential and existing clients to achieve business target"
+        "quote": "Establish and develop relationship with clients to introduce the bank's products / services. Promote and sell the bank's products / service to potential and existing clients to achieve business target and maximize the bank's profitability.",
+        "corroboration": "University Degree in Finance, Economics, Business Administration, Commerce or a related field From 1 to 3 years of Experience in Customer service or Relationship Management in banking"
       },
       "evidence": {
         "url": "https://www.adcb.com.eg/adcb_careers/branch-relationship-officer-senior-branch-relationship-officer/",
         "job_url": "https://www.adcb.com.eg/adcb_careers/branch-relationship-officer-senior-branch-relationship-officer/",
         "job_title": "Branch Relationship officer / Senior Branch Relationship officer",
-        "quote_found": true,
+        "quote_found": false,
         "source_excerpt": "Title: Branch Relationship officer / Senior Branch Relationship officer Department: Duties: r / Senior Branch Relationship officer Branch Relationship officer / Senior Branch Relationship officer Branch Relationship officer / Senior Branch Relationship officer Job Description: Establish and develop relationship with clients to introduce the bank’s products / services. Promote and sell the bank’s products / service to potential and existing clients to achieve business target and maximize the bank’s profitability. Qualifications: University Degree in Finance, Economics, Business Administration, Commerce or a related field From 1 to 3 years of Experience in Customer service or Relationship Management in banking Apply Now Sign up to get the latest ADCB updates in your inbox Don’t miss"
-      },
-      "semantic_review_id": "3948dbab2dfdb75a9d0017839868308be4fc29ddd572c42eb81aeee769de5b98",
-      "semantic_decision": "human-review"
+      }
     },
     {
       "company": "Fab Minds Egypt",
-      "kind": "career",
+      "kind": "family",
       "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "negative-or-optional-evidence",
-      "day": "2026-12-18",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "director_head_executive",
-        "family": "",
-        "job_title": "WandDo Shop - Careers",
-        "job_url": "https://www.fab-minds.com/careers/head-of-marketing",
-        "evidence_id": "job-a385766e775a56125f1611e8b3c862da7408acb837e5bf2b096979de8efe32c0",
-        "quote": "This is a senior marketing leadership role with two simultaneous mandates. Scale our strong and growing paid-media-driven revenue, doubling and tripling it with better ROAS. And build the kind of brand that earns its own gravity, where people seek WandDo out, share it, and buy from it because they believe in it, not because an ad found them. This role reports to the VP of Marketing & Business Development.",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://www.fab-minds.com/careers/head-of-marketing",
-        "job_url": "https://www.fab-minds.com/careers/head-of-marketing",
-        "job_title": "WandDo Shop - Careers",
-        "quote_found": true,
-        "source_excerpt": "irectly powers and proves. Every order, every preference, every demand signal feeds into it. This isn't just a consumer brand: it's the proof of concept for a new category of manufacturing. This is a senior marketing leadership role with two simultaneous mandates. Scale our strong and growing paid-media-driven revenue, doubling and tripling it with better ROAS. And build the kind of brand that earns its own gravity, where people seek WandDo out, share it, and buy from it because they believe in it, not because an ad found them. This role reports to the VP of Marketing & Business Development. This is a performance-based role. You will own WandDo's monthly revenue and growth number, judged on results. We are looking for someone who has already delivered at this scale: a proven track record of leading marketing for a recognized local brand, with real personal accountability for a revenue nu"
-      }
-    },
-    {
-      "company": "Fab Minds Egypt",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "dimension-already-known-or-unbound",
-      "day": "2026-12-18",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "marketing",
-        "job_title": "",
-        "job_url": null,
-        "evidence_id": "job-a385766e775a56125f1611e8b3c862da7408acb837e5bf2b096979de8efe32c0",
-        "quote": "Retention & Community: Own the post‑purchase relationship through WhatsApp‑led CRM.",
-        "corroboration": "Team Leadership: Directly manage: media buyer, performance marketer, content creator(s), and a CRM/retention specialist."
-      },
-      "evidence": {
-        "url": "https://www.fab-minds.com/careers/head-of-marketing",
-        "job_url": "https://www.fab-minds.com/careers/head-of-marketing",
-        "job_title": "WandDo Shop - Careers",
-        "quote_found": false,
-        "source_excerpt": "Title: WandDo Shop - Careers Department: Duties: story, not reactive discounting that trains buyers to wait for sales and quietly erodes what the brand stands for. Retention & Community: Own the post-purchase relationship through WhatsApp-led CRM. Build the system that treats every customer as a potential advocate, a repeat buyer at the next life moment, and a referral source. Team Leadership: Directly manage: media buyer, performance marketer, content creator(s), and a CRM/retention specialist. Set direction, develop capability, and hold the team accountable for output, not hours. Requirements 7+ years in marketing with a proven track record of personally owning a revenue number for a recognized local brand: real accountability for the r"
-      }
-    },
-    {
-      "company": "Fab Minds Egypt",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -761,8 +670,8 @@
         "job_title": "Careers",
         "job_url": "https://www.fab-minds.com/careers/customer-support-specialist",
         "evidence_id": "job-605a497fed7ccbe6a035b123f9597f9574d39435cdb4fbdf123eafd3debb0537",
-        "quote": "managing and responding to customer inquiries, comments, and messages on our social media platforms.",
-        "corroboration": "handling phone calls to confirm orders, resolving"
+        "quote": "responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving",
+        "corroboration": "Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team."
       },
       "evidence": {
         "url": "https://www.fab-minds.com/careers/customer-support-specialist",
@@ -771,16 +680,16 @@
         "quote_found": true,
         "source_excerpt": "Title: Careers Department: Duties: Customer Support Specialist | Fab-Minds Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Menu Home WandDo Features Pre-Order Pricing Careers Join Our Team About Who We Are Our Values Inside FabMinds Contact Us Careers Come work with us, and build the future ! Customer Support Specialist Cairo, Egypt Description FabMinds is seeking a dedicated Customer Support & Social Media Moderator to join our team. The ideal candidate will be responsible for managing and responding to customer inquiries, comments, and messages on our social media platforms. Additionally, this role involves handling phone calls to confirm orders, resolving"
       },
-      "semantic_review_id": "1f1d0f8578a753ba9139d87cf6e19d257166c9fcc429d49036859bf73b9a6d36",
+      "semantic_review_id": "c2c5c4b6da33c876c5540d23e7bbbb9246a28f471ee6c070b5f5cc3dcbf7072d",
       "semantic_decision": "human-review"
     },
     {
       "company": "Microsoft",
       "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
+      "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "reason": "corroboration-missing-family-anchor",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -799,42 +708,16 @@
         "quote_found": true,
         "source_excerpt": "Title: Senior Applied Science Lead Department: Duties: Design, build, and productionize machine learning models for product discovery, ranking, recommendation, and personalization using large-scale commerce and behavioral data. Develop LLM-based systems for conversational shopping, including prompt design, retrieval-augmented generation, tool orchestration, and grounding against structured commerce data. Address quality and trust challenges such as hallucination risk, stale data, and recommendation reliability. Define evaluation frameworks and experimentation strategies for conversational and proactive shopping scenarios, including offline metrics and online experiments. Partner closely with product, engineering, and design teams to translate mo"
       },
-      "semantic_review_id": "81b197c611573739a150154c3670630b36ba3271199a7c56d983b4266e2f0e72",
+      "semantic_review_id": "8f7e57e76b13b215b5d46e8e73082a2351f6d7db0735f549efa1a2b285fb7905",
       "semantic_decision": "human-review"
     },
     {
       "company": "Valeo",
-      "kind": "career",
+      "kind": "family",
       "actual_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-18",
-      "proposal": {
-        "kind": "career",
-        "alias": "",
-        "level": "senior",
-        "family": "",
-        "job_title": "AI Architect & Infrastructure (Cloud Solution), AI4ALL",
-        "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/Cloud-Solution-Architect--AI4All_REQ2025067018",
-        "evidence_id": "job-9101867357f022863f6ee191b5855b4e200eff244e201fed3750c185ae57f9ca",
-        "quote": "Required Qualifications : Bachelor's or Master's degree in Computer Science, Engineering, or a related field. 9+ years of experience in cloud engineering, infrastructure, DevOps, platform engineering, or solution architecture.",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/Cloud-Solution-Architect--AI4All_REQ2025067018",
-        "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/Cloud-Solution-Architect--AI4All_REQ2025067018",
-        "job_title": "AI Architect & Infrastructure (Cloud Solution), AI4ALL",
-        "quote_found": false,
-        "source_excerpt": "itecture reviews, mentor engineers, and collaborate with cross-functional Agile teams. Required Qualifications : Bachelor’s or Master’s degree in Computer Science, Engineering, or a related field. 9+ years of experience in cloud engineering, infrastructure, DevOps, platform engineering, or solution architecture. Strong hands-on experience with Google Cloud Platform . Experience working with hybrid or cross-cloud environments, such as AWS or Microsoft Azure. Hands-on experience working with agentic frameworks and AI orchestration tools (e.g., LangGraph, Google GenAI SDK/Agent Builder, Google ADK, AutoGen) to deploy autonomous AI agents Strong experience with Infrastructure as Code, preferably Terraform. Experience building CI/CD pipelines and GitHub Actions workflows. Knowledge of automated testing, code quality, security scanning, and deployment automation. Strong knowledge of cloud netw"
-      }
-    },
-    {
-      "company": "Valeo",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "proposal": {
         "kind": "family",
         "alias": "",
@@ -844,7 +727,7 @@
         "job_url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/System-Design-Engineer--POWER_REQ2026081903",
         "evidence_id": "job-eedbdaee12d7870864a31ded8ba46d1e915d8ae396968a991f8f23a3d6aa32d4",
         "quote": "Simulate Electromagnetic behavior of synchronous machines (PMSM,EESM) and the associated power electronics equipment (Inverters, DC/DC converters etc...)",
-        "corroboration": "Work with the system architect regarding the interfaces, and the system requirements in close coordination with the HW / SW / MD architects"
+        "corroboration": "Support the different stakeholders from SW, Sys, HW, Testing Conduct reviews for the SW Reqs, SW Architecture, System integration test cases, System Test cases"
       },
       "evidence": {
         "url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs/job/Cairo/System-Design-Engineer--POWER_REQ2026081903",
@@ -853,7 +736,7 @@
         "quote_found": true,
         "source_excerpt": "Title: System Design Engineer, POWER Department: Duties: lyze and Review detailed system requirements. Simulate Electromagnetic behavior of synchronous machines (PMSM,EESM) and the associated power electronics equipment (Inverters, DC/DC converters etc...) Create all the necessary technical documents, data sheets and descriptions, worst case analysis Work with the system architect regarding the interfaces, and the system requirements in close coordination with the HW / SW / MD architects Support the different stakeholders from SW, Sys, HW, Testing Conduct reviews for the SW Reqs, SW Architecture, System integration test cases, System Test cases Support the construction team in creating an efficient cross-project system architecture and ensuring co"
       },
-      "semantic_review_id": "8b01264db5d06f15a0140a977690b5a14b375f9cddea71560dda538239686186",
+      "semantic_review_id": "9a8f71468531f13c90828448608fbca39b7a555354e59301acda81bdf25abfd3",
       "semantic_decision": "human-review"
     }
   ],
@@ -867,19 +750,19 @@
     "conflicts": 0
   },
   "usage": {
-    "day": "2026-12-18",
-    "model_requests_today": 24,
+    "day": "2026-12-19",
+    "model_requests_today": 22,
     "model_request_limit": 124,
     "emergency_request_limit": 157,
-    "groq_next_token_release_at": "2026-12-19T08:19:52.095Z",
-    "preprocessing_requests_today": 8,
+    "groq_next_token_release_at": "2026-12-19T08:27:27.273Z",
+    "preprocessing_requests_today": 17,
     "per_model": {
       "gemini-4-hydrogen": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -893,18 +776,18 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T08:00:00.000Z",
-        "provider_reset_at": "2026-12-19T08:00:00.000Z",
-        "system_reset_at": "2026-12-19T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T08:00:00.000Z",
+        "provider_reset_at": "2026-12-20T08:00:00.000Z",
+        "system_reset_at": "2026-12-20T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T08:00:00.000Z"
       },
       "gemini-3.8-flash": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -918,74 +801,74 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T08:00:00.000Z",
-        "provider_reset_at": "2026-12-19T08:00:00.000Z",
-        "system_reset_at": "2026-12-19T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T08:00:00.000Z",
+        "provider_reset_at": "2026-12-20T08:00:00.000Z",
+        "system_reset_at": "2026-12-20T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T08:00:00.000Z"
       },
       "gemini-3.6-flash": {
-        "used_today": 1,
-        "provider_day_used": 1,
-        "system_used": 1,
+        "used_today": 2,
+        "provider_day_used": 2,
+        "system_used": 2,
         "limit": 18,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 17,
-        "benchmark_remaining": 7,
+        "remaining": 16,
+        "benchmark_remaining": 6,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 19,
         "emergency_remaining": 1,
         "emergency_used": 0,
         "provider_request_limit": 20,
-        "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T08:00:00.000Z",
-        "provider_reset_at": "2026-12-19T08:00:00.000Z",
-        "system_reset_at": "2026-12-19T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T08:00:00.000Z"
+        "estimated_provider_headroom": 18,
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T08:00:00.000Z",
+        "provider_reset_at": "2026-12-20T08:00:00.000Z",
+        "system_reset_at": "2026-12-20T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T08:00:00.000Z"
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "used_today": 10,
-        "provider_day_used": 10,
-        "system_used": 10,
+        "used_today": 11,
+        "provider_day_used": 11,
+        "system_used": 11,
         "limit": 40,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 30,
-        "benchmark_remaining": 20,
+        "remaining": 29,
+        "benchmark_remaining": 19,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 50,
-        "estimated_provider_headroom": 40,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T00:00:00.000Z",
-        "provider_reset_at": "2026-12-19T00:00:00.000Z",
-        "system_reset_at": "2026-12-19T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T00:00:00.000Z"
+        "estimated_provider_headroom": 39,
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T00:00:00.000Z",
+        "provider_reset_at": "2026-12-20T00:00:00.000Z",
+        "system_reset_at": "2026-12-20T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T00:00:00.000Z"
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "used_today": 2,
-        "provider_day_used": 2,
-        "system_used": 2,
+        "used_today": 0,
+        "provider_day_used": 0,
+        "system_used": 0,
         "limit": 20,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 18,
-        "benchmark_remaining": 8,
+        "remaining": 20,
+        "benchmark_remaining": 10,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
@@ -993,80 +876,80 @@
         "emergency_used": 0,
         "provider_request_limit": null,
         "estimated_provider_headroom": null,
-        "estimated_neurons_reserved": 800,
+        "estimated_neurons_reserved": 0,
         "neuron_system_limit": 8000,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T00:00:00.000Z",
-        "provider_reset_at": "2026-12-19T00:00:00.000Z",
-        "system_reset_at": "2026-12-19T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T00:00:00.000Z",
+        "provider_reset_at": "2026-12-20T00:00:00.000Z",
+        "system_reset_at": "2026-12-20T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T00:00:00.000Z"
       },
       "openai/gpt-oss-120b": {
-        "used_today": 9,
-        "provider_day_used": 9,
-        "system_used": 9,
+        "used_today": 7,
+        "provider_day_used": 7,
+        "system_used": 7,
         "limit": 30,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "local-utc-provider-rpd-unverified",
-        "remaining": 21,
-        "benchmark_remaining": 11,
+        "remaining": 23,
+        "benchmark_remaining": 13,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 60,
         "emergency_remaining": 30,
         "emergency_used": 0,
         "provider_request_limit": 1000,
-        "estimated_provider_headroom": 991,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T00:00:00.000Z",
-        "provider_reset_at": "2026-12-18T10:38:09.040Z",
-        "provider_reset_observed_at": "2026-12-18T08:28:33.040Z",
-        "provider_tpm_reset_at": "2026-12-18T08:28:44.035Z",
-        "provider_tpm_observed_at": "2026-12-18T08:28:33.040Z",
-        "system_reset_at": "2026-12-19T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T00:00:00.000Z"
+        "estimated_provider_headroom": 993,
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T00:00:00.000Z",
+        "provider_reset_at": "2026-12-19T10:07:07.452Z",
+        "provider_reset_observed_at": "2026-12-19T08:26:19.452Z",
+        "provider_tpm_reset_at": "2026-12-19T08:26:28.954Z",
+        "provider_tpm_observed_at": "2026-12-19T08:26:19.452Z",
+        "system_reset_at": "2026-12-20T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T00:00:00.000Z"
       },
       "gemini-3.5-flash-lite": {
-        "used_today": 8,
-        "provider_day_used": 8,
-        "system_used": 8,
+        "used_today": 17,
+        "provider_day_used": 17,
+        "system_used": 17,
         "limit": 200,
-        "provider_day": "2026-12-18",
+        "provider_day": "2026-12-19",
         "nightly_reserve": 20,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 192,
-        "benchmark_remaining": 172,
+        "remaining": 183,
+        "benchmark_remaining": 163,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 500,
-        "estimated_provider_headroom": 492,
-        "cairo_reset_at": "2026-12-18T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-19T08:00:00.000Z",
-        "provider_reset_at": "2026-12-19T08:00:00.000Z",
-        "system_reset_at": "2026-12-19T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-19T08:00:00.000Z"
+        "estimated_provider_headroom": 483,
+        "cairo_reset_at": "2026-12-19T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-20T08:00:00.000Z",
+        "provider_reset_at": "2026-12-20T08:00:00.000Z",
+        "system_reset_at": "2026-12-20T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-20T08:00:00.000Z"
       }
     },
-    "groq_tokens_rolling_24h": 13477,
+    "groq_tokens_rolling_24h": 9627,
     "groq_token_limit": 75000,
     "groq_token_nightly_reserve": 60000,
     "search_credits_today": 10,
-    "search_credits_month": 180
+    "search_credits_month": 190
   },
   "comparison": {
-    "catalog_jobs": 2296,
+    "catalog_jobs": 2297,
     "changed_level": 0,
     "changed_family": 12,
-    "baseline_unknown": 1342,
-    "shadow_unknown": 1333,
+    "baseline_unknown": 1340,
+    "shadow_unknown": 1331,
     "changes": [
       {
         "company": "Bosta",
@@ -1297,26 +1180,17 @@
       }
     }
   },
-  "model_diagnostics": [
-    {
-      "model": "gemini-3.5-flash-lite",
-      "stage": "evidence-extraction",
-      "code": "provider-http-503",
-      "companies": [
-        "Konecta Egypt"
-      ]
-    }
-  ],
+  "model_diagnostics": [],
   "model_benchmark": null,
   "note": "Only public employer data. Evidence checks and cross-model agreement are screening gates, not ground truth. Production never activated.",
   "unified": {
     "version": "480d2b568c5b8a8294175d089a3a841600bcd5fabfaec9061d832a9196fdb431",
     "approved": 4,
     "routing": {
-      "both": 281,
-      "family_only": 953,
+      "both": 278,
+      "family_only": 954,
       "career_only": 101,
-      "neither": 961
+      "neither": 964
     }
   }
 }
