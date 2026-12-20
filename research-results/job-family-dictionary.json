@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-19",
+  "version": "2026-12-20",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -519,6 +519,42 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
       "status": "cross-checked"
+    },
+    {
+      "key": "d68bd24949c24d371bce8f65c8fd46b73a31c7ae5a57d258171460956886ffe6",
+      "kind": "family",
+      "company": "Bosta",
+      "title": "Owned Fleet Senior Coordinator",
+      "job_fingerprint": "a1b9d9e6c41f0aacb264eece682e5491b264b5a0f32bbbdc70796ff871289a97",
+      "family": "operations",
+      "evidence": {
+        "url": "https://jobs.lever.co/Bosta/330cafca-a476-4a05-bf9a-f80b9da9b75a",
+        "quote": "Department: Operations",
+        "corroboration": "Official department: Operations",
+        "checked_at": "2026-12-20"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "65d839491d19f023bfa582c7101121f95c6964f7113af5715f39bb3b174cedf9",
+      "kind": "family",
+      "company": "Bosta",
+      "title": "Last Mile Hub Senior Coordinator - Sharkia",
+      "job_fingerprint": "018f195bcf82fbdc7e58ebdf53bb6ca109e63af1847bbde124dcd0d244daff56",
+      "family": "operations",
+      "evidence": {
+        "url": "https://jobs.lever.co/Bosta/5c794c14-b78f-40f0-9316-ddc8f0f88409",
+        "quote": "Department: Operations",
+        "corroboration": "Official department: Operations",
+        "checked_at": "2026-12-20"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ]
 }
