@@ -593,59 +593,59 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 200,
-    "day": "2026-12-20",
-    "model": 16,
+    "search": 210,
+    "day": "2026-12-21",
+    "model": 9,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
-        "day_count": 4,
-        "provider_count": 4,
-        "last_at": 1797754642887
-      },
-      "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1797754604557
+        "last_at": 1797841074377
+      },
+      "nvidia/nemotron-3-ultra-550b-a55b:free": {
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1797841002138
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
         "day_count": 13,
         "provider_count": 13,
-        "last_at": 1797755168057
+        "last_at": 1797841372058
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1797754898072
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1797841075826
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1797755012731
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1797841165832
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1797755232780
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1797841361805
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-20",
-        "provider_day": "2026-12-20",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1797754780214
+        "day": "2026-12-21",
+        "provider_day": "2026-12-21",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1797841002413
       }
     },
     "preprocess": 13,
@@ -666,26 +666,33 @@
       {
         "at": 1797755232780,
         "tokens": 1865
+      },
+      {
+        "at": 1797841166768,
+        "tokens": 798
+      },
+      {
+        "at": 1797841231783,
+        "tokens": 1207
+      },
+      {
+        "at": 1797841296798,
+        "tokens": 764
+      },
+      {
+        "at": 1797841361806,
+        "tokens": 1220
       }
     ],
-    "groq_provider_reset_at": "2026-12-20T09:10:25.686Z",
-    "groq_provider_reset_observed_at": "2026-12-20T08:27:13.686Z",
-    "groq_provider_tpm_reset_at": "2026-12-20T08:27:26.488Z",
-    "groq_provider_tpm_observed_at": "2026-12-20T08:27:13.686Z"
+    "groq_provider_reset_at": "2026-12-21T09:20:18.043Z",
+    "groq_provider_reset_observed_at": "2026-12-21T08:22:42.043Z",
+    "groq_provider_tpm_reset_at": "2026-12-21T08:22:53.540Z",
+    "groq_provider_tpm_observed_at": "2026-12-21T08:22:42.043Z"
   },
-  "cursor": 0,
-  "last_attempt": "2026-12-20",
+  "cursor": 10,
+  "last_attempt": "2026-12-21",
   "last_completed": "2026-12-19",
   "history": [
-    {
-      "day": "2026-11-25",
-      "run_type": "benchmark",
-      "status": "partial",
-      "model_requests": 6,
-      "validated": 0,
-      "changed_family": 0,
-      "changed_level": 0
-    },
     {
       "day": "2026-11-25",
       "run_type": "benchmark",
@@ -946,24 +953,18 @@
       "validated": 3,
       "changed_family": 12,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-21",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 9,
+      "validated": 0,
+      "changed_family": 11,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-20",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "VOIS",
-      "Bosta",
-      "Thndr",
-      "Klivvr",
-      "Emergence",
-      "Lean Technologies",
-      "Chatbase",
-      "Lua Global",
-      "IBM",
-      "Schneider Electric"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -6747,8 +6748,8 @@
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-20",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-21",
+    "model": "gemini-4-hydrogen",
     "names": [
       "VOIS",
       "Bosta",
