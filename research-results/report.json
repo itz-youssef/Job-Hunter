@@ -3,9 +3,9 @@
   "mode": "shadow",
   "run_type": "daily",
   "production_unchanged": true,
-  "updated_at": "2026-12-23T08:26:47.829Z",
-  "cairo_day": "2026-12-23",
-  "preferred_model": "gemini-4-hydrogen",
+  "updated_at": "2026-12-24T08:24:38.267Z",
+  "cairo_day": "2026-12-24",
+  "preferred_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "architecture": "independent-judge-fallback-v11",
   "first_slot": {
     "identity": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -18,16 +18,16 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
-        "code": "request-timeout",
+        "code": "provider-http-404",
         "tier": "normal",
         "format_retry": false
       },
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -35,7 +35,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal",
         "format_retry": false
@@ -43,40 +43,13 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
+        "stage": "semantic-judge",
         "outcome": "success",
-        "tier": "normal",
-        "format_retry": false
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal",
-        "format_retry": false
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal",
-        "format_retry": false
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "family",
-        "outcome": "failed",
-        "code": "output-token-limit",
-        "tier": "normal",
-        "format_retry": false
+        "tier": "normal"
       }
     ],
     "unavailable_models": [
-      "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "@cf/zai-org/glm-4.7-flash"
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
     ]
   },
   "google_slot": {
@@ -97,28 +70,14 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "career",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-4-hydrogen",
-        "stage": "career",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-4-hydrogen",
-        "stage": "career",
+        "stage": "family",
         "outcome": "failed",
         "code": "provider-http-503",
         "tier": "normal"
@@ -126,7 +85,7 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.8-flash",
-        "stage": "career",
+        "stage": "family",
         "outcome": "failed",
         "code": "provider-http-503",
         "tier": "normal"
@@ -134,43 +93,57 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.6-flash",
-        "stage": "career",
+        "stage": "family",
+        "outcome": "success",
+        "tier": "normal"
+      },
+      {
+        "slot": "gemini-4-hydrogen",
+        "model": "gemini-3.6-flash",
+        "stage": "family",
         "outcome": "failed",
-        "code": "provider-http-503",
+        "code": "request-timeout",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "career",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "semantic-judge",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
         "model": "openai/gpt-oss-120b",
-        "stage": "semantic-judge",
+        "stage": "family",
+        "outcome": "success",
+        "tier": "normal"
+      },
+      {
+        "slot": "gemini-4-hydrogen",
+        "model": "openai/gpt-oss-120b",
+        "stage": "family",
         "outcome": "success",
         "tier": "normal"
       }
@@ -185,117 +158,119 @@
   "companies_targeted": 10,
   "task_stats": {
     "career": {
-      "planned": 6,
-      "completed": 6,
-      "skipped": 4
+      "planned": 2,
+      "completed": 2,
+      "skipped": 8
     },
     "family": {
-      "planned": 9,
-      "completed": 5,
-      "skipped": 4
+      "planned": 8,
+      "completed": 8,
+      "skipped": 2
     }
   },
   "evidence_preparation": {
     "model": "gemini-3.5-flash-lite",
-    "planned": 15,
+    "planned": 10,
     "completed": 0,
     "excerpts_used": 0,
-    "fallback": 15,
+    "fallback": 10,
     "requests": 1
   },
   "companies_total": 60,
   "companies_reviewed": 10,
-  "companies_with_evidence": 10,
-  "live_sources": 12,
-  "job_documents": 30,
+  "companies_with_evidence": 9,
+  "live_sources": 3,
+  "job_documents": 28,
   "proposals": 7,
-  "rejected": 7,
-  "validated": 0,
-  "failed_batches": 1,
+  "rejected": 6,
+  "validated": 1,
+  "failed_batches": 0,
   "models_used": [
     "gemini-4-hydrogen",
-    "@cf/zai-org/glm-4.7-flash",
-    "openai/gpt-oss-120b"
+    "gemini-3.6-flash",
+    "openai/gpt-oss-120b",
+    "@cf/zai-org/glm-4.7-flash"
   ],
-  "model_requests": 18,
+  "model_requests": 15,
   "search_credits": 10,
   "semantic_validation": {
     "version": "semantic-process-v2",
-    "eligible": 6,
-    "selected": 6,
-    "reviewed": 6,
+    "eligible": 3,
+    "selected": 3,
+    "reviewed": 3,
     "recovered": 0,
-    "requests": 2,
+    "requests": 1,
     "cache_hits": 0,
     "core_complete": false,
     "review_allowed": true,
-    "initial_rejected": 7,
+    "initial_rejected": 6,
     "policy": "all-eligible",
     "proposals_total": 7,
-    "hard_blocked": 1,
+    "hard_blocked": 4,
     "unreviewed": 0,
     "reviews": [
       {
-        "id": "377f35dc34b0d727b9a233e08d30de5452519441a1e3b0ae4b370595facddcb1",
+        "id": "26667a994202a7bd0bc29a2902b50a5e0185afe5c0af0d4072dedcc60aa7fa20",
         "kind": "family",
-        "company": "Luxoft Egypt",
-        "title": "Databricks Software Architect Software/System Architecture",
-        "source_url": "https://career.luxoft.com/jobs/databricks-software-architect-28276",
-        "job_url": "https://career.luxoft.com/jobs/databricks-software-architect-28276",
-        "job_fingerprint": "18ddf8bfe378edfc5f1b62ba8288ba21a19b1074f5379f3f037bb2db4bf20b74",
-        "proposed": "software",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "company": "ITWorx",
+        "title": "Lead Technical Architect",
+        "source_url": "https://careers.itworx.com/job-details/2009",
+        "job_url": "https://careers.itworx.com/job-details/2009",
+        "job_fingerprint": "b3ce9ef1d16a1b534de4b0feabb26dc10fd9b35527382717ee82e7c2aea82fc5",
+        "proposed": "solutions",
+        "origin_model": "gemini-3.6-flash",
+        "origin_slot": "gemini-4-hydrogen",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Software/System Architecture",
-        "original_corroboration": "",
-        "source": "Title: Databricks Software Architect Software/System Architecture Department: Duties:",
-        "day": "2026-12-23",
+        "original_quote": "Provide detailed architecture and design for the suggested solution for customers",
+        "original_corroboration": "Provide design and architecture for the assigned proposals and projects",
+        "source": "Title: Lead Technical Architect Department: Duties: Job purpose: Provide detailed architecture and design for the suggested solution for customers; beside acting a mentor for the technical architects. Key accountabilities and decision ownership: Manage a complex/group of projects on a program level including a team of architects and senior architects under their leadership (as per the account) Provide design and architecture for the assigned proposals and projects Build reusable architecture artifacts Review the gathered requirements by the Business Analysis; ensure it is in line with the architecture design and apply modifications if needed Align with the technical lead on the architecture design to start the implementation process Rework an",
+        "day": "2026-12-24",
         "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
-        "verdict": "uncertain",
+        "judge_model": "@cf/zai-org/glm-4.7-flash",
+        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "verdict": "supported",
         "decision": "human-review",
         "reason": null,
-        "explanation": "Title only gives generic architecture label; no duties or department to confirm primary work or fit.",
+        "explanation": "Duties include architecture, design, and mentoring. Title 'Lead Technical Architect' confirms seniority. Fits 'solutions'.",
         "alternative": "",
         "verified_quotes": [
-          "Title: Databricks Software Architect Software/System Architecture"
+          "Provide detailed architecture and design for the suggested solution for customers",
+          "beside acting a mentor for the technical architects"
         ],
         "checks": {
-          "primary_work": "fail",
-          "classification_fit": "fail",
-          "evidence_sufficiency": "fail",
-          "no_stronger_alternative": "fail"
+          "primary_work": "pass",
+          "classification_fit": "pass",
+          "evidence_sufficiency": "pass",
+          "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-23"
+        "reviewed_day": "2026-12-24"
       },
       {
-        "id": "48ee80613a7fd8ed8c75f0c4a9aa37e655e76b309b3c35d70fa68f647cf179e0",
+        "id": "c03406f3f3a3e7414a2ba59c5d7cfa4179bc3fbac4ed2d6670150f38d8f3a7ee",
         "kind": "family",
-        "company": "Ericsson",
-        "title": "FSO Operation Manager",
-        "source_url": "https://jobs.ericsson.com/careers/job/563121777775548",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777775548",
-        "job_fingerprint": "7a178f10ff8dee03521c5f9f4afcdd7f27c485e4014b46ede42a35bc4096b181",
+        "company": "Breadfast",
+        "title": "Assistant Dark Store Manager II",
+        "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+        "job_fingerprint": "a582010d285d654254601b6dc9354c88fb15fd582f77582e7c5f14171498caa6",
         "proposed": "operations",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "origin_model": "gemini-4-hydrogen",
+        "origin_slot": "gemini-4-hydrogen",
         "initial_status": "rejected",
         "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Work closely with internal stakeholders and customers to understand their needs and expectations, and translate them into clear delivery commitments.",
-        "original_corroboration": "delivering site installation and commissioning services.",
-        "source": "Title: FSO Operation Manager Department: Duties: ## Join our Team About this opportunity: As FSO Operations Manager, you will lead a field operations unit responsible for delivering site installation and commissioning services. You will own the unit’s performance, financials, people and customer satisfaction, while building a culture that reflects Ericsson’s core values. What you will do: • Work closely with internal stakeholders and customers to understand their needs and expectations, and translate them into clear delivery commitments. • Drive operational performance and customer excellence across the unit. • Own the unit’s KPIs: set targets, track results and take corrective action where needed. • Lead and develop the team, fostering a",
-        "day": "2026-12-23",
+        "original_quote": "Ensure orders are being filled and shipped timely and accurately.",
+        "original_corroboration": "Effectively monitors the flow of goods through the stock management system.",
+        "source": "Title: Assistant Dark Store Manager II Department: Duties: nsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurately. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of cus",
+        "day": "2026-12-24",
         "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
+        "judge_model": "@cf/zai-org/glm-4.7-flash",
+        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "verdict": "uncertain",
         "decision": "human-review",
         "reason": "judge-evidence-not-grounded",
-        "explanation": "Duties describe leading field ops, delivering installations and managing performance—core operations work matching proposed family.",
+        "explanation": "Duties focus on order fulfillment, logistics, and quality control. Title 'Assistant Dark Store Manager II' confirms level. Fits 'operations'.",
         "alternative": "",
         "verified_quotes": [],
         "checks": {
@@ -305,36 +280,36 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-23"
+        "reviewed_day": "2026-12-24"
       },
       {
-        "id": "51079bff31a3f6a87d5a0534f2a0e5b1e41f64f2a0a55d2eadb1f8cdc3317d4d",
+        "id": "9ab084412cbbe0a8ac75734914f6ab8160529f9798d99381dd61e4a667bc094f",
         "kind": "family",
-        "company": "DXC Technology",
-        "title": "Temenos Functional Test Lead",
-        "source_url": "https://careers.dxc.com/job/24323444/temenos-functional-test-lead-cairo-eg/",
-        "job_url": "https://careers.dxc.com/job/24323444/temenos-functional-test-lead-cairo-eg/",
-        "job_fingerprint": "21180c9d8292cb5c9ac0ed791a838d32d8a5c259657093923711df8c595d3e8a",
-        "proposed": "qa",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "initial_status": "rejected",
-        "initial_reason": "corroboration-missing-family-anchor",
-        "original_quote": "Lead execution of functional testing and coordinate: System Testing System Integration Testing (SIT) End-to-End Testing Regression Testing User Acceptance Testing (UAT) support",
-        "original_corroboration": "Ensure adequate testing of positive, negative, exception and boundary scenarios",
-        "source": "Title: Temenos Functional Test Lead Department: Duties: and solution designs to ensure adequate test coverage. Identify functional test scenarios based on requirements and end-to-end business processes. Coordinate preparation and review of: Test scenarios Test cases Test data Expected results Requirements traceability Lead execution of functional testing and coordinate: System Testing System Integration Testing (SIT) End-to-End Testing Regression Testing User Acceptance Testing (UAT) support Ensure adequate testing of positive, negative, exception and boundary scenarios . Coordinate testing across Temenos and integrated systems. Validate end-to-end business flows across channels, integration layers, Temenos Transact and downstream systems. Manage",
-        "day": "2026-12-23",
+        "company": "Siemens",
+        "title": "Genesis Program Egypt - Associate Consultant",
+        "source_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+        "job_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+        "job_fingerprint": "ec2065c14cbe0efb070d72742af82d30a1c4e9803c4dc79b771af74ce2be616b",
+        "proposed": "project",
+        "origin_model": "openai/gpt-oss-120b",
+        "origin_slot": "gemini-4-hydrogen",
+        "initial_status": "candidate",
+        "initial_reason": null,
+        "original_quote": "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
+        "original_corroboration": "Support project documentation in accordance with the Project Management Methodology.",
+        "source": "Title: Genesis Program Egypt - Associate Consultant Department: Duties: targets and promptly escalate critical issues. + Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers. + Investigate issues through root cause analysis and support their resolution. + Install and configure development environments and solutions for testing and support purposes. + Support configuration, customization, and testing activities as part of project deliverables. + Provide accurate and timely information and feedback to project teams. + Support project documentation in accordance with the Project Management Methodology. + Create and maintain knowledge articles, including documenting soluti",
+        "day": "2026-12-24",
         "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
+        "judge_model": "@cf/zai-org/glm-4.7-flash",
+        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "verdict": "supported",
-        "decision": "human-review",
+        "decision": "audit-supported",
         "reason": null,
-        "explanation": "Responsibilities list multiple testing activities (functional, system, integration, UAT) clearly QA primary work, fitting proposed family.",
+        "explanation": "Duties involve case management, documentation, and configuration. Title 'Genesis Program Egypt - Associate Consultant' confirms program eligibility. Fits 'project'.",
         "alternative": "",
         "verified_quotes": [
-          "Lead execution of functional testing and coordinate: System Testing System Integration Testing (SIT) End-to-End Testing Regression Testing User Acceptance Testing (UAT) support",
-          "Ensure adequate testing of positive, negative, exception and boundary scenarios"
+          "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
+          "Support project documentation in accordance with the Project Management Methodology."
         ],
         "checks": {
           "primary_work": "pass",
@@ -343,370 +318,220 @@
           "no_stronger_alternative": "pass"
         },
         "cache_hit": false,
-        "reviewed_day": "2026-12-23"
-      },
-      {
-        "id": "5f7ed6be3312c592daf66ef8367eeb9eb5cb1b573a75857bc817760ddb2a70d4",
-        "kind": "family",
-        "company": "Ericsson",
-        "title": "CS and IMS Core Specialist",
-        "source_url": "https://jobs.ericsson.com/careers/job/563121777513923",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777513923",
-        "job_fingerprint": "39afbb520f58f4061b52df910d4c91c873fd5829f3623215d6ae87488da1cf21",
-        "proposed": "network",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Analyze approved designs and prepare detailed implementation plans.",
-        "original_corroboration": "ensuring safe integration, migration, upgrade, and deployment of Core Network solutions within a live production environment.",
-        "source": "Title: CS and IMS Core Specialist Department: Duties: s into tested and executable implementation packages, ensuring safe integration, migration, upgrade, and deployment of Core Network solutions within a live production environment. What you will do: • Analyze approved designs and prepare detailed implementation plans. • Develop and validate configuration scripts, MOPs, test plans, and rollback procedures. • Execute software upgrades, migrations, feature activations, node expansions, and integrations. • Perform pre-checks, health checks, post-checks, and technical validations. • Conduct integration, interoperability, and acceptance testing. • Troubleshoot signaling, configuration, and service issues across Core domains. • Support CAB reviews,",
-        "day": "2026-12-23",
-        "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Duties involve analyzing designs, preparing implementation plans and deploying Core Network solutions, clearly primary network work and fits the network family.",
-        "alternative": "",
-        "verified_quotes": [
-          "Analyze approved designs and prepare detailed implementation plans.",
-          "ensuring safe integration, migration, upgrade, and deployment of Core Network solutions within a live production environment."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-23"
-      },
-      {
-        "id": "6a5f8d509bcc8d3580ed7f8fa1fd14094f8299c13da9fc52c1367cf7388cd1a5",
-        "kind": "family",
-        "company": "Capgemini Egypt",
-        "title": "Global Buyer - Facility - French Speaker",
-        "source_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
-        "job_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
-        "job_fingerprint": "aea22c88f6fc0385f90ea12ae0bc91bd5b4e257a0977915352b4ad431814b876",
-        "proposed": "operations",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)",
-        "original_corroboration": "Gestion des fournisseurs",
-        "source": "Title: Global Buyer - Facility - French Speaker Department: Duties: cution des projets achats et la génération d’économies- Garantir la qualité de service et la conformitéMissions principales1. Sourcing & exécution achats- Conduire des appels d’offres (RFI/RFP), de l’analyse du besoin à la sélection fournisseur- Participer aux négociations commerciales et contractuelles- Contribuer à la contractualisation en lien avec les équipes juridiques2. Gestion des fournisseurs- Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)- Suivre la performance (qualité, coûts, délais)- Contribuer à la gestion et à la mise à jour du panel fournisseurs (PSL)3. Support au pilotage de catégorie- Participer à la mise en œuvre des st",
-        "day": "2026-12-23",
-        "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Responsibilities include operational follow‑up of facility suppliers and performance tracking, constituting core operations work.",
-        "alternative": "",
-        "verified_quotes": [
-          "Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)",
-          "Gestion des fournisseurs"
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-23"
-      },
-      {
-        "id": "f387482f0527059b8908de75d80608b1602600ccbd34e3dd9af6cdc3516a48bc",
-        "kind": "family",
-        "company": "DXC Technology",
-        "title": "Lead Technical Architect",
-        "source_url": "https://careers.dxc.com/job/24095634/lead-technical-architect-cairo-eg/",
-        "job_url": "https://careers.dxc.com/job/24095634/lead-technical-architect-cairo-eg/",
-        "job_fingerprint": "0b668c8cf571dd3344fafdafd91d0f50bd0ef450c3017b323d43e457bb61f5a6",
-        "proposed": "software",
-        "origin_model": "@cf/zai-org/glm-4.7-flash",
-        "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Collaborate with Temenos & Bank team to validate the Client Configuration Environment (CCE) and initial build setups, managing technical risks and dependency logs.",
-        "original_corroboration": "Enterprise Integration & Middleware: Hands-on knowledge of Apache Kafka/AWS MSK, Enterprise Service Bus (ESB), Payment Gateway (CPG) abstraction layers, and microservices design patte",
-        "source": "Title: Lead Technical Architect Department: Duties: nos design standards without impacting core upgradeability. Environment & Release Architecture: Collaborate with Temenos & Bank team to validate the Client Configuration Environment (CCE) and initial build setups, managing technical risks and dependency logs. Technical & Functional Skills Expert-level knowledge of Temenos Transact R23+ Technology architecture , TAFJ and experience with Amazon Cloud Deployments. Deep expertise in IRIS (REST) , Integration Framework (IF) , Design Studio and Temenos Data Hub (TDH) Enterprise Integration & Middleware: Hands-on knowledge of Apache Kafka/AWS MSK, Enterprise Service Bus (ESB), Payment Gateway (CPG) abstraction layers, and microservices design patte",
-        "day": "2026-12-23",
-        "review_version": "semantic-process-v2",
-        "judge_model": "openai/gpt-oss-120b",
-        "judge_slot": "gemini-4-hydrogen",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Role centers on architecture, integration and micro‑services design for Temenos platforms, primary software engineering work.",
-        "alternative": "",
-        "verified_quotes": [
-          "Collaborate with Temenos & Bank team to validate the Client Configuration Environment (CCE) and initial build setups, managing technical risks and dependency logs.",
-          "Enterprise Integration & Middleware: Hands-on knowledge of Apache Kafka/AWS MSK, Enterprise Service Bus (ESB), Payment Gateway (CPG) abstraction layers, and microservices design patte"
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-23"
+        "reviewed_day": "2026-12-24"
       }
     ]
   },
   "rejected_proposals_log": [
     {
-      "company": "Ericsson",
+      "company": "Breadfast",
       "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "actual_model": "gemini-4-hydrogen",
+      "voting_slot": "gemini-4-hydrogen",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-23",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "network",
-        "job_title": "CS and IMS Core Specialist",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777513923",
-        "evidence_id": "job-39afbb520f58f4061b52df910d4c91c873fd5829f3623215d6ae87488da1cf21",
-        "quote": "Analyze approved designs and prepare detailed implementation plans.",
-        "corroboration": "ensuring safe integration, migration, upgrade, and deployment of Core Network solutions within a live production environment."
-      },
-      "evidence": {
-        "url": "https://jobs.ericsson.com/careers/job/563121777513923",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777513923",
-        "job_title": "CS and IMS Core Specialist",
-        "quote_found": true,
-        "source_excerpt": "Title: CS and IMS Core Specialist Department: Duties: s into tested and executable implementation packages, ensuring safe integration, migration, upgrade, and deployment of Core Network solutions within a live production environment. What you will do: • Analyze approved designs and prepare detailed implementation plans. • Develop and validate configuration scripts, MOPs, test plans, and rollback procedures. • Execute software upgrades, migrations, feature activations, node expansions, and integrations. • Perform pre-checks, health checks, post-checks, and technical validations. • Conduct integration, interoperability, and acceptance testing. • Troubleshoot signaling, configuration, and service issues across Core domains. • Support CAB reviews,"
-      },
-      "semantic_review_id": "5f7ed6be3312c592daf66ef8367eeb9eb5cb1b573a75857bc817760ddb2a70d4",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Ericsson",
-      "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-23",
+      "day": "2026-12-24",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
         "family": "operations",
-        "job_title": "FSO Operation Manager",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777775548",
-        "evidence_id": "job-7a178f10ff8dee03521c5f9f4afcdd7f27c485e4014b46ede42a35bc4096b181",
-        "quote": "Work closely with internal stakeholders and customers to understand their needs and expectations, and translate them into clear delivery commitments.",
-        "corroboration": "delivering site installation and commissioning services."
+        "job_title": "Assistant Dark Store Manager II",
+        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+        "evidence_id": "job-a582010d285d654254601b6dc9354c88fb15fd582f77582e7c5f14171498caa6",
+        "quote": "Ensure orders are being filled and shipped timely and accurately.",
+        "corroboration": "Effectively monitors the flow of goods through the stock management system."
       },
       "evidence": {
-        "url": "https://jobs.ericsson.com/careers/job/563121777775548",
-        "job_url": "https://jobs.ericsson.com/careers/job/563121777775548",
-        "job_title": "FSO Operation Manager",
+        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+        "job_title": "Assistant Dark Store Manager II",
         "quote_found": true,
-        "source_excerpt": "Title: FSO Operation Manager Department: Duties: ## Join our Team About this opportunity: As FSO Operations Manager, you will lead a field operations unit responsible for delivering site installation and commissioning services. You will own the unit’s performance, financials, people and customer satisfaction, while building a culture that reflects Ericsson’s core values. What you will do: • Work closely with internal stakeholders and customers to understand their needs and expectations, and translate them into clear delivery commitments. • Drive operational performance and customer excellence across the unit. • Own the unit’s KPIs: set targets, track results and take corrective action where needed. • Lead and develop the team, fostering a"
+        "source_excerpt": "Title: Assistant Dark Store Manager II Department: Duties: nsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurately. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of cus"
       },
-      "semantic_review_id": "48ee80613a7fd8ed8c75f0c4a9aa37e655e76b309b3c35d70fa68f647cf179e0",
+      "semantic_review_id": "c03406f3f3a3e7414a2ba59c5d7cfa4179bc3fbac4ed2d6670150f38d8f3a7ee",
       "semantic_decision": "human-review"
     },
     {
-      "company": "Capgemini Egypt",
+      "company": "ITWorx",
       "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "corroboration-not-independent",
-      "day": "2026-12-23",
+      "actual_model": "gemini-3.6-flash",
+      "voting_slot": "gemini-4-hydrogen",
+      "reason": "missing-job-family-anchor",
+      "day": "2026-12-24",
+      "proposal": {
+        "kind": "family",
+        "alias": "",
+        "level": "",
+        "family": "solutions",
+        "job_title": "Lead Technical Architect",
+        "job_url": "https://careers.itworx.com/job-details/2009",
+        "evidence_id": "job-b3ce9ef1d16a1b534de4b0feabb26dc10fd9b35527382717ee82e7c2aea82fc5",
+        "quote": "Provide detailed architecture and design for the suggested solution for customers",
+        "corroboration": "Provide design and architecture for the assigned proposals and projects"
+      },
+      "evidence": {
+        "url": "https://careers.itworx.com/job-details/2009",
+        "job_url": "https://careers.itworx.com/job-details/2009",
+        "job_title": "Lead Technical Architect",
+        "quote_found": true,
+        "source_excerpt": "Title: Lead Technical Architect Department: Duties: Job purpose: Provide detailed architecture and design for the suggested solution for customers; beside acting a mentor for the technical architects. Key accountabilities and decision ownership: Manage a complex/group of projects on a program level including a team of architects and senior architects under their leadership (as per the account) Provide design and architecture for the assigned proposals and projects Build reusable architecture artifacts Review the gathered requirements by the Business Analysis; ensure it is in line with the architecture design and apply modifications if needed Align with the technical lead on the architecture design to start the implementation process Rework an"
+      },
+      "semantic_review_id": "26667a994202a7bd0bc29a2902b50a5e0185afe5c0af0d4072dedcc60aa7fa20",
+      "semantic_decision": "human-review"
+    },
+    {
+      "company": "Sumerge",
+      "kind": "family",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
+      "reason": "missing-duty-signal",
+      "day": "2026-12-24",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
         "family": "finance",
-        "job_title": "Flying Squad Finance Specialist (German)",
-        "job_url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
-        "evidence_id": "job-c87669c142ce162fb437567e3b3651f25096265908725b3b4e47f592e0902bdb",
-        "quote": "provide flexible finance and accounting support across multiple client engagements",
-        "corroboration": "finance and accounting support"
+        "job_title": "FP&A Analyst",
+        "job_url": "https://apply.workable.com/j/6388FCC0E0",
+        "evidence_id": "job-66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
+        "quote": "Department: Finance & Accounting",
+        "corroboration": "support financial decision-making through budgeting, forecasting, financial analysis, and management reporting"
       },
       "evidence": {
-        "url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
-        "job_url": "https://careers.capgemini.com/job/Cairo-Flying-Squad-Finance-Specialist-%28German%29/1404166733/",
-        "job_title": "Flying Squad Finance Specialist (German)",
+        "url": "https://apply.workable.com/j/6388FCC0E0",
+        "job_url": "https://apply.workable.com/j/6388FCC0E0",
+        "job_title": "FP&A Analyst",
         "quote_found": true,
-        "source_excerpt": "Title: Flying Squad Finance Specialist (German) Department: Duties: About Company: Choosing Capgemini means choosing a company where you will be empowered to shape your career according to your aspirations. With the support and inspiration of a global community of experts, you will be able to reimagine your future. Join us to redefine the boundaries of what is possible, help unlock the value of technology for leading organizations, and contribute to building a more sustainable and inclusive world.Your Role & Responsibilities: We are seeking a Flying Squad Finance Specialist to join our growing team in Egypt. In this role, you will provide flexible finance and accounting support across multiple client engagements, projects, and business-critical situations. Y"
+        "source_excerpt": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
       }
     },
     {
-      "company": "Capgemini Egypt",
+      "company": "Siemens",
       "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
       "reason": "missing-job-family-anchor",
-      "day": "2026-12-23",
+      "day": "2026-12-24",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
-        "family": "operations",
-        "job_title": "Global Buyer - Facility - French Speaker",
-        "job_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
-        "evidence_id": "job-aea22c88f6fc0385f90ea12ae0bc91bd5b4e257a0977915352b4ad431814b876",
-        "quote": "Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)",
-        "corroboration": "Gestion des fournisseurs"
+        "family": "project",
+        "job_title": "Associate Consultant",
+        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
+        "evidence_id": "job-354813b0d7b115663733fdd15a6749c10032a37ca3e4309a5cf028de746227ea",
+        "quote": "Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a",
+        "corroboration": "Main Responsibilities: Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a"
       },
       "evidence": {
-        "url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
-        "job_url": "https://careers.capgemini.com/job/Cairo-Global-Buyer-Facility-French-Speaker/1440827833/",
-        "job_title": "Global Buyer - Facility - French Speaker",
+        "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
+        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
+        "job_title": "Associate Consultant",
         "quote_found": true,
-        "source_excerpt": "Title: Global Buyer - Facility - French Speaker Department: Duties: cution des projets achats et la génération d’économies- Garantir la qualité de service et la conformitéMissions principales1. Sourcing & exécution achats- Conduire des appels d’offres (RFI/RFP), de l’analyse du besoin à la sélection fournisseur- Participer aux négociations commerciales et contractuelles- Contribuer à la contractualisation en lien avec les équipes juridiques2. Gestion des fournisseurs- Assurer le suivi opérationnel des fournisseurs (facility managers, brokers, prestataires immobiliers)- Suivre la performance (qualité, coûts, délais)- Contribuer à la gestion et à la mise à jour du panel fournisseurs (PSL)3. Support au pilotage de catégorie- Participer à la mise en œuvre des st"
-      },
-      "semantic_review_id": "6a5f8d509bcc8d3580ed7f8fa1fd14094f8299c13da9fc52c1367cf7388cd1a5",
-      "semantic_decision": "human-review"
+        "source_excerpt": "Title: Associate Consultant Department: Duties: Employer career level: Early Professional. Siemens Digital Industries Software is a global leader in driving transformation through digital enterprise engineering, manufacturing, and electronics design. Our EDA (Electronic Design Automation) division provides software and hardware verification solutions that help companies around the world deliver high-performance electronic products to market faster and more efficiently. Position Overview The Consulting team is seeking an Associate Consultant to join the team in Cairo, Egypt. Main Responsibilities: Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a"
+      }
     },
     {
-      "company": "DXC Technology",
+      "company": "BlackStone eIT",
       "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-23",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
+      "reason": "quote-not-in-source",
+      "day": "2026-12-24",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
         "family": "software",
-        "job_title": "Lead Technical Architect",
-        "job_url": "https://careers.dxc.com/job/24095634/lead-technical-architect-cairo-eg/",
-        "evidence_id": "job-0b668c8cf571dd3344fafdafd91d0f50bd0ef450c3017b323d43e457bb61f5a6",
-        "quote": "Collaborate with Temenos & Bank team to validate the Client Configuration Environment (CCE) and initial build setups, managing technical risks and dependency logs.",
-        "corroboration": "Enterprise Integration & Middleware: Hands-on knowledge of Apache Kafka/AWS MSK, Enterprise Service Bus (ESB), Payment Gateway (CPG) abstraction layers, and microservices design patte"
+        "job_title": "Senior Developer MSD (Microsoft Dynamics)",
+        "job_url": "https://apply.workable.com/j/4309AF1692",
+        "evidence_id": "job-e39e3eae21ae47352bb5a9f224cf549ed6e67e827741b39c1ae3cff3d445f9a1",
+        "quote": "Extensive hands‑on development across Sales, Customer Service, Customer Voice, and Power Pages.",
+        "corroboration": "Manage seamless integrations using Web API, REST/ODATA, and SOAP endpoints"
       },
       "evidence": {
-        "url": "https://careers.dxc.com/job/24095634/lead-technical-architect-cairo-eg/",
-        "job_url": "https://careers.dxc.com/job/24095634/lead-technical-architect-cairo-eg/",
-        "job_title": "Lead Technical Architect",
-        "quote_found": true,
-        "source_excerpt": "Title: Lead Technical Architect Department: Duties: nos design standards without impacting core upgradeability. Environment & Release Architecture: Collaborate with Temenos & Bank team to validate the Client Configuration Environment (CCE) and initial build setups, managing technical risks and dependency logs. Technical & Functional Skills Expert-level knowledge of Temenos Transact R23+ Technology architecture , TAFJ and experience with Amazon Cloud Deployments. Deep expertise in IRIS (REST) , Integration Framework (IF) , Design Studio and Temenos Data Hub (TDH) Enterprise Integration & Middleware: Hands-on knowledge of Apache Kafka/AWS MSK, Enterprise Service Bus (ESB), Payment Gateway (CPG) abstraction layers, and microservices design patte"
-      },
-      "semantic_review_id": "f387482f0527059b8908de75d80608b1602600ccbd34e3dd9af6cdc3516a48bc",
-      "semantic_decision": "human-review"
+        "url": "https://apply.workable.com/j/4309AF1692",
+        "job_url": "https://apply.workable.com/j/4309AF1692",
+        "job_title": "Senior Developer MSD (Microsoft Dynamics)",
+        "quote_found": false,
+        "source_excerpt": "Title: Senior Developer MSD (Microsoft Dynamics) Department: Outsource Duties: ashboards configuration and technical/business documentation. • Module Expertise: Extensive hands-on development across Sales, Customer Service, Customer Voice, and Power Pages. • System Integration: Manage seamless integrations using Web API, REST/ODATA, and SOAP endpoints, while utilizing Visual Studio and source control for versioning. • Platform Maintenance: Proactively monitor, troubleshoot, and maintain the CRM platform to ensure zero-friction operations and rapid defect resolution. • Agile Collaboration: Work within a Scrum framework, conducting stakeholder demos and collaborating with the architecture team to ensure designs meet all technical and business requirements. • Leadership:"
+      }
     },
     {
-      "company": "DXC Technology",
+      "company": "BlackStone eIT",
       "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "corroboration-missing-family-anchor",
-      "day": "2026-12-23",
+      "actual_model": "openai/gpt-oss-120b",
+      "voting_slot": "gemini-4-hydrogen",
+      "reason": "quote-not-in-source",
+      "day": "2026-12-24",
       "proposal": {
         "kind": "family",
         "alias": "",
         "level": "",
         "family": "qa",
-        "job_title": "Temenos Functional Test Lead",
-        "job_url": "https://careers.dxc.com/job/24323444/temenos-functional-test-lead-cairo-eg/",
-        "evidence_id": "job-21180c9d8292cb5c9ac0ed791a838d32d8a5c259657093923711df8c595d3e8a",
-        "quote": "Lead execution of functional testing and coordinate: System Testing System Integration Testing (SIT) End-to-End Testing Regression Testing User Acceptance Testing (UAT) support",
-        "corroboration": "Ensure adequate testing of positive, negative, exception and boundary scenarios"
+        "job_title": "Senior QC Engineer",
+        "job_url": "https://apply.workable.com/j/BB4A71BCA5",
+        "evidence_id": "job-49d6ec49f4e15ba2ea44221dc517916d6d01186b2cf0c47f9ce2648c9e44e4ae",
+        "quote": "perform a variety of tests, such as, smoke, regression, integration, and performance, cross browser, cross platform and responsive testing (PC, mobile and tablet), API testing, and any needed test per the test plan to confirm the stability of software systems.",
+        "corroboration": "Generate automation scripts."
       },
       "evidence": {
-        "url": "https://careers.dxc.com/job/24323444/temenos-functional-test-lead-cairo-eg/",
-        "job_url": "https://careers.dxc.com/job/24323444/temenos-functional-test-lead-cairo-eg/",
-        "job_title": "Temenos Functional Test Lead",
-        "quote_found": true,
-        "source_excerpt": "Title: Temenos Functional Test Lead Department: Duties: and solution designs to ensure adequate test coverage. Identify functional test scenarios based on requirements and end-to-end business processes. Coordinate preparation and review of: Test scenarios Test cases Test data Expected results Requirements traceability Lead execution of functional testing and coordinate: System Testing System Integration Testing (SIT) End-to-End Testing Regression Testing User Acceptance Testing (UAT) support Ensure adequate testing of positive, negative, exception and boundary scenarios . Coordinate testing across Temenos and integrated systems. Validate end-to-end business flows across channels, integration layers, Temenos Transact and downstream systems. Manage"
-      },
-      "semantic_review_id": "51079bff31a3f6a87d5a0534f2a0e5b1e41f64f2a0a55d2eadb1f8cdc3317d4d",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Luxoft Egypt",
-      "kind": "family",
-      "actual_model": "@cf/zai-org/glm-4.7-flash",
-      "voting_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-23",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "software",
-        "job_title": "Databricks Software Architect Software/System Architecture",
-        "job_url": "https://career.luxoft.com/jobs/databricks-software-architect-28276",
-        "evidence_id": "job-18ddf8bfe378edfc5f1b62ba8288ba21a19b1074f5379f3f037bb2db4bf20b74",
-        "quote": "Software/System Architecture",
-        "corroboration": ""
-      },
-      "evidence": {
-        "url": "https://career.luxoft.com/jobs/databricks-software-architect-28276",
-        "job_url": "https://career.luxoft.com/jobs/databricks-software-architect-28276",
-        "job_title": "Databricks Software Architect Software/System Architecture",
-        "quote_found": true,
-        "source_excerpt": "Title: Databricks Software Architect Software/System Architecture Department: Duties:"
-      },
-      "semantic_review_id": "377f35dc34b0d727b9a233e08d30de5452519441a1e3b0ae4b370595facddcb1",
-      "semantic_decision": "human-review"
+        "url": "https://apply.workable.com/j/BB4A71BCA5",
+        "job_url": "https://apply.workable.com/j/BB4A71BCA5",
+        "job_title": "Senior QC Engineer",
+        "quote_found": false,
+        "source_excerpt": "Title: Senior QC Engineer Department: Egypt Technical Team Duties: rm a variety of tests, such as, smoke, regression, integration, and performance, cross browser, cross platform and responsive testing (PC, mobile and tablet), API testing, and any needed test per the test plan to confirm the stability of software systems. Report Bugs : report clear bugs and track them using tools like DevOps. Perform Automation : generate automation scripts. They research and use tools with the goal of increasing automation. Work with Team Members : work collaboratively with QC, development, and business groups to complete testing. Design Test Case : Create detailed, comprehensive and well-structured test cases, and review test case written by joiners or mid-level Send test"
+      }
     }
   ],
-  "errors": [
-    "output-token-limit"
-  ],
+  "errors": [],
   "search_success": 10,
   "search_failures": 0,
   "rules": {
     "career": 2,
-    "family": 30,
+    "family": 31,
     "cross_checked": 14,
     "conflicts": 0
   },
   "usage": {
-    "day": "2026-12-23",
-    "model_requests_today": 18,
+    "day": "2026-12-24",
+    "model_requests_today": 15,
     "model_request_limit": 124,
     "emergency_request_limit": 157,
-    "groq_next_token_release_at": "2026-12-24T08:22:26.331Z",
+    "groq_next_token_release_at": "2026-12-24T08:24:36.387Z",
     "preprocessing_requests_today": 1,
     "per_model": {
       "gemini-4-hydrogen": {
-        "used_today": 4,
-        "provider_day_used": 4,
-        "system_used": 4,
+        "used_today": 2,
+        "provider_day_used": 2,
+        "system_used": 2,
         "limit": 18,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 14,
-        "benchmark_remaining": 4,
+        "remaining": 16,
+        "benchmark_remaining": 6,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 19,
         "emergency_remaining": 1,
         "emergency_used": 0,
         "provider_request_limit": 20,
-        "estimated_provider_headroom": 16,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T08:00:00.000Z",
-        "provider_reset_at": "2026-12-24T08:00:00.000Z",
-        "system_reset_at": "2026-12-24T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T08:00:00.000Z"
+        "estimated_provider_headroom": 18,
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
+        "provider_reset_at": "2026-12-25T08:00:00.000Z",
+        "system_reset_at": "2026-12-25T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
       },
       "gemini-3.8-flash": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -720,43 +545,43 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T08:00:00.000Z",
-        "provider_reset_at": "2026-12-24T08:00:00.000Z",
-        "system_reset_at": "2026-12-24T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
+        "provider_reset_at": "2026-12-25T08:00:00.000Z",
+        "system_reset_at": "2026-12-25T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
       },
       "gemini-3.6-flash": {
-        "used_today": 1,
-        "provider_day_used": 1,
-        "system_used": 1,
+        "used_today": 2,
+        "provider_day_used": 2,
+        "system_used": 2,
         "limit": 18,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 17,
-        "benchmark_remaining": 7,
+        "remaining": 16,
+        "benchmark_remaining": 6,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 19,
         "emergency_remaining": 1,
         "emergency_used": 0,
         "provider_request_limit": 20,
-        "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T08:00:00.000Z",
-        "provider_reset_at": "2026-12-24T08:00:00.000Z",
-        "system_reset_at": "2026-12-24T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T08:00:00.000Z"
+        "estimated_provider_headroom": 18,
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
+        "provider_reset_at": "2026-12-25T08:00:00.000Z",
+        "system_reset_at": "2026-12-25T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 40,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -770,24 +595,24 @@
         "emergency_used": 0,
         "provider_request_limit": 50,
         "estimated_provider_headroom": 49,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T00:00:00.000Z",
-        "provider_reset_at": "2026-12-24T00:00:00.000Z",
-        "system_reset_at": "2026-12-24T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
+        "provider_reset_at": "2026-12-25T00:00:00.000Z",
+        "system_reset_at": "2026-12-25T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "used_today": 6,
-        "provider_day_used": 6,
-        "system_used": 6,
+        "used_today": 3,
+        "provider_day_used": 3,
+        "system_used": 3,
         "limit": 20,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 14,
-        "benchmark_remaining": 4,
+        "remaining": 17,
+        "benchmark_remaining": 7,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
@@ -795,48 +620,48 @@
         "emergency_used": 0,
         "provider_request_limit": null,
         "estimated_provider_headroom": null,
-        "estimated_neurons_reserved": 2400,
+        "estimated_neurons_reserved": 1200,
         "neuron_system_limit": 8000,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T00:00:00.000Z",
-        "provider_reset_at": "2026-12-24T00:00:00.000Z",
-        "system_reset_at": "2026-12-24T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
+        "provider_reset_at": "2026-12-25T00:00:00.000Z",
+        "system_reset_at": "2026-12-25T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
       },
       "openai/gpt-oss-120b": {
-        "used_today": 5,
-        "provider_day_used": 5,
-        "system_used": 5,
+        "used_today": 6,
+        "provider_day_used": 6,
+        "system_used": 6,
         "limit": 30,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "local-utc-provider-rpd-unverified",
-        "remaining": 25,
-        "benchmark_remaining": 15,
+        "remaining": 24,
+        "benchmark_remaining": 14,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 60,
         "emergency_remaining": 30,
         "emergency_used": 0,
         "provider_request_limit": 1000,
-        "estimated_provider_headroom": 995,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T00:00:00.000Z",
-        "provider_reset_at": "2026-12-23T09:38:47.665Z",
-        "provider_reset_observed_at": "2026-12-23T08:26:47.665Z",
-        "provider_tpm_reset_at": "2026-12-23T08:27:02.057Z",
-        "provider_tpm_observed_at": "2026-12-23T08:26:47.665Z",
-        "system_reset_at": "2026-12-24T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T00:00:00.000Z"
+        "estimated_provider_headroom": 994,
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
+        "provider_reset_at": "2026-12-24T09:50:29.955Z",
+        "provider_reset_observed_at": "2026-12-24T08:24:05.955Z",
+        "provider_tpm_reset_at": "2026-12-24T08:24:16.500Z",
+        "provider_tpm_observed_at": "2026-12-24T08:24:05.955Z",
+        "system_reset_at": "2026-12-25T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
       },
       "gemini-3.5-flash-lite": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 200,
-        "provider_day": "2026-12-23",
+        "provider_day": "2026-12-24",
         "nightly_reserve": 20,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -850,25 +675,25 @@
         "emergency_used": 0,
         "provider_request_limit": 500,
         "estimated_provider_headroom": 499,
-        "cairo_reset_at": "2026-12-23T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-24T08:00:00.000Z",
-        "provider_reset_at": "2026-12-24T08:00:00.000Z",
-        "system_reset_at": "2026-12-24T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-24T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
+        "provider_reset_at": "2026-12-25T08:00:00.000Z",
+        "system_reset_at": "2026-12-25T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
       }
     },
-    "groq_tokens_rolling_24h": 5468,
+    "groq_tokens_rolling_24h": 12500,
     "groq_token_limit": 75000,
     "groq_token_nightly_reserve": 60000,
     "search_credits_today": 10,
-    "search_credits_month": 230
+    "search_credits_month": 240
   },
   "comparison": {
-    "catalog_jobs": 2281,
+    "catalog_jobs": 2291,
     "changed_level": 0,
-    "changed_family": 11,
-    "baseline_unknown": 1335,
-    "shadow_unknown": 1327,
+    "changed_family": 10,
+    "baseline_unknown": 1339,
+    "shadow_unknown": 1332,
     "changes": [
       {
         "company": "Bosta",
@@ -1008,23 +833,6 @@
       },
       {
         "company": "mylo by B.TECH",
-        "title": "CX Operations Senior Specialist",
-        "before": {
-          "level": "senior",
-          "families": [
-            "other"
-          ]
-        },
-        "after": {
-          "level": "senior",
-          "families": [
-            "operations"
-          ]
-        },
-        "url": "https://apply.workable.com/j/6742E6B779"
-      },
-      {
-        "company": "mylo by B.TECH",
         "title": "Senior Auditor Financial and Operational",
         "before": {
           "level": "senior",
@@ -1088,17 +896,8 @@
       "stage": "evidence-extraction",
       "code": "provider-http-503",
       "companies": [
-        "Ericsson"
+        "Breadfast"
       ]
-    },
-    {
-      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "stage": "family",
-      "code": "output-token-limit",
-      "companies": [
-        "SAP"
-      ],
-      "attempt": 1
     }
   ],
   "model_benchmark": null,
@@ -1107,10 +906,10 @@
     "version": "480d2b568c5b8a8294175d089a3a841600bcd5fabfaec9061d832a9196fdb431",
     "approved": 4,
     "routing": {
-      "both": 275,
-      "family_only": 955,
-      "career_only": 99,
-      "neither": 952
+      "both": 279,
+      "family_only": 953,
+      "career_only": 100,
+      "neither": 959
     }
   }
 }

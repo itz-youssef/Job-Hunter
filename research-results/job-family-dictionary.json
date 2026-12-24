@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2026-12-23",
+  "version": "2026-12-24",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -550,6 +550,24 @@
         "quote": "Department: Operations",
         "corroboration": "Official department: Operations",
         "checked_at": "2026-12-20"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
+    },
+    {
+      "key": "d24936ded52fe9df37d28da6dea5deef441ba3d83bfd304bccef32faff861f7c",
+      "kind": "family",
+      "company": "Siemens",
+      "title": "Genesis Program Egypt - Associate Consultant",
+      "job_fingerprint": "ec2065c14cbe0efb070d72742af82d30a1c4e9803c4dc79b771af74ce2be616b",
+      "family": "project",
+      "evidence": {
+        "url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+        "quote": "Support project documentation in accordance with the Project Management Methodology.",
+        "corroboration": "+ Support configuration, customization, and testing activities as part of project deliverables.",
+        "checked_at": "2026-12-24"
       },
       "models": [
         "gemini-4-hydrogen"

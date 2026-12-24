@@ -589,63 +589,81 @@
         "gemini-4-hydrogen"
       ],
       "status": "candidate"
+    },
+    {
+      "key": "d24936ded52fe9df37d28da6dea5deef441ba3d83bfd304bccef32faff861f7c",
+      "kind": "family",
+      "company": "Siemens",
+      "title": "Genesis Program Egypt - Associate Consultant",
+      "job_fingerprint": "ec2065c14cbe0efb070d72742af82d30a1c4e9803c4dc79b771af74ce2be616b",
+      "family": "project",
+      "evidence": {
+        "url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+        "quote": "Support project documentation in accordance with the Project Management Methodology.",
+        "corroboration": "+ Support configuration, customization, and testing activities as part of project deliverables.",
+        "checked_at": "2026-12-24"
+      },
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "candidate"
     }
   ],
   "usage": {
     "month": "2026-12",
-    "search": 230,
-    "day": "2026-12-23",
-    "model": 18,
+    "search": 240,
+    "day": "2026-12-24",
+    "model": 15,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
-        "day_count": 4,
-        "provider_count": 4,
-        "last_at": 1798014103291
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1798100194602
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798013787624
+        "last_at": 1798100320529
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798013782458
+        "last_at": 1798100180863
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798014104933
+        "last_at": 1798100196113
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1798014105942
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1798100229956
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
-        "day_count": 5,
-        "provider_count": 5,
-        "last_at": 1798014406448
-      },
-      "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-23",
-        "provider_day": "2026-12-23",
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
         "day_count": 6,
         "provider_count": 6,
-        "last_at": 1798014067319
+        "last_at": 1798100645075
+      },
+      "@cf/zai-org/glm-4.7-flash": {
+        "day": "2026-12-24",
+        "provider_day": "2026-12-24",
+        "day_count": 3,
+        "provider_count": 3,
+        "last_at": 1798100645965
       }
     },
     "preprocess": 1,
@@ -656,44 +674,47 @@
     },
     "groq_token_reservations": [
       {
-        "at": 1798014146331,
-        "tokens": 508
-      },
-      {
-        "at": 1798014211348,
-        "tokens": 666
-      },
-      {
-        "at": 1798014276387,
-        "tokens": 533
-      },
-      {
         "at": 1798014341427,
         "tokens": 1716
       },
       {
         "at": 1798014406448,
         "tokens": 2045
+      },
+      {
+        "at": 1798100319960,
+        "tokens": 1602
+      },
+      {
+        "at": 1798100384966,
+        "tokens": 1181
+      },
+      {
+        "at": 1798100449984,
+        "tokens": 1138
+      },
+      {
+        "at": 1798100515025,
+        "tokens": 1787
+      },
+      {
+        "at": 1798100580063,
+        "tokens": 1162
+      },
+      {
+        "at": 1798100645075,
+        "tokens": 1869
       }
     ],
-    "groq_provider_reset_at": "2026-12-23T09:38:47.665Z",
-    "groq_provider_reset_observed_at": "2026-12-23T08:26:47.665Z",
-    "groq_provider_tpm_reset_at": "2026-12-23T08:27:02.057Z",
-    "groq_provider_tpm_observed_at": "2026-12-23T08:26:47.665Z"
+    "groq_provider_reset_at": "2026-12-24T09:50:29.955Z",
+    "groq_provider_reset_observed_at": "2026-12-24T08:24:05.955Z",
+    "groq_provider_tpm_reset_at": "2026-12-24T08:24:16.500Z",
+    "groq_provider_tpm_observed_at": "2026-12-24T08:24:05.955Z"
   },
   "cursor": 20,
-  "last_attempt": "2026-12-23",
+  "last_attempt": "2026-12-24",
   "last_completed": "2026-12-22",
   "history": [
-    {
-      "day": "2026-11-26",
-      "run_type": "daily",
-      "status": "partial",
-      "model_requests": 19,
-      "validated": 0,
-      "changed_family": 0,
-      "changed_level": 0
-    },
     {
       "day": "2026-11-27",
       "run_type": "daily",
@@ -954,124 +975,35 @@
       "validated": 0,
       "changed_family": 11,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-24",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 15,
+      "validated": 1,
+      "changed_family": 10,
+      "changed_level": 0
     }
   ],
-  "research_cohort": null,
+  "research_cohort": {
+    "day": "2026-12-24",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "names": [
+      "Breadfast",
+      "ITWorx",
+      "Sumerge",
+      "Luciq (formerly Instabug)",
+      "Breadfast Technology",
+      "Link Development",
+      "Fawry",
+      "Siemens",
+      "Deloitte",
+      "BlackStone eIT"
+    ]
+  },
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
-    {
-      "id": "14e4d882e19a14955cb31ebcb9dbf762d0e7c1af503fc8826c57085935b0d966",
-      "kind": "family",
-      "company": "DXC Technology",
-      "title": "Windows/Virtualization/ADFS – Associate Manager",
-      "source_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
-      "job_url": "https://careers.dxc.com/job/23895985/windows-virtualization-adfs-associate-manager-cairo-eg/",
-      "proposed": "systems",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "candidate",
-      "initial_reason": null,
-      "original_quote": "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
-      "original_corroboration": "Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA).",
-      "source": "Title: Windows/Virtualization/ADFS – Associate Manager Department: Duties: Job Description: Essential Job Functions: · Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments. · Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA). · Lead DR failover/failback exercises for virtual workloads (RP4VM) and represent the Windows domain in DR tests, ensuring robust backup and recovery solutions. · Implement security baselines (e.g., CIS), manage vulnerability remediations, and ensure system lifecycle compliance with standards like NDMO and NCA. · L",
-      "day": "2026-11-29",
-      "review_version": "semantic-process-v2",
-      "judge_model": "openai/gpt-oss-120b",
-      "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
-      "decision": "audit-supported",
-      "reason": null,
-      "explanation": "Duties include designing/maintaining Windows Server AD/ADFS and leading VMware/Hyper-V virtualization, clearly systems work; fits proposed family; multiple distinct duties provided; no stronger category evident.",
-      "alternative": "",
-      "verified_quotes": [
-        "Design, implement, and maintain enterprise Windows Server platforms (AD, ADFS, GPOs, DNS, DHCP) and lead VMware ESXi/vCenter (or Hyper-V) virtualization environments.",
-        "Drive automation for patching, provisioning, monitoring, and compliance checks using PowerShell, Ansible, SCCM/WSUS, and PowerCLI. Optimize resource utilization (DRS/HA)."
-      ],
-      "checks": {
-        "primary_work": "pass",
-        "classification_fit": "pass",
-        "evidence_sufficiency": "pass",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-11-29"
-    },
-    {
-      "id": "c9d0fbf79bc1a395e2bb9aade030fbefcd393aeecc68e3674f2fa11c3398db57",
-      "kind": "career",
-      "company": "Breadfast Technology",
-      "title": "Information Technology Help Desk",
-      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/98855989-information-technology-help-desk",
-      "job_fingerprint": "42ba2311e9f635120f6bc7c9c4af03c39d04cb91eb3ba379c7c0dd427e35a26f",
-      "proposed": "entry",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "rejected",
-      "initial_reason": "missing-career-level-signal",
-      "original_quote": "The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery.",
-      "original_corroboration": "",
-      "source": "Information Technology Help Desk @ Breadfast | 4DX Ventures Job Board About Portfolio Team Careers Contact About Portfolio Team Careers Search jobs Explore companies Join talent network Talent My job alerts Information Technology Help Desk Breadfast IT · Full-time Cairo, Cairo Governorate, Egypt Posted on Nov 3, 2026 Apply now Role Objectives: The IT Help Desk Specialist is responsible for providing first-line technical support and maintaining IT infrastructure across Breadfast’s offices and branches. The role supports employees by troubleshooting hardware, software, network, and device-related issues, ensuring timely resolution of support requests, smooth system operations, and reliable IT service delivery. Roles & Responsibilities: IT Department Assets management. Solving network problems and device issues in our main office and branches. Installing internet networking in our new branc",
-      "day": "2026-11-30",
-      "review_version": "semantic-process-v2",
-      "judge_model": "gemini-3.6-flash",
-      "judge_slot": "gemini-4-hydrogen",
-      "verdict": "uncertain",
-      "decision": "human-review",
-      "reason": null,
-      "explanation": "The role primary duties match IT Support. However, there is no explicit job-level wording (e.g., Junior, Entry, Associate) or branded early-career program indicator to substantiate the entry level.",
-      "alternative": "",
-      "verified_quotes": [
-        "The IT Help Desk Specialist is responsible for providing first-line technical support",
-        "Solving network problems and device issues in our main office and branches."
-      ],
-      "checks": {
-        "primary_work": "pass",
-        "classification_fit": "pass",
-        "evidence_sufficiency": "fail",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-11-30"
-    },
-    {
-      "id": "3d00cb977903f77fa643b39ad75036a7ac77cc2a0e980d13ef4298ee1a5222bf",
-      "kind": "family",
-      "company": "Breadfast",
-      "title": "Food Safety & Quality Technician",
-      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/100571359-food-safety-quality-technician",
-      "job_fingerprint": "d9aac33662ce793feb4c36a9c6288f989da26bae83d6ecec13a0dcee89b42eb1",
-      "proposed": "operations",
-      "origin_model": "gemini-4-hydrogen",
-      "origin_slot": "gemini-4-hydrogen",
-      "initial_status": "rejected",
-      "initial_reason": "missing-job-family-anchor",
-      "original_quote": "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
-      "original_corroboration": "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks.",
-      "source": "Title: Food Safety & Quality Technician Department: Duties: w materials, equipment, and finished products. The role conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement. Roles & Responsibilities: Inspection, Testing & Standard Compliance: Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks. Verify product dimensions, weight, appearance, sensory parameters, and functionality, ensuring full alignment with company standards. Follow up on all operational and manufacturing activities to ens",
-      "day": "2026-11-30",
-      "review_version": "semantic-process-v2",
-      "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "verdict": "uncertain",
-      "decision": "human-review",
-      "reason": null,
-      "explanation": "Primary duties are food safety inspections, GMP compliance, and quality record-keeping — core quality assurance work, not general operations. No evidence supports operations family; quality/qa is the stronger fit.",
-      "alternative": "qa",
-      "verified_quotes": [
-        "conducts inspections, identifies and addresses non-conformities, monitors hygiene and GMP compliance, and maintains accurate quality records to support product consistency, food safety, and continuous improvement.",
-        "Inspect, test, and evaluate raw materials, in-process goods, equipment, and finished products against established technical specifications and quality benchmarks."
-      ],
-      "checks": {
-        "primary_work": "fail",
-        "classification_fit": "fail",
-        "evidence_sufficiency": "fail",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-11-30"
-    },
     {
       "id": "48d24e9770d4f58068b8c1e41858aa53a5eabdf3eff4cfced710cb32f122e23e",
       "kind": "family",
@@ -6777,22 +6709,133 @@
       },
       "cache_hit": false,
       "reviewed_day": "2026-12-23"
+    },
+    {
+      "id": "26667a994202a7bd0bc29a2902b50a5e0185afe5c0af0d4072dedcc60aa7fa20",
+      "kind": "family",
+      "company": "ITWorx",
+      "title": "Lead Technical Architect",
+      "source_url": "https://careers.itworx.com/job-details/2009",
+      "job_url": "https://careers.itworx.com/job-details/2009",
+      "job_fingerprint": "b3ce9ef1d16a1b534de4b0feabb26dc10fd9b35527382717ee82e7c2aea82fc5",
+      "proposed": "solutions",
+      "origin_model": "gemini-3.6-flash",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Provide detailed architecture and design for the suggested solution for customers",
+      "original_corroboration": "Provide design and architecture for the assigned proposals and projects",
+      "source": "Title: Lead Technical Architect Department: Duties: Job purpose: Provide detailed architecture and design for the suggested solution for customers; beside acting a mentor for the technical architects. Key accountabilities and decision ownership: Manage a complex/group of projects on a program level including a team of architects and senior architects under their leadership (as per the account) Provide design and architecture for the assigned proposals and projects Build reusable architecture artifacts Review the gathered requirements by the Business Analysis; ensure it is in line with the architecture design and apply modifications if needed Align with the technical lead on the architecture design to start the implementation process Rework an",
+      "day": "2026-12-24",
+      "review_version": "semantic-process-v2",
+      "judge_model": "@cf/zai-org/glm-4.7-flash",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties include architecture, design, and mentoring. Title 'Lead Technical Architect' confirms seniority. Fits 'solutions'.",
+      "alternative": "",
+      "verified_quotes": [
+        "Provide detailed architecture and design for the suggested solution for customers",
+        "beside acting a mentor for the technical architects"
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-24"
+    },
+    {
+      "id": "c03406f3f3a3e7414a2ba59c5d7cfa4179bc3fbac4ed2d6670150f38d8f3a7ee",
+      "kind": "family",
+      "company": "Breadfast",
+      "title": "Assistant Dark Store Manager II",
+      "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+      "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
+      "job_fingerprint": "a582010d285d654254601b6dc9354c88fb15fd582f77582e7c5f14171498caa6",
+      "proposed": "operations",
+      "origin_model": "gemini-4-hydrogen",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-job-family-anchor",
+      "original_quote": "Ensure orders are being filled and shipped timely and accurately.",
+      "original_corroboration": "Effectively monitors the flow of goods through the stock management system.",
+      "source": "Title: Assistant Dark Store Manager II Department: Duties: nsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurately. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of cus",
+      "day": "2026-12-24",
+      "review_version": "semantic-process-v2",
+      "judge_model": "@cf/zai-org/glm-4.7-flash",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "uncertain",
+      "decision": "human-review",
+      "reason": "judge-evidence-not-grounded",
+      "explanation": "Duties focus on order fulfillment, logistics, and quality control. Title 'Assistant Dark Store Manager II' confirms level. Fits 'operations'.",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-24"
+    },
+    {
+      "id": "9ab084412cbbe0a8ac75734914f6ab8160529f9798d99381dd61e4a667bc094f",
+      "kind": "family",
+      "company": "Siemens",
+      "title": "Genesis Program Egypt - Associate Consultant",
+      "source_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+      "job_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
+      "job_fingerprint": "ec2065c14cbe0efb070d72742af82d30a1c4e9803c4dc79b771af74ce2be616b",
+      "proposed": "project",
+      "origin_model": "openai/gpt-oss-120b",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "candidate",
+      "initial_reason": null,
+      "original_quote": "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
+      "original_corroboration": "Support project documentation in accordance with the Project Management Methodology.",
+      "source": "Title: Genesis Program Egypt - Associate Consultant Department: Duties: targets and promptly escalate critical issues. + Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers. + Investigate issues through root cause analysis and support their resolution. + Install and configure development environments and solutions for testing and support purposes. + Support configuration, customization, and testing activities as part of project deliverables. + Provide accurate and timely information and feedback to project teams. + Support project documentation in accordance with the Project Management Methodology. + Create and maintain knowledge articles, including documenting soluti",
+      "day": "2026-12-24",
+      "review_version": "semantic-process-v2",
+      "judge_model": "@cf/zai-org/glm-4.7-flash",
+      "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "verdict": "supported",
+      "decision": "audit-supported",
+      "reason": null,
+      "explanation": "Duties involve case management, documentation, and configuration. Title 'Genesis Program Egypt - Associate Consultant' confirms program eligibility. Fits 'project'.",
+      "alternative": "",
+      "verified_quotes": [
+        "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
+        "Support project documentation in accordance with the Project Management Methodology."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-24"
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-23",
-    "model": "gemini-4-hydrogen",
+    "day": "2026-12-24",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
     "names": [
-      "Ericsson",
-      "Capgemini Egypt",
-      "DXC Technology",
-      "Luxoft Egypt",
-      "Nokia",
-      "SAP",
-      "Orange Egypt",
-      "e& / Etisalat",
-      "Telecom Egypt (WE)",
-      "Paymob"
+      "Breadfast",
+      "ITWorx",
+      "Sumerge",
+      "Luciq (formerly Instabug)",
+      "Breadfast Technology",
+      "Link Development",
+      "Fawry",
+      "Siemens",
+      "Deloitte",
+      "BlackStone eIT"
     ]
   }
 }
