@@ -3,9 +3,9 @@
   "mode": "shadow",
   "run_type": "daily",
   "production_unchanged": true,
-  "updated_at": "2026-12-24T08:24:38.267Z",
-  "cairo_day": "2026-12-24",
-  "preferred_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated_at": "2026-12-25T08:20:27.646Z",
+  "cairo_day": "2026-12-25",
+  "preferred_model": "gemini-4-hydrogen",
   "architecture": "independent-judge-fallback-v11",
   "first_slot": {
     "identity": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -18,7 +18,7 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "stage": "career",
+        "stage": "family",
         "outcome": "failed",
         "code": "provider-http-404",
         "tier": "normal",
@@ -27,29 +27,16 @@
       {
         "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "career",
-        "outcome": "success",
+        "stage": "family",
+        "outcome": "failed",
+        "code": "output-token-limit",
         "tier": "normal",
         "format_retry": false
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "career",
-        "outcome": "success",
-        "tier": "normal",
-        "format_retry": false
-      },
-      {
-        "slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "stage": "semantic-judge",
-        "outcome": "success",
-        "tier": "normal"
       }
     ],
     "unavailable_models": [
-      "nvidia/nemotron-3-ultra-550b-a55b:free"
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "@cf/zai-org/glm-4.7-flash"
     ]
   },
   "google_slot": {
@@ -70,14 +57,7 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-4-hydrogen",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-4-hydrogen",
-        "stage": "family",
+        "stage": "career",
         "outcome": "failed",
         "code": "provider-http-503",
         "tier": "normal"
@@ -85,73 +65,29 @@
       {
         "slot": "gemini-4-hydrogen",
         "model": "gemini-3.8-flash",
-        "stage": "family",
-        "outcome": "failed",
-        "code": "provider-http-503",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "gemini-3.6-flash",
-        "stage": "family",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "gemini-3.6-flash",
-        "stage": "family",
+        "model": "gemini-3.8-flash",
+        "stage": "career",
         "outcome": "failed",
         "code": "request-timeout",
         "tier": "normal"
       },
       {
         "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
-        "outcome": "success",
-        "tier": "normal"
-      },
-      {
-        "slot": "gemini-4-hydrogen",
-        "model": "openai/gpt-oss-120b",
-        "stage": "family",
+        "model": "gemini-3.6-flash",
+        "stage": "career",
         "outcome": "success",
         "tier": "normal"
       }
     ],
     "unavailable_models": [
       "gemini-4-hydrogen",
-      "gemini-3.8-flash",
-      "gemini-3.6-flash"
+      "gemini-3.8-flash"
     ],
     "groq_configured": true
   },
@@ -164,327 +100,54 @@
     },
     "family": {
       "planned": 8,
-      "completed": 8,
-      "skipped": 2
+      "completed": 0,
+      "skipped": 9
     }
   },
   "evidence_preparation": {
     "model": "gemini-3.5-flash-lite",
     "planned": 10,
-    "completed": 0,
-    "excerpts_used": 0,
-    "fallback": 10,
-    "requests": 1
+    "completed": 10,
+    "excerpts_used": 7,
+    "fallback": 5,
+    "requests": 10
   },
   "companies_total": 60,
   "companies_reviewed": 10,
   "companies_with_evidence": 9,
-  "live_sources": 3,
+  "live_sources": 6,
   "job_documents": 28,
-  "proposals": 7,
-  "rejected": 6,
-  "validated": 1,
-  "failed_batches": 0,
+  "proposals": 0,
+  "rejected": 0,
+  "validated": 0,
+  "failed_batches": 1,
   "models_used": [
-    "gemini-4-hydrogen",
-    "gemini-3.6-flash",
-    "openai/gpt-oss-120b",
-    "@cf/zai-org/glm-4.7-flash"
+    "gemini-3.8-flash",
+    "gemini-3.6-flash"
   ],
-  "model_requests": 15,
+  "model_requests": 6,
   "search_credits": 10,
   "semantic_validation": {
     "version": "semantic-process-v2",
-    "eligible": 3,
-    "selected": 3,
-    "reviewed": 3,
+    "eligible": 0,
+    "selected": 0,
+    "reviewed": 0,
     "recovered": 0,
-    "requests": 1,
+    "requests": 0,
     "cache_hits": 0,
     "core_complete": false,
     "review_allowed": true,
-    "initial_rejected": 6,
+    "initial_rejected": 0,
     "policy": "all-eligible",
-    "proposals_total": 7,
-    "hard_blocked": 4,
+    "proposals_total": 0,
+    "hard_blocked": 0,
     "unreviewed": 0,
-    "reviews": [
-      {
-        "id": "26667a994202a7bd0bc29a2902b50a5e0185afe5c0af0d4072dedcc60aa7fa20",
-        "kind": "family",
-        "company": "ITWorx",
-        "title": "Lead Technical Architect",
-        "source_url": "https://careers.itworx.com/job-details/2009",
-        "job_url": "https://careers.itworx.com/job-details/2009",
-        "job_fingerprint": "b3ce9ef1d16a1b534de4b0feabb26dc10fd9b35527382717ee82e7c2aea82fc5",
-        "proposed": "solutions",
-        "origin_model": "gemini-3.6-flash",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Provide detailed architecture and design for the suggested solution for customers",
-        "original_corroboration": "Provide design and architecture for the assigned proposals and projects",
-        "source": "Title: Lead Technical Architect Department: Duties: Job purpose: Provide detailed architecture and design for the suggested solution for customers; beside acting a mentor for the technical architects. Key accountabilities and decision ownership: Manage a complex/group of projects on a program level including a team of architects and senior architects under their leadership (as per the account) Provide design and architecture for the assigned proposals and projects Build reusable architecture artifacts Review the gathered requirements by the Business Analysis; ensure it is in line with the architecture design and apply modifications if needed Align with the technical lead on the architecture design to start the implementation process Rework an",
-        "day": "2026-12-24",
-        "review_version": "semantic-process-v2",
-        "judge_model": "@cf/zai-org/glm-4.7-flash",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "human-review",
-        "reason": null,
-        "explanation": "Duties include architecture, design, and mentoring. Title 'Lead Technical Architect' confirms seniority. Fits 'solutions'.",
-        "alternative": "",
-        "verified_quotes": [
-          "Provide detailed architecture and design for the suggested solution for customers",
-          "beside acting a mentor for the technical architects"
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-24"
-      },
-      {
-        "id": "c03406f3f3a3e7414a2ba59c5d7cfa4179bc3fbac4ed2d6670150f38d8f3a7ee",
-        "kind": "family",
-        "company": "Breadfast",
-        "title": "Assistant Dark Store Manager II",
-        "source_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
-        "job_fingerprint": "a582010d285d654254601b6dc9354c88fb15fd582f77582e7c5f14171498caa6",
-        "proposed": "operations",
-        "origin_model": "gemini-4-hydrogen",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "rejected",
-        "initial_reason": "missing-job-family-anchor",
-        "original_quote": "Ensure orders are being filled and shipped timely and accurately.",
-        "original_corroboration": "Effectively monitors the flow of goods through the stock management system.",
-        "source": "Title: Assistant Dark Store Manager II Department: Duties: nsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurately. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of cus",
-        "day": "2026-12-24",
-        "review_version": "semantic-process-v2",
-        "judge_model": "@cf/zai-org/glm-4.7-flash",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "uncertain",
-        "decision": "human-review",
-        "reason": "judge-evidence-not-grounded",
-        "explanation": "Duties focus on order fulfillment, logistics, and quality control. Title 'Assistant Dark Store Manager II' confirms level. Fits 'operations'.",
-        "alternative": "",
-        "verified_quotes": [],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-24"
-      },
-      {
-        "id": "9ab084412cbbe0a8ac75734914f6ab8160529f9798d99381dd61e4a667bc094f",
-        "kind": "family",
-        "company": "Siemens",
-        "title": "Genesis Program Egypt - Associate Consultant",
-        "source_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
-        "job_url": "https://jobs.sw.siemens.com/cairo-egy/genesis-program-egypt-associate-consultant/3FF49602EFCC435990E1C0FE02E6D07F/job/",
-        "job_fingerprint": "ec2065c14cbe0efb070d72742af82d30a1c4e9803c4dc79b771af74ce2be616b",
-        "proposed": "project",
-        "origin_model": "openai/gpt-oss-120b",
-        "origin_slot": "gemini-4-hydrogen",
-        "initial_status": "candidate",
-        "initial_reason": null,
-        "original_quote": "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
-        "original_corroboration": "Support project documentation in accordance with the Project Management Methodology.",
-        "source": "Title: Genesis Program Egypt - Associate Consultant Department: Duties: targets and promptly escalate critical issues. + Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers. + Investigate issues through root cause analysis and support their resolution. + Install and configure development environments and solutions for testing and support purposes. + Support configuration, customization, and testing activities as part of project deliverables. + Provide accurate and timely information and feedback to project teams. + Support project documentation in accordance with the Project Management Methodology. + Create and maintain knowledge articles, including documenting soluti",
-        "day": "2026-12-24",
-        "review_version": "semantic-process-v2",
-        "judge_model": "@cf/zai-org/glm-4.7-flash",
-        "judge_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "verdict": "supported",
-        "decision": "audit-supported",
-        "reason": null,
-        "explanation": "Duties involve case management, documentation, and configuration. Title 'Genesis Program Egypt - Associate Consultant' confirms program eligibility. Fits 'project'.",
-        "alternative": "",
-        "verified_quotes": [
-          "Manage the case backlog, keep customers regularly updated, and maintain professional and effective relationships with customers and technical peers.",
-          "Support project documentation in accordance with the Project Management Methodology."
-        ],
-        "checks": {
-          "primary_work": "pass",
-          "classification_fit": "pass",
-          "evidence_sufficiency": "pass",
-          "no_stronger_alternative": "pass"
-        },
-        "cache_hit": false,
-        "reviewed_day": "2026-12-24"
-      }
-    ]
+    "reviews": []
   },
-  "rejected_proposals_log": [
-    {
-      "company": "Breadfast",
-      "kind": "family",
-      "actual_model": "gemini-4-hydrogen",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "operations",
-        "job_title": "Assistant Dark Store Manager II",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
-        "evidence_id": "job-a582010d285d654254601b6dc9354c88fb15fd582f77582e7c5f14171498caa6",
-        "quote": "Ensure orders are being filled and shipped timely and accurately.",
-        "corroboration": "Effectively monitors the flow of goods through the stock management system."
-      },
-      "evidence": {
-        "url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
-        "job_url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874625-assistant-dark-store-manager-ii",
-        "job_title": "Assistant Dark Store Manager II",
-        "quote_found": true,
-        "source_excerpt": "Title: Assistant Dark Store Manager II Department: Duties: nsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurately. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of cus"
-      },
-      "semantic_review_id": "c03406f3f3a3e7414a2ba59c5d7cfa4179bc3fbac4ed2d6670150f38d8f3a7ee",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "ITWorx",
-      "kind": "family",
-      "actual_model": "gemini-3.6-flash",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "solutions",
-        "job_title": "Lead Technical Architect",
-        "job_url": "https://careers.itworx.com/job-details/2009",
-        "evidence_id": "job-b3ce9ef1d16a1b534de4b0feabb26dc10fd9b35527382717ee82e7c2aea82fc5",
-        "quote": "Provide detailed architecture and design for the suggested solution for customers",
-        "corroboration": "Provide design and architecture for the assigned proposals and projects"
-      },
-      "evidence": {
-        "url": "https://careers.itworx.com/job-details/2009",
-        "job_url": "https://careers.itworx.com/job-details/2009",
-        "job_title": "Lead Technical Architect",
-        "quote_found": true,
-        "source_excerpt": "Title: Lead Technical Architect Department: Duties: Job purpose: Provide detailed architecture and design for the suggested solution for customers; beside acting a mentor for the technical architects. Key accountabilities and decision ownership: Manage a complex/group of projects on a program level including a team of architects and senior architects under their leadership (as per the account) Provide design and architecture for the assigned proposals and projects Build reusable architecture artifacts Review the gathered requirements by the Business Analysis; ensure it is in line with the architecture design and apply modifications if needed Align with the technical lead on the architecture design to start the implementation process Rework an"
-      },
-      "semantic_review_id": "26667a994202a7bd0bc29a2902b50a5e0185afe5c0af0d4072dedcc60aa7fa20",
-      "semantic_decision": "human-review"
-    },
-    {
-      "company": "Sumerge",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-duty-signal",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "finance",
-        "job_title": "FP&A Analyst",
-        "job_url": "https://apply.workable.com/j/6388FCC0E0",
-        "evidence_id": "job-66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
-        "quote": "Department: Finance & Accounting",
-        "corroboration": "support financial decision-making through budgeting, forecasting, financial analysis, and management reporting"
-      },
-      "evidence": {
-        "url": "https://apply.workable.com/j/6388FCC0E0",
-        "job_url": "https://apply.workable.com/j/6388FCC0E0",
-        "job_title": "FP&A Analyst",
-        "quote_found": true,
-        "source_excerpt": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
-      }
-    },
-    {
-      "company": "Siemens",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "missing-job-family-anchor",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "project",
-        "job_title": "Associate Consultant",
-        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
-        "evidence_id": "job-354813b0d7b115663733fdd15a6749c10032a37ca3e4309a5cf028de746227ea",
-        "quote": "Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a",
-        "corroboration": "Main Responsibilities: Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a"
-      },
-      "evidence": {
-        "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
-        "job_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527663",
-        "job_title": "Associate Consultant",
-        "quote_found": true,
-        "source_excerpt": "Title: Associate Consultant Department: Duties: Employer career level: Early Professional. Siemens Digital Industries Software is a global leader in driving transformation through digital enterprise engineering, manufacturing, and electronics design. Our EDA (Electronic Design Automation) division provides software and hardware verification solutions that help companies around the world deliver high-performance electronic products to market faster and more efficiently. Position Overview The Consulting team is seeking an Associate Consultant to join the team in Cairo, Egypt. Main Responsibilities: Act as part of the Country Professional Services team, working productively with Consultants, Architects, Project Managers, and other internal a"
-      }
-    },
-    {
-      "company": "BlackStone eIT",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "software",
-        "job_title": "Senior Developer MSD (Microsoft Dynamics)",
-        "job_url": "https://apply.workable.com/j/4309AF1692",
-        "evidence_id": "job-e39e3eae21ae47352bb5a9f224cf549ed6e67e827741b39c1ae3cff3d445f9a1",
-        "quote": "Extensive hands‑on development across Sales, Customer Service, Customer Voice, and Power Pages.",
-        "corroboration": "Manage seamless integrations using Web API, REST/ODATA, and SOAP endpoints"
-      },
-      "evidence": {
-        "url": "https://apply.workable.com/j/4309AF1692",
-        "job_url": "https://apply.workable.com/j/4309AF1692",
-        "job_title": "Senior Developer MSD (Microsoft Dynamics)",
-        "quote_found": false,
-        "source_excerpt": "Title: Senior Developer MSD (Microsoft Dynamics) Department: Outsource Duties: ashboards configuration and technical/business documentation. • Module Expertise: Extensive hands-on development across Sales, Customer Service, Customer Voice, and Power Pages. • System Integration: Manage seamless integrations using Web API, REST/ODATA, and SOAP endpoints, while utilizing Visual Studio and source control for versioning. • Platform Maintenance: Proactively monitor, troubleshoot, and maintain the CRM platform to ensure zero-friction operations and rapid defect resolution. • Agile Collaboration: Work within a Scrum framework, conducting stakeholder demos and collaborating with the architecture team to ensure designs meet all technical and business requirements. • Leadership:"
-      }
-    },
-    {
-      "company": "BlackStone eIT",
-      "kind": "family",
-      "actual_model": "openai/gpt-oss-120b",
-      "voting_slot": "gemini-4-hydrogen",
-      "reason": "quote-not-in-source",
-      "day": "2026-12-24",
-      "proposal": {
-        "kind": "family",
-        "alias": "",
-        "level": "",
-        "family": "qa",
-        "job_title": "Senior QC Engineer",
-        "job_url": "https://apply.workable.com/j/BB4A71BCA5",
-        "evidence_id": "job-49d6ec49f4e15ba2ea44221dc517916d6d01186b2cf0c47f9ce2648c9e44e4ae",
-        "quote": "perform a variety of tests, such as, smoke, regression, integration, and performance, cross browser, cross platform and responsive testing (PC, mobile and tablet), API testing, and any needed test per the test plan to confirm the stability of software systems.",
-        "corroboration": "Generate automation scripts."
-      },
-      "evidence": {
-        "url": "https://apply.workable.com/j/BB4A71BCA5",
-        "job_url": "https://apply.workable.com/j/BB4A71BCA5",
-        "job_title": "Senior QC Engineer",
-        "quote_found": false,
-        "source_excerpt": "Title: Senior QC Engineer Department: Egypt Technical Team Duties: rm a variety of tests, such as, smoke, regression, integration, and performance, cross browser, cross platform and responsive testing (PC, mobile and tablet), API testing, and any needed test per the test plan to confirm the stability of software systems. Report Bugs : report clear bugs and track them using tools like DevOps. Perform Automation : generate automation scripts. They research and use tools with the goal of increasing automation. Work with Team Members : work collaboratively with QC, development, and business groups to complete testing. Design Test Case : Create detailed, comprehensive and well-structured test cases, and review test case written by joiners or mid-level Send test"
-      }
-    }
+  "rejected_proposals_log": [],
+  "errors": [
+    "output-token-limit"
   ],
-  "errors": [],
   "search_success": 10,
   "search_failures": 0,
   "rules": {
@@ -494,44 +157,19 @@
     "conflicts": 0
   },
   "usage": {
-    "day": "2026-12-24",
-    "model_requests_today": 15,
+    "day": "2026-12-25",
+    "model_requests_today": 6,
     "model_request_limit": 124,
     "emergency_request_limit": 157,
-    "groq_next_token_release_at": "2026-12-24T08:24:36.387Z",
-    "preprocessing_requests_today": 1,
+    "groq_next_token_release_at": "2026-12-24T08:25:41.427Z",
+    "preprocessing_requests_today": 10,
     "per_model": {
       "gemini-4-hydrogen": {
-        "used_today": 2,
-        "provider_day_used": 2,
-        "system_used": 2,
-        "limit": 18,
-        "provider_day": "2026-12-24",
-        "nightly_reserve": 10,
-        "legacy_debit": 0,
-        "provider_legacy_debit": 0,
-        "reset_policy": "provider-calendar",
-        "remaining": 16,
-        "benchmark_remaining": 6,
-        "budget_block": null,
-        "system_limit_reached": false,
-        "emergency_limit": 19,
-        "emergency_remaining": 1,
-        "emergency_used": 0,
-        "provider_request_limit": 20,
-        "estimated_provider_headroom": 18,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
-        "provider_reset_at": "2026-12-25T08:00:00.000Z",
-        "system_reset_at": "2026-12-25T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
-      },
-      "gemini-3.8-flash": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 18,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -545,18 +183,18 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 19,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
-        "provider_reset_at": "2026-12-25T08:00:00.000Z",
-        "system_reset_at": "2026-12-25T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T08:00:00.000Z",
+        "provider_reset_at": "2026-12-26T08:00:00.000Z",
+        "system_reset_at": "2026-12-26T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T08:00:00.000Z"
       },
-      "gemini-3.6-flash": {
+      "gemini-3.8-flash": {
         "used_today": 2,
         "provider_day_used": 2,
         "system_used": 2,
         "limit": 18,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -570,18 +208,43 @@
         "emergency_used": 0,
         "provider_request_limit": 20,
         "estimated_provider_headroom": 18,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
-        "provider_reset_at": "2026-12-25T08:00:00.000Z",
-        "system_reset_at": "2026-12-25T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T08:00:00.000Z",
+        "provider_reset_at": "2026-12-26T08:00:00.000Z",
+        "system_reset_at": "2026-12-26T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T08:00:00.000Z"
+      },
+      "gemini-3.6-flash": {
+        "used_today": 1,
+        "provider_day_used": 1,
+        "system_used": 1,
+        "limit": 18,
+        "provider_day": "2026-12-25",
+        "nightly_reserve": 10,
+        "legacy_debit": 0,
+        "provider_legacy_debit": 0,
+        "reset_policy": "provider-calendar",
+        "remaining": 17,
+        "benchmark_remaining": 7,
+        "budget_block": null,
+        "system_limit_reached": false,
+        "emergency_limit": 19,
+        "emergency_remaining": 1,
+        "emergency_used": 0,
+        "provider_request_limit": 20,
+        "estimated_provider_headroom": 19,
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T08:00:00.000Z",
+        "provider_reset_at": "2026-12-26T08:00:00.000Z",
+        "system_reset_at": "2026-12-26T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T08:00:00.000Z"
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
         "used_today": 1,
         "provider_day_used": 1,
         "system_used": 1,
         "limit": 40,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
@@ -595,24 +258,24 @@
         "emergency_used": 0,
         "provider_request_limit": 50,
         "estimated_provider_headroom": 49,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
-        "provider_reset_at": "2026-12-25T00:00:00.000Z",
-        "system_reset_at": "2026-12-25T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T00:00:00.000Z",
+        "provider_reset_at": "2026-12-26T00:00:00.000Z",
+        "system_reset_at": "2026-12-26T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T00:00:00.000Z"
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "used_today": 3,
-        "provider_day_used": 3,
-        "system_used": 3,
+        "used_today": 1,
+        "provider_day_used": 1,
+        "system_used": 1,
         "limit": 20,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 17,
-        "benchmark_remaining": 7,
+        "remaining": 19,
+        "benchmark_remaining": 9,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
@@ -620,80 +283,80 @@
         "emergency_used": 0,
         "provider_request_limit": null,
         "estimated_provider_headroom": null,
-        "estimated_neurons_reserved": 1200,
+        "estimated_neurons_reserved": 400,
         "neuron_system_limit": 8000,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
-        "provider_reset_at": "2026-12-25T00:00:00.000Z",
-        "system_reset_at": "2026-12-25T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T00:00:00.000Z",
+        "provider_reset_at": "2026-12-26T00:00:00.000Z",
+        "system_reset_at": "2026-12-26T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T00:00:00.000Z"
       },
       "openai/gpt-oss-120b": {
-        "used_today": 6,
-        "provider_day_used": 6,
-        "system_used": 6,
+        "used_today": 0,
+        "provider_day_used": 0,
+        "system_used": 0,
         "limit": 30,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 10,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "local-utc-provider-rpd-unverified",
-        "remaining": 24,
-        "benchmark_remaining": 14,
+        "remaining": 30,
+        "benchmark_remaining": 20,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": 60,
         "emergency_remaining": 30,
         "emergency_used": 0,
         "provider_request_limit": 1000,
-        "estimated_provider_headroom": 994,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T00:00:00.000Z",
+        "estimated_provider_headroom": 1000,
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T00:00:00.000Z",
         "provider_reset_at": "2026-12-24T09:50:29.955Z",
         "provider_reset_observed_at": "2026-12-24T08:24:05.955Z",
         "provider_tpm_reset_at": "2026-12-24T08:24:16.500Z",
         "provider_tpm_observed_at": "2026-12-24T08:24:05.955Z",
-        "system_reset_at": "2026-12-25T00:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T00:00:00.000Z"
+        "system_reset_at": "2026-12-26T00:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T00:00:00.000Z"
       },
       "gemini-3.5-flash-lite": {
-        "used_today": 1,
-        "provider_day_used": 1,
-        "system_used": 1,
+        "used_today": 10,
+        "provider_day_used": 10,
+        "system_used": 10,
         "limit": 200,
-        "provider_day": "2026-12-24",
+        "provider_day": "2026-12-25",
         "nightly_reserve": 20,
         "legacy_debit": 0,
         "provider_legacy_debit": 0,
         "reset_policy": "provider-calendar",
-        "remaining": 199,
-        "benchmark_remaining": 179,
+        "remaining": 190,
+        "benchmark_remaining": 170,
         "budget_block": null,
         "system_limit_reached": false,
         "emergency_limit": null,
         "emergency_remaining": 0,
         "emergency_used": 0,
         "provider_request_limit": 500,
-        "estimated_provider_headroom": 499,
-        "cairo_reset_at": "2026-12-24T22:00:00.000Z",
-        "provider_counter_reset_at": "2026-12-25T08:00:00.000Z",
-        "provider_reset_at": "2026-12-25T08:00:00.000Z",
-        "system_reset_at": "2026-12-25T08:00:00.000Z",
-        "full_counter_reset_at": "2026-12-25T08:00:00.000Z"
+        "estimated_provider_headroom": 490,
+        "cairo_reset_at": "2026-12-25T22:00:00.000Z",
+        "provider_counter_reset_at": "2026-12-26T08:00:00.000Z",
+        "provider_reset_at": "2026-12-26T08:00:00.000Z",
+        "system_reset_at": "2026-12-26T08:00:00.000Z",
+        "full_counter_reset_at": "2026-12-26T08:00:00.000Z"
       }
     },
-    "groq_tokens_rolling_24h": 12500,
+    "groq_tokens_rolling_24h": 5956,
     "groq_token_limit": 75000,
     "groq_token_nightly_reserve": 60000,
     "search_credits_today": 10,
-    "search_credits_month": 240
+    "search_credits_month": 250
   },
   "comparison": {
-    "catalog_jobs": 2291,
+    "catalog_jobs": 2277,
     "changed_level": 0,
     "changed_family": 10,
-    "baseline_unknown": 1339,
-    "shadow_unknown": 1332,
+    "baseline_unknown": 1332,
+    "shadow_unknown": 1325,
     "changes": [
       {
         "company": "Bosta",
@@ -892,12 +555,13 @@
   },
   "model_diagnostics": [
     {
-      "model": "gemini-3.5-flash-lite",
-      "stage": "evidence-extraction",
-      "code": "provider-http-503",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "stage": "family",
+      "code": "output-token-limit",
       "companies": [
         "Breadfast"
-      ]
+      ],
+      "attempt": 1
     }
   ],
   "model_benchmark": null,
@@ -906,10 +570,10 @@
     "version": "480d2b568c5b8a8294175d089a3a841600bcd5fabfaec9061d832a9196fdb431",
     "approved": 4,
     "routing": {
-      "both": 279,
-      "family_only": 953,
-      "career_only": 100,
-      "neither": 959
+      "both": 277,
+      "family_only": 949,
+      "career_only": 99,
+      "neither": 952
     }
   }
 }

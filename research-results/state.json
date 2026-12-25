@@ -611,84 +611,68 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 240,
-    "day": "2026-12-24",
-    "model": 15,
+    "search": 250,
+    "day": "2026-12-25",
+    "model": 6,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
-        "day_count": 2,
-        "provider_count": 2,
-        "last_at": 1798100194602
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1798186678941
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798100320529
+        "last_at": 1798186573973
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1798100180863
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
+        "day_count": 10,
+        "provider_count": 10,
+        "last_at": 1798186821021
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
-        "day_count": 1,
-        "provider_count": 1,
-        "last_at": 1798100196113
-      },
-      "gemini-3.6-flash": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
         "day_count": 2,
         "provider_count": 2,
-        "last_at": 1798100229956
+        "last_at": 1798186700124
+      },
+      "gemini-3.6-flash": {
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1798186790128
       },
       "openai/gpt-oss-120b": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
-        "day_count": 6,
-        "provider_count": 6,
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
+        "day_count": 0,
+        "provider_count": 0,
         "last_at": 1798100645075
       },
       "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-24",
-        "provider_day": "2026-12-24",
-        "day_count": 3,
-        "provider_count": 3,
-        "last_at": 1798100645965
+        "day": "2026-12-25",
+        "provider_day": "2026-12-25",
+        "day_count": 1,
+        "provider_count": 1,
+        "last_at": 1798186574138
       }
     },
-    "preprocess": 1,
+    "preprocess": 10,
     "legacy_model_requests": {
       "day": "2026-11-25",
       "provider_day": "2026-11-25",
       "count": 14
     },
     "groq_token_reservations": [
-      {
-        "at": 1798014341427,
-        "tokens": 1716
-      },
-      {
-        "at": 1798014406448,
-        "tokens": 2045
-      },
-      {
-        "at": 1798100319960,
-        "tokens": 1602
-      },
-      {
-        "at": 1798100384966,
-        "tokens": 1181
-      },
       {
         "at": 1798100449984,
         "tokens": 1138
@@ -711,19 +695,10 @@
     "groq_provider_tpm_reset_at": "2026-12-24T08:24:16.500Z",
     "groq_provider_tpm_observed_at": "2026-12-24T08:24:05.955Z"
   },
-  "cursor": 20,
-  "last_attempt": "2026-12-24",
+  "cursor": 30,
+  "last_attempt": "2026-12-25",
   "last_completed": "2026-12-22",
   "history": [
-    {
-      "day": "2026-11-27",
-      "run_type": "daily",
-      "status": "partial",
-      "model_requests": 18,
-      "validated": 7,
-      "changed_family": 0,
-      "changed_level": 0
-    },
     {
       "day": "2026-11-28",
       "run_type": "daily",
@@ -984,24 +959,18 @@
       "validated": 1,
       "changed_family": 10,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-25",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 6,
+      "validated": 0,
+      "changed_family": 10,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-24",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Breadfast",
-      "ITWorx",
-      "Sumerge",
-      "Luciq (formerly Instabug)",
-      "Breadfast Technology",
-      "Link Development",
-      "Fawry",
-      "Siemens",
-      "Deloitte",
-      "BlackStone eIT"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
     {
@@ -6823,8 +6792,8 @@
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-24",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-25",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Breadfast",
       "ITWorx",
