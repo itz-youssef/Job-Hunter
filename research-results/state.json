@@ -611,59 +611,59 @@
   ],
   "usage": {
     "month": "2026-12",
-    "search": 260,
-    "day": "2026-12-26",
-    "model": 14,
+    "search": 270,
+    "day": "2026-12-27",
+    "model": 10,
     "search_day": 10,
     "model_usage": {
       "gemini-4-hydrogen": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798272968770
+        "last_at": 1798359423775
       },
       "nvidia/nemotron-3-ultra-550b-a55b:free": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798273204072
+        "last_at": 1798359358791
       },
       "gemini-3.5-flash-lite": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
         "day_count": 12,
         "provider_count": 12,
-        "last_at": 1798273447743
+        "last_at": 1798359746402
       },
       "gemini-3.8-flash": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798273013706
+        "last_at": 1798359513779
       },
       "gemini-3.6-flash": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
-        "day_count": 5,
-        "provider_count": 5,
-        "last_at": 1798273251919
-      },
-      "openai/gpt-oss-120b": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
-        "day_count": 5,
-        "provider_count": 5,
-        "last_at": 1798273512346
-      },
-      "@cf/zai-org/glm-4.7-flash": {
-        "day": "2026-12-26",
-        "provider_day": "2026-12-26",
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
         "day_count": 1,
         "provider_count": 1,
-        "last_at": 1798273204373
+        "last_at": 1798359603781
+      },
+      "openai/gpt-oss-120b": {
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
+        "day_count": 4,
+        "provider_count": 4,
+        "last_at": 1798359800759
+      },
+      "@cf/zai-org/glm-4.7-flash": {
+        "day": "2026-12-27",
+        "provider_day": "2026-12-27",
+        "day_count": 2,
+        "provider_count": 2,
+        "last_at": 1798359372817
       }
     },
     "preprocess": 12,
@@ -674,44 +674,39 @@
     },
     "groq_token_reservations": [
       {
-        "at": 1798273252288,
-        "tokens": 1739
-      },
-      {
-        "at": 1798273317290,
-        "tokens": 1681
-      },
-      {
-        "at": 1798273382305,
-        "tokens": 1637
-      },
-      {
         "at": 1798273447325,
         "tokens": 1721
       },
       {
         "at": 1798273512346,
         "tokens": 2002
+      },
+      {
+        "at": 1798359605735,
+        "tokens": 923
+      },
+      {
+        "at": 1798359670738,
+        "tokens": 1029
+      },
+      {
+        "at": 1798359735750,
+        "tokens": 1164
+      },
+      {
+        "at": 1798359800759,
+        "tokens": 978
       }
     ],
-    "groq_provider_reset_at": "2026-12-26T09:37:13.277Z",
-    "groq_provider_reset_observed_at": "2026-12-26T08:25:13.277Z",
-    "groq_provider_tpm_reset_at": "2026-12-26T08:25:28.352Z",
-    "groq_provider_tpm_observed_at": "2026-12-26T08:25:13.277Z"
+    "groq_provider_reset_at": "2026-12-27T09:20:57.424Z",
+    "groq_provider_reset_observed_at": "2026-12-27T08:23:21.424Z",
+    "groq_provider_tpm_reset_at": "2026-12-27T08:23:34.676Z",
+    "groq_provider_tpm_observed_at": "2026-12-27T08:23:21.424Z"
   },
-  "cursor": 30,
-  "last_attempt": "2026-12-26",
+  "cursor": 40,
+  "last_attempt": "2026-12-27",
   "last_completed": "2026-12-22",
   "history": [
-    {
-      "day": "2026-11-28",
-      "run_type": "force-daily",
-      "status": "partial",
-      "model_requests": 16,
-      "validated": 7,
-      "changed_family": 0,
-      "changed_level": 0
-    },
     {
       "day": "2026-11-29",
       "run_type": "daily",
@@ -972,92 +967,20 @@
       "validated": 2,
       "changed_family": 10,
       "changed_level": 0
+    },
+    {
+      "day": "2026-12-27",
+      "run_type": "daily",
+      "status": "partial",
+      "model_requests": 10,
+      "validated": 0,
+      "changed_family": 10,
+      "changed_level": 0
     }
   ],
-  "research_cohort": {
-    "day": "2026-12-26",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "names": [
-      "Lamdax",
-      "Yassir",
-      "Integrant",
-      "inDrive",
-      "robusta / RTG",
-      "Incorta",
-      "SOUM",
-      "econstruct",
-      "PetroApp",
-      "SSC HR Solutions"
-    ]
-  },
+  "research_cohort": null,
   "last_validation_test": "2026-11-26",
   "semantic_reviews": [
-    {
-      "id": "82265352a2ea28e3f00c0ccce8d684e2de5f107b5edd555b690f06d3ce2ac179",
-      "kind": "family",
-      "company": "Sumerge",
-      "title": "FP&A Analyst",
-      "source_url": "https://apply.workable.com/j/6388FCC0E0",
-      "job_url": "https://apply.workable.com/j/6388FCC0E0",
-      "job_fingerprint": "66857503485d3797178ae53465382de242b2b18af814aef9c50321b875fcca9d",
-      "proposed": "finance",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "rejected",
-      "initial_reason": "missing-duty-signal",
-      "original_quote": "Department: Finance & Accounting",
-      "original_corroboration": "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
-      "source": "Title: FP&A Analyst Department: Finance & Accounting Duties: anning and Analysis (FP&A) function is responsible for supporting financial decision-making through budgeting, forecasting, financial analysis, and management reporting. Its primary objectives are to monitor financial performance, analyze variances and key business drivers, develop financial models, and provide insights that support strategic planning and operational decisions. Through collaboration with business units and management, FP&A helps optimize resource allocation, improve financial performance, and achieve the organization's strategic objectives. Budgeting and Forecasting: Participate actively in the budgeting process, performing preliminary forecasting based on historical data an",
-      "day": "2026-12-01",
-      "review_version": "semantic-process-v2",
-      "judge_model": "gemini-3.6-flash",
-      "judge_slot": "gemini-4-hydrogen",
-      "verdict": "supported",
-      "decision": "human-review",
-      "reason": null,
-      "explanation": "Primary duties center around financial planning, budgeting, forecasting, and analysis within the Finance & Accounting department.",
-      "alternative": "",
-      "verified_quotes": [
-        "Department: Finance & Accounting",
-        "Participate actively in the budgeting process, performing preliminary forecasting based on historical data an"
-      ],
-      "checks": {
-        "primary_work": "pass",
-        "classification_fit": "pass",
-        "evidence_sufficiency": "pass",
-        "no_stronger_alternative": "pass"
-      },
-      "cache_hit": false,
-      "reviewed_day": "2026-12-01"
-    },
-    {
-      "id": "71292c57fde5c08985316ed6c21aeeb538148c87bc1884dc849e7d7e8c7092d2",
-      "kind": "career",
-      "company": "SSC HR Solutions",
-      "title": "Technical Solution Architect - Infrastructure & Systems",
-      "source_url": "https://apply.workable.com/j/96AFB454E2",
-      "job_url": "https://apply.workable.com/j/96AFB454E2",
-      "job_fingerprint": "036446f415fcada470ab1640e0088c6f0034efc2f492257db4a0849d09e0904b",
-      "proposed": "senior",
-      "origin_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "initial_status": "rejected",
-      "initial_reason": "missing-career-level-signal",
-      "original_quote": "Job Title: Resident Technical Solution Architect — Infrastructure & Systems Years of Experience: 7+ years",
-      "original_corroboration": "",
-      "source": "Job Description Job Title: Resident Technical Solution Architect — Infrastructure & Systems Years of Experience: 7+ years Job Description Map the environment: servers, domain, network, firewalls, DNS and certificates. Find every background process: Windows services, Task Scheduler jobs, SQL Agent jobs, scripts and batch files. Work out what each job does, when it runs, and to which systems it connects. Trace network traffic to identify all inbound and outbound connections (APIs, SFTP, file shares, database links). Review IIS setup, service accounts, permissions and security exposure — the portal is publicly reachable. Check backups and help set up a safe copy of the environment for analysis. Produce the infrastructure document, network diagram, batch job catalogue and runbook. Work read-only on production and report progress daily. Three-Month Plan Month 1 Get access. Find every server,",
-      "day": "2026-12-02",
-      "review_version": "semantic-process-v2",
-      "verdict": "unavailable",
-      "reason": "judge-token-reserve",
-      "decision": "human-review",
-      "judge_model": null,
-      "judge_slot": null,
-      "explanation": "",
-      "alternative": "",
-      "verified_quotes": [],
-      "checks": null
-    },
     {
       "id": "0f4e9a6788f81c85060481ef88b6435cce6a90cd714f5d38e0825f961d2013ee",
       "kind": "family",
@@ -6738,11 +6661,77 @@
       "alternative": "",
       "verified_quotes": [],
       "checks": null
+    },
+    {
+      "id": "1e8dfadf78ebeaf703a5828c3a6a4ad8f5519c0e441f8ca4193d04bb699d91d4",
+      "kind": "family",
+      "company": "Lamdax",
+      "title": "Sr QC Engineer",
+      "source_url": "https://apply.workable.com/j/C307369347",
+      "job_url": "https://apply.workable.com/j/C307369347",
+      "job_fingerprint": "704854474dfbb8388037be5f9afa532658deddf7e4bd6fba3ef9b780ad7bf0b4",
+      "proposed": "qa",
+      "origin_model": "@cf/zai-org/glm-4.7-flash",
+      "origin_slot": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "initial_status": "rejected",
+      "initial_reason": "corroboration-missing-family-anchor",
+      "original_quote": "Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality.",
+      "original_corroboration": "Conduct manual and automated testing for web, mobile, and backend applications.",
+      "source": "Title: Sr QC Engineer Department: Technology Duties: vent, and resolve defects. This role requires a detail-oriented professional dedicated to maintaining high standards and improving processes to deliver exceptional software products. Responsibilities Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality. Conduct manual and automated testing for web, mobile, and backend applications. Identify, record, and track defects, working closely with development teams to resolve issues. Implement and enhance testing frameworks and tools to improve test coverage and efficiency. Collaborate with cross-functional teams to understand requirements and define quality standards. Analyze test",
+      "day": "2026-12-27",
+      "review_version": "semantic-process-v2",
+      "judge_model": "openai/gpt-oss-120b",
+      "judge_slot": "gemini-4-hydrogen",
+      "verdict": "supported",
+      "decision": "human-review",
+      "reason": null,
+      "explanation": "Duties include test plan creation, manual/automated testing, and defect tracking, clearly QA primary work; fits QA family; provides multiple distinct duties; no stronger competing family evident.",
+      "alternative": "",
+      "verified_quotes": [
+        "Develop, execute, and maintain comprehensive test plans, test cases, and automated test scripts to ensure software quality. Conduct manual and automated testing for web, mobile, and backend applications.",
+        "Identify, record, and track defects, working closely with development teams to resolve issues."
+      ],
+      "checks": {
+        "primary_work": "pass",
+        "classification_fit": "pass",
+        "evidence_sufficiency": "pass",
+        "no_stronger_alternative": "pass"
+      },
+      "cache_hit": false,
+      "reviewed_day": "2026-12-27"
+    },
+    {
+      "id": "18463654628e5285dd3dbacf12c82399d30517f80edfe894f68da6a3d16235d5",
+      "kind": "career",
+      "company": "econstruct",
+      "title": "Gantry Crane Operator",
+      "source_url": "https://jobs.lever.co/econstruct/63c7ea71-9811-4ce0-91e4-ed45fac0e12d",
+      "job_url": "https://jobs.lever.co/econstruct/63c7ea71-9811-4ce0-91e4-ed45fac0e12d",
+      "job_fingerprint": "6d1a97d11f6ae0102c0da56d6a72c8c984dea45033b98450a2f872e3d0acdca1",
+      "proposed": "junior",
+      "origin_model": "openai/gpt-oss-120b",
+      "origin_slot": "gemini-4-hydrogen",
+      "initial_status": "rejected",
+      "initial_reason": "missing-career-level-signal",
+      "original_quote": "Minimum 2–3 years of experience operating gantry cranes",
+      "original_corroboration": "",
+      "source": "e safe and efficient lifting operations. Identify and report any equipment defects, or safety hazards. Maintain a clean and safe working environment. Required Qualifications & Experience: Minimum 2–3 years of experience operating gantry cranes. Valid crane operator certification or license, as applicable to the equipment and local requirements. Good knowledge of lifting operations, load handling, and safety procedures. Ability to operate cranes safely when handling heavy elements. Familiarity with daily equipment inspections and basic troubleshooting. Minimum 2–3 years of experience operating gantry cranes. Valid crane operator certification or license, as applicable to the equipment and local requirements. Good knowledge of lifting operations, load handling, and safety procedures. Ability to operate cranes safely when handling heavy elements. Familiarity with daily equipment inspections",
+      "day": "2026-12-27",
+      "review_version": "semantic-process-v2",
+      "verdict": "unavailable",
+      "reason": "independent-judge-unavailable",
+      "decision": "human-review",
+      "judge_model": null,
+      "judge_slot": null,
+      "explanation": "",
+      "alternative": "",
+      "verified_quotes": [],
+      "checks": null
     }
   ],
   "last_daily_cohort": {
-    "day": "2026-12-26",
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "day": "2026-12-27",
+    "model": "gemini-4-hydrogen",
     "names": [
       "Lamdax",
       "Yassir",
