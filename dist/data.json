@@ -1,6 +1,6 @@
 {
   "mode": "snapshot",
-  "generated_at": "2026-12-29T22:51:53.628312+00:00",
+  "generated_at": "2026-12-29T23:01:02.176545+00:00",
   "sources": [
     {
       "id": 2,
@@ -9137,6 +9137,41 @@
       "careers_url": "https://jobs.ashbyhq.com/thndr?"
     },
     {
+      "id": "custom-c6f57bd25f8a676ca1f863b2",
+      "company": "Thndr",
+      "title": "Senior AI Engineer",
+      "location": "Cairo Office",
+      "url": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
+      "description": "ABOUT THE ROLE Alpha isn’t a chatbot sitting on top of a product. It’s an agent that reads a customer’s account, reasons about their plan, and prepares real orders for them to confirm. The model is the easy part. The hard part is everything around it: the tools it calls, the context it sees, how a request gets routed, the guardrails that keep it away from anything that must be exact, and the deterministic systems underneath that place orders, move money and consume events. You’ll own parts of that system end to end, from spec to production. When something goes wrong in a conversation, you’ll be the one who opens the traces and finds where the run went wrong. You’ll decide whether the fix belongs in a tool, a prompt, the routing, the backend or the model, and prove it with an eval. Then you’ll explain it so product, design and other squads can act on it. Much of the work crosses squads. Alpha integrates with Thndr’s order, funding, savings and market-data services, so you’ll write proposals other teams adopt as well as code. We also work with served models beyond Alpha, so some of the work goes below the API: choosing, evaluating, fine-tuning and serving models for other Thndr products. We work through coding agents every day. We expect you to be very good at running your own and at helping others fix their workflows. This is an R&D role, and we hire for breadth on purpose. Most of your time goes to Alpha, but the same person who fixes a routing failure on Monday might be benchmarking an open model, prototyping an agent for another squad, or testing whether a new technique is worth adopting by Friday. We expect you to pick up unfamiliar problems quickly, take them from research to something running in production, and know when an experiment should stop. WHAT YOU'LL DO • Own parts of Alpha end to end. Take a module, such as a tool family, the evaluation pipeline or an integration, and be accountable for how it behaves, its quality in production, and its long-term health. Don’t just follow the design we have: change it when it’s wrong. • Design the harness. Tool contracts that read as the model’s instructions, context the model can use, routing between capabilities, and guardrails that move must-have rules out of prompt text and into code. Start from the behaviour a customer needs and work back to the component. • Build observability and evaluation that people trust. Read traces before building dashboards. Categorise real failures and fix the most upstream one first. Build evals that check the resulting state, not just the final message. Validate LLM judges against human labels. Know the noise floor before calling something a win or a regression. • Run Alpha like a production service. Own latency, reliability and cost for your area: time to first token, end-to-end turn latency, streaming, provider rate limits and fallbacks, and cost per conversation. Set the budgets, monitor them, and get paged when they break. • Engineer the deterministic parts properly. Retrieval, event consumers that drive automated execution, planning and allocation logic, and integrations with money-moving services, with idempotency, retries and reconciliation. Keep the LLM away from anything that has to be exact. • Work below the API when it pays off. Evaluate, fine-tune and serve transformer models for Alpha and other Thndr products. Run the model lifecycle like software: versioned data and evals, reproducible training, safe rollout and rollback. • Turn questions into decisions. Take a vague “is this working?” and answer it with data: SQL over production traces, experiment design, and choosing between prompting, routing, fine-tuning or a different model. Then communicate the answer so non-specialists act on it. • Lead cross-squad proposals. Write designs that other squads adopt for integrating Alpha with their systems, and take them from proposal to shipped. • Raise the team’s bar. Review other engineers’ designs and evals, and help teammates improve how they work with coding agents: instructions, verification, review discipline. • Take R&D beyond Alpha. Prototype and evaluate AI solutions for other Thndr products and squads, research new models and techniques, and turn the ones that earn it into production systems. Write up what you learned whether the experiment worked or not. WHAT YOU’LL NEED • Strong software engineering in production. You’ve built and run backend systems, ideally in Python with FastAPI, PostgreSQL and queues, and you understand how they behave under failure: slow dependencies, retries, duplicate events, deploys mid-flight. • You’ve shipped an LLM agent or tool-calling system to real users, and you can explain the design choices: what went into the context, how tools were described, how you handled routing and failure, and what you’d change. • You’ve owned the operations of an LLM-backed service: latency budgets including time to first token, streaming, timeouts and fallbacks, cost, and incidents. • Measurement discipline. You’ve built evals from real traces, you know why one green run proves little, and you’ve caught a metric that looked good while the product was wrong. • Hands-on with transformers and MLOps. You’ve fine-tuned and evaluated transformer models (SFT or LoRA) and taken a model from training to serving, with versioning and monitoring. • Data fluency. You’re comfortable in SQL and Python analysis, and you can design an experiment and defend its conclusion. • Ownership across the full stack. You own outcomes, not tickets: production incidents, monitoring, and the follow-up fix. You push back on the brief when it’s wrong. • Agentic coding fluency. You work through coding agents daily, verify what they produce, and can explain how you structure that work. • Clear written communication. Your design docs and findings get read and acted on by people outside engineering. • Breadth and speed of learning. You’ve worked across more than one kind of problem, such as agents, retrieval, models, data or backend, and you can get productive in an unfamiliar area fast. You’re comfortable deciding what to explore and when to stop.",
+      "published_at": "2026-12-29T22:55:26.595+00:00",
+      "employment": "FullTime",
+      "source": "Custom Careers",
+      "source_facets": {
+        "provider": "ashby",
+        "team": "Research and Development",
+        "department": "Tech",
+        "employment_type": "FullTime",
+        "location": "Cairo Office"
+      },
+      "department": "Tech",
+      "requirements": "",
+      "source_detail_status": "ashby-public-posting",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: explicit senior title"
+      ],
+      "match_reasons": [
+        "Excluded: explicit senior title"
+      ],
+      "discovered_at": "2026-12-29T23:01:01.414363+00:00",
+      "apply_url": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
+      "link": "https://jobs.ashbyhq.com/thndr/00557bee-e4d4-4eaf-beb4-63a5fcb7ff66",
+      "careers_url": "https://jobs.ashbyhq.com/thndr?"
+    },
+    {
       "id": "custom-c5375a825e21c55632d6f48b",
       "company": "Thndr",
       "title": "Senior Cyber Security Engineer / DevSecOps",
@@ -10374,12 +10409,12 @@
       "careers_url": "https://jobs.ashbyhq.com/chatbase?utm_source=chatgpt.com"
     },
     {
-      "id": "custom-ibm-147980",
+      "id": "custom-ibm-150063",
       "company": "IBM",
-      "title": "Package Consultant-SAP HANA FIN FI",
+      "title": "Senior SAP FIN FI Consultant",
       "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
-      "description": "A career in IBM Consulting is rooted by long-term relationships and close collaboration with clients across the globe. You'll work with visionaries across multiple industries to improve the hybrid cloud and AI journey for the most innovative and...",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
       "published_at": "",
       "employment": "",
       "source": "Custom Careers",
@@ -10395,9 +10430,9 @@
       "match_reasons": [
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
       ],
-      "discovered_at": "2026-12-28T14:43:02.439591+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
+      "discovered_at": "2026-12-21T14:47:01.863478+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10425,6 +10460,33 @@
       "discovered_at": "2026-12-24T05:44:16.254387+00:00",
       "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150499",
       "link": "https://careers.ibm.com/careers/JobDetail?jobId=150499",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-150695",
+      "company": "IBM",
+      "title": "Senior Account Manager (Red Hat) - Egypt",
+      "location": "Multiple Cities, Egypt",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
+      "description": "Red Hat Sales team at IBM is expanding its enterprise sales organisation in Egypt and is seeking an accomplished Senior Enterprise Account Executive to drive strategic revenue growth across some of the country's largest and most strategically important...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Sales",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-29T14:50:07.689744+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10459,39 +10521,12 @@
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
-      "id": "custom-ibm-150695",
+      "id": "custom-ibm-147980",
       "company": "IBM",
-      "title": "Senior Account Manager (Red Hat) - Egypt",
-      "location": "Multiple Cities, Egypt",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
-      "description": "Red Hat Sales team at IBM is expanding its enterprise sales organisation in Egypt and is seeking an accomplished Senior Enterprise Account Executive to drive strategic revenue growth across some of the country's largest and most strategically important...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Sales",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-29T14:50:07.689744+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150695",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-150063",
-      "company": "IBM",
-      "title": "Senior SAP FIN FI Consultant",
+      "title": "Package Consultant-SAP HANA FIN FI",
       "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
+      "description": "A career in IBM Consulting is rooted by long-term relationships and close collaboration with clients across the globe. You'll work with visionaries across multiple industries to improve the hybrid cloud and AI journey for the most innovative and...",
       "published_at": "",
       "employment": "",
       "source": "Custom Careers",
@@ -10507,171 +10542,9 @@
       "match_reasons": [
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
       ],
-      "discovered_at": "2026-12-21T14:47:01.863478+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150063",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-150480",
-      "company": "IBM",
-      "title": "Senior Solution Architect (Red Hat)",
-      "location": "Multiple Cities, Egypt",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
-      "description": "At IBM Global Sales, we bring together innovation, collaboration, and expertise to help clients solve their most complex business challenges. Working across industries and geographies, you'll partner with colleagues, clients, and partners to co-create...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Sales",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-29T14:50:07.690286+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-150497",
-      "company": "IBM",
-      "title": "Quality Engineer-Automation",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Internship",
-      "category": "Software Engineering",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-24T05:44:16.254670+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-145344",
-      "company": "IBM",
-      "title": "Senior SAP Ariba Supplier Management Consultant",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Consulting",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-11-22T22:11:33.594660+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-147872",
-      "company": "IBM",
-      "title": "Application Architect - Mulesoft",
-      "location": "Cairo, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Software Engineering",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-20T11:46:53.341730+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-150697",
-      "company": "IBM",
-      "title": "Account Manager (Red Hat) - Egypt",
-      "location": "Multiple Cities, Egypt",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
-      "description": "Red Hat Sales team at IBM is expanding its enterprise sales organisation in Egypt and is seeking an accomplished Senior Enterprise Account Executive to drive strategic revenue growth across some of the country's largest and most strategically important...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Sales",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "match_reasons": [
-        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
-      ],
-      "discovered_at": "2026-12-29T17:43:01.396861+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
-      "careers_url": "https://www.ibm.com/careers/search?"
-    },
-    {
-      "id": "custom-ibm-146920",
-      "company": "IBM",
-      "title": "Application Developer-SAP ABAP HANA",
-      "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
-      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
-      "published_at": "",
-      "employment": "",
-      "source": "Custom Careers",
-      "seniority": "Professional",
-      "category": "Software Engineering",
-      "score": 0,
-      "match_score": 0,
-      "relevance_score": 0,
-      "matched": false,
-      "reasons": [
-        "Uncertain: early-career level not confirmed by source"
-      ],
-      "match_reasons": [
-        "Uncertain: early-career level not confirmed by source"
-      ],
-      "discovered_at": "2026-12-15T17:45:39.628156+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
+      "discovered_at": "2026-12-28T14:43:02.439591+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147980",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -10737,42 +10610,92 @@
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
-      "id": "custom-ibm-151084",
+      "id": "custom-ibm-150697",
       "company": "IBM",
-      "title": "Package Consultant-SAP HANA SCM SD Internship",
+      "title": "Account Manager (Red Hat) - Egypt",
+      "location": "Multiple Cities, Egypt",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
+      "description": "Red Hat Sales team at IBM is expanding its enterprise sales organisation in Egypt and is seeking an accomplished Senior Enterprise Account Executive to drive strategic revenue growth across some of the country's largest and most strategically important...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Sales",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-29T17:43:01.396861+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150697",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-146920",
+      "company": "IBM",
+      "title": "Application Developer-SAP ABAP HANA",
       "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
       "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
       "published_at": "",
       "employment": "",
       "source": "Custom Careers",
-      "seniority": "Internship",
-      "category": "Consulting",
-      "score": 8,
-      "match_score": 8,
-      "relevance_score": 8,
-      "matched": true,
+      "seniority": "Professional",
+      "category": "Software Engineering",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
       "reasons": [
-        "Egypt only",
-        "Early career confirmed",
-        "Target role: Internship"
+        "Uncertain: early-career level not confirmed by source"
       ],
       "match_reasons": [
-        "Egypt only",
-        "Early career confirmed",
-        "Target role: Internship"
+        "Uncertain: early-career level not confirmed by source"
       ],
-      "discovered_at": "2026-12-27T11:50:45.891920+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
+      "discovered_at": "2026-12-15T17:45:39.628156+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=146920",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
-      "id": "custom-ibm-145351",
+      "id": "custom-ibm-147872",
       "company": "IBM",
-      "title": "Package Consultant - SuccessFactors Onboarding",
+      "title": "Application Architect - Mulesoft",
+      "location": "Cairo, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Software Engineering",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-20T11:46:53.341730+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=147872",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-145344",
+      "company": "IBM",
+      "title": "Senior SAP Ariba Supplier Management Consultant",
       "location": "Giza, EG",
-      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
       "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
       "published_at": "",
       "employment": "",
@@ -10789,9 +10712,63 @@
       "match_reasons": [
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
       ],
-      "discovered_at": "2026-11-22T22:11:33.594521+00:00",
-      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
-      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
+      "discovered_at": "2026-11-22T22:11:33.594660+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145344",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-150480",
+      "company": "IBM",
+      "title": "Senior Solution Architect (Red Hat)",
+      "location": "Multiple Cities, Egypt",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
+      "description": "At IBM Global Sales, we bring together innovation, collaboration, and expertise to help clients solve their most complex business challenges. Working across industries and geographies, you'll partner with colleagues, clients, and partners to co-create...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Sales",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-29T14:50:07.690286+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150480",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-150497",
+      "company": "IBM",
+      "title": "Quality Engineer-Automation",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Internship",
+      "category": "Software Engineering",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-12-24T05:44:16.254670+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=150497",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -11043,6 +11020,64 @@
       "discovered_at": "2026-11-22T22:11:33.594487+00:00",
       "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145352",
       "link": "https://careers.ibm.com/careers/JobDetail?jobId=145352",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-151084",
+      "company": "IBM",
+      "title": "Package Consultant-SAP HANA SCM SD Internship",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Internship",
+      "category": "Consulting",
+      "score": 8,
+      "match_score": 8,
+      "relevance_score": 8,
+      "matched": true,
+      "reasons": [
+        "Egypt only",
+        "Early career confirmed",
+        "Target role: Internship"
+      ],
+      "match_reasons": [
+        "Egypt only",
+        "Early career confirmed",
+        "Target role: Internship"
+      ],
+      "discovered_at": "2026-12-27T11:50:45.891920+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=151084",
+      "careers_url": "https://www.ibm.com/careers/search?"
+    },
+    {
+      "id": "custom-ibm-145351",
+      "company": "IBM",
+      "title": "Package Consultant - SuccessFactors Onboarding",
+      "location": "Giza, EG",
+      "url": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
+      "description": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic...",
+      "published_at": "",
+      "employment": "",
+      "source": "Custom Careers",
+      "seniority": "Professional",
+      "category": "Consulting",
+      "score": 0,
+      "match_score": 0,
+      "relevance_score": 0,
+      "matched": false,
+      "reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "match_reasons": [
+        "Excluded: title is outside Software/AI/ML/CV/MLOps roles"
+      ],
+      "discovered_at": "2026-11-22T22:11:33.594521+00:00",
+      "apply_url": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
+      "link": "https://careers.ibm.com/careers/JobDetail?jobId=145351",
       "careers_url": "https://www.ibm.com/careers/search?"
     },
     {
@@ -17104,7 +17139,7 @@
       "title": "Reporting & Target Management Senior Analyst.Corporate Sales\\\\.",
       "location": "",
       "url": "https://etisalatmisr.taleo.net/careersection/ex/jobdetail.ftl?job=260002HI&lang=en",
-      "description": "Job Description Reporting & Target Management Senior Analyst.Corporate Sales\\\\. - (260002HI) Description Job Purpose Work closely with business leader and collaborate within our stakeholders (Sales, Marketing, Finance, etc.) Lead and manage team of analysts. Analyze sales data to identify trends, opportunities and areas for improvement. Assist in sales forecasting and budgeting to help the organization plan and set targets Generate regular reports on sales performance, pipeline and other relevant metrics. Provide support to sales team by ensuring they have the necessary tools. Report To Position Name Enterprise Reporting  Monitor the preparation the Enterprise Sales reports reflecting the sales quality and product mix on the agreed timelines with acceptable quality and accuracy Assure the preparation of different analysis requested to get the gross adds & revenues for all Enterprise SKUs (GSM, Connectivity& Solutions) Monitor the submission all the required reports by Enterprise Management on a timely manner (daily, weekly & monthly). Assist Enterprise management with different Presentations and analysis required and deliver before deadlines Sending the Monthly achievement to sales Managers and Segment Management on the agreed timeline Assure Sending the (targets, churn targets) to Enterprise Sales managers after Distribute it on sales team.  Assure sending the projection figures per product/channel on weekly basis Quarter review for products Mix, channel Performance presented to Enterprise Management for better Decision support Preparing all the YTD reports on monthly basis and to be accessible on the enterprise shared folder. Customer Centricity Ensure fulfilling al the required presentations & analysis within the agreed time lines. Ensure following up and submitting the targets on the agreed time lines. Ensure defining any gaps and submit the proper recommendation and follow up to ensure gaps eliminate. Innovation & Improvement Weigh Ensure communicate any raised problem to Enterprise Sales with reasonable time to be solved correctly / support involvement to handle properly when needed. Ensure Track the problems raised root cause with proper Solving & alternative plans to cover any problem Ensure Adherence to full punctuality, permissions, attitude on all related day to day business & fully being Supportive. Leading & developing people Ensure Abide to the announced self-trainings (as per the Set timelines) abiding to the Development plans. Ensure commit to the agreed on SLAs and deadlines. Ensure the best in quality Team work & attitude Ensure the best communicate between the internal & external teams. Adhere to etisalat policy to achieve the best customer satisfaction. Works hard to meet our customer needs. Qualifications QUALIFICATIONS_ESSENTIAL Excellent Analytical skills Excellent MS Office Knowledge (excel) Excellent power point and Power Bi Knowledge Excellent database APPs (SQL, Python, etc.) Excellent Time Management Excellent Communication skills QUALIFICATIONS_DESIRABLE N/A EXPERIENCE_ESSENTIAL minimum of 5 years in relevant position EXPERIENCE_DESIRABLE Sales Operations CERTIFICATIONS_ESSENTIAL Essential: Data analysis, visualization and management, communication and presentation skills Desirable: Critical thinking, Statistical programming Job: Senior Supervisor Organization: Etisalat-Misr Job Posting: 28/Dec/2026, 4:21:38 PM Job 1 out of 323 Previous | 1 2 3 4 5 | Next",
+      "description": "Job Description Reporting & Target Management Senior Analyst.Corporate Sales\\\\. - (260002HI) Description Job Purpose Work closely with business leader and collaborate within our stakeholders (Sales, Marketing, Finance, etc.) Lead and manage team of analysts. Analyze sales data to identify trends, opportunities and areas for improvement. Assist in sales forecasting and budgeting to help the organization plan and set targets Generate regular reports on sales performance, pipeline and other relevant metrics. Provide support to sales team by ensuring they have the necessary tools. Report To Position Name Enterprise Reporting  Monitor the preparation the Enterprise Sales reports reflecting the sales quality and product mix on the agreed timelines with acceptable quality and accuracy Assure the preparation of different analysis requested to get the gross adds & revenues for all Enterprise SKUs (GSM, Connectivity& Solutions) Monitor the submission all the required reports by Enterprise Management on a timely manner (daily, weekly & monthly). Assist Enterprise management with different Presentations and analysis required and deliver before deadlines Sending the Monthly achievement to sales Managers and Segment Management on the agreed timeline Assure Sending the (targets, churn targets) to Enterprise Sales managers after Distribute it on sales team.  Assure sending the projection figures per product/channel on weekly basis Quarter review for products Mix, channel Performance presented to Enterprise Management for better Decision support Preparing all the YTD reports on monthly basis and to be accessible on the enterprise shared folder. Customer Centricity Ensure fulfilling al the required presentations & analysis within the agreed time lines. Ensure following up and submitting the targets on the agreed time lines. Ensure defining any gaps and submit the proper recommendation and follow up to ensure gaps eliminate. Innovation & Improvement Weigh Ensure communicate any raised problem to Enterprise Sales with reasonable time to be solved correctly / support involvement to handle properly when needed. Ensure Track the problems raised root cause with proper Solving & alternative plans to cover any problem Ensure Adherence to full punctuality, permissions, attitude on all related day to day business & fully being Supportive. Leading & developing people Ensure Abide to the announced self-trainings (as per the Set timelines) abiding to the Development plans. Ensure commit to the agreed on SLAs and deadlines. Ensure the best in quality Team work & attitude Ensure the best communicate between the internal & external teams. Adhere to etisalat policy to achieve the best customer satisfaction. Works hard to meet our customer needs. Qualifications QUALIFICATIONS_ESSENTIAL Excellent Analytical skills Excellent MS Office Knowledge (excel) Excellent power point and Power Bi Knowledge Excellent database APPs (SQL, Python, etc.) Excellent Time Management Excellent Communication skills QUALIFICATIONS_DESIRABLE N/A EXPERIENCE_ESSENTIAL minimum of 5 years in relevant position EXPERIENCE_DESIRABLE Sales Operations CERTIFICATIONS_ESSENTIAL Essential: Data analysis, visualization and management, communication and presentation skills Desirable: Critical thinking, Statistical programming Job: Senior Supervisor Organization: Etisalat-Misr Job Posting: 28/Dec/2026, 2:21:38 PM Job 1 out of 323 Previous | 1 2 3 4 5 | Next",
       "published_at": "2026-12-28",
       "employment": "",
       "source": "Custom Careers",
@@ -28167,9 +28202,9 @@
       "url": "https://careers.4dxventures.com/companies/breadfast/jobs/104117453-assistant-dark-store-manager",
       "description": "Role Objectives : The Assistant Fulfillment Point Manager is responsible for managing the dark stores on ground, in terms of order fulfillment, quality control, and logistics, and will coordinate closely with the customer service and the Dark Store & Last Mile Operations Manager. Roles & Responsibilities: Assist in managing FP Operations on the ground. Ensure orders are being filled and shipped timely and accurate. Prevents product damage and shrinkage, accidents, and occupational hazards. Effectively monitors the flow of goods through the stock management system. Maintain a clean and safe work environment. Prepares necessary SOPs for fulfillment processes. Assist in analyzing current operations and make recommendations on ways to improve. Maintain the highest standards of customer service by immediately attending to and resolving customer issues. REQUIRED EDUCATION, KNOWLEDGE, AND SKILLS : Bachelor’s degree Knowledge of warehouse software packages and MS Office proficiency. Analytical thinking skills. High attention to detail. Problem solving skills. Good command of the English language. Multi-functional team leadership skills. Conflict resolution skills. Able to work on shift basis.",
       "published_at": "2026-12-26T15:33:12.513Z",
-      "employment": "['FULL_TIME']",
+      "employment": "",
       "source": "Custom Careers",
-      "source_detail_status": "official-jsonld-detail",
+      "source_detail_status": "retained-official-detail",
       "score": 0,
       "match_score": 0,
       "relevance_score": 0,
@@ -28219,9 +28254,9 @@
       "url": "https://careers.4dxventures.com/companies/breadfast/jobs/103874619-maintenance-lead",
       "description": "Role Objectives The Maintenance Lead will oversee the maintenance of production and electrical equipment, ensuring safe and efficient operations within the facility. This role includes managing repair activities, leading the maintenance team, and providing training to new members while maintaining compliance with engineering standards. Roles & Responsibilities: Supervise the maintenance of production and electrical equipment Maintain the facilities maintenance schedule Perform and supervise maintenance-related repairs Maintain equipment and supplies to ensure safe operation of the facility Inspect and troubleshoot equipment Ensure all facilities equipment is properly maintained Review daily work orders and provide reports Review all documentation to ensure proper data collection Assist with the planning and preparation of training and orientation of new team member Lead, train and supervise maintenance workers REQUIRED EDUCATION, KNOWLEDGE, AND SKILLS Strong proficiency in written and spoken communication. Excellent interpersonal and conflict-resolution skills. Exceptional time management abilities. Ability to be flexible and adaptable in various situations. Strong supervisory and leadership skills. 4 to 6 years of experience in Maintenance Engineering or a related field is preferred. Solid understanding of maintenance engineering standards and testing techniques.",
       "published_at": "2026-12-23T11:11:12.076Z",
-      "employment": "",
+      "employment": "['FULL_TIME']",
       "source": "Custom Careers",
-      "source_detail_status": "retained-official-detail",
+      "source_detail_status": "official-jsonld-detail",
       "score": 0,
       "match_score": 0,
       "relevance_score": 0,
@@ -66485,7 +66520,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 17
       },
-      "checked_at": "2026-12-29T22:51:53.213691+00:00"
+      "checked_at": "2026-12-29T23:01:01.397170+00:00"
     },
     {
       "name": "Bosta",
@@ -66500,22 +66535,23 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 62,
         "Excluded: job location is not explicitly in Egypt": 8
       },
-      "checked_at": "2026-12-29T22:51:53.220751+00:00"
+      "checked_at": "2026-12-29T23:01:01.410326+00:00"
     },
     {
       "name": "Thndr",
       "url": "https://jobs.ashbyhq.com/thndr?",
       "status": "monitoring",
-      "message": "16 jobs parsed from ashby",
-      "parsed_jobs": 16,
+      "message": "17 jobs parsed from ashby",
+      "parsed_jobs": 17,
       "matched_jobs": 0,
-      "public_jobs": 16,
-      "excluded_jobs": 16,
+      "public_jobs": 17,
+      "excluded_jobs": 17,
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 8,
-        "Excluded: job location is not explicitly in Egypt": 8
+        "Excluded: job location is not explicitly in Egypt": 8,
+        "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.223797+00:00"
+      "checked_at": "2026-12-29T23:01:01.414704+00:00"
     },
     {
       "name": "Klivvr",
@@ -66529,7 +66565,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 6
       },
-      "checked_at": "2026-12-29T22:51:53.224499+00:00"
+      "checked_at": "2026-12-29T23:01:01.415889+00:00"
     },
     {
       "name": "Emergence",
@@ -66543,7 +66579,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 3
       },
-      "checked_at": "2026-12-29T22:51:53.224767+00:00"
+      "checked_at": "2026-12-29T23:01:01.416352+00:00"
     },
     {
       "name": "Lean Technologies",
@@ -66557,7 +66593,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 4
       },
-      "checked_at": "2026-12-29T22:51:53.225077+00:00"
+      "checked_at": "2026-12-29T23:01:01.416879+00:00"
     },
     {
       "name": "Chatbase",
@@ -66573,7 +66609,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-29T22:51:53.226257+00:00"
+      "checked_at": "2026-12-29T23:01:01.418857+00:00"
     },
     {
       "name": "Lua Global",
@@ -66585,7 +66621,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.227110+00:00"
+      "checked_at": "2026-12-29T23:01:01.420378+00:00"
     },
     {
       "name": "IBM",
@@ -66601,7 +66637,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.230176+00:00"
+      "checked_at": "2026-12-29T23:01:01.424910+00:00"
     },
     {
       "name": "Schneider Electric",
@@ -66613,7 +66649,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.232319+00:00"
+      "checked_at": "2026-12-29T23:01:01.428573+00:00"
     },
     {
       "name": "Ericsson",
@@ -66627,7 +66663,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10
       },
-      "checked_at": "2026-12-29T22:51:53.233337+00:00"
+      "checked_at": "2026-12-29T23:01:01.429549+00:00"
     },
     {
       "name": "Capgemini Egypt",
@@ -66639,7 +66675,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.233558+00:00"
+      "checked_at": "2026-12-29T23:01:01.429943+00:00"
     },
     {
       "name": "DXC Technology",
@@ -66654,7 +66690,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 46,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.235351+00:00"
+      "checked_at": "2026-12-29T23:01:01.432422+00:00"
     },
     {
       "name": "Luxoft Egypt",
@@ -66669,7 +66705,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 11,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-29T22:51:53.236850+00:00"
+      "checked_at": "2026-12-29T23:01:01.435121+00:00"
     },
     {
       "name": "Nokia",
@@ -66683,7 +66719,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-29T22:51:53.237243+00:00"
+      "checked_at": "2026-12-29T23:01:01.435824+00:00"
     },
     {
       "name": "SAP",
@@ -66697,7 +66733,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-29T22:51:53.237428+00:00"
+      "checked_at": "2026-12-29T23:01:01.436072+00:00"
     },
     {
       "name": "Orange Egypt",
@@ -66711,7 +66747,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 11
       },
-      "checked_at": "2026-12-29T22:51:53.237841+00:00"
+      "checked_at": "2026-12-29T23:01:01.436780+00:00"
     },
     {
       "name": "e& / Etisalat",
@@ -66725,7 +66761,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 323
       },
-      "checked_at": "2026-12-29T22:51:53.240485+00:00"
+      "checked_at": "2026-12-29T23:01:01.441105+00:00"
     },
     {
       "name": "Telecom Egypt (WE)",
@@ -66737,7 +66773,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.243362+00:00"
+      "checked_at": "2026-12-29T23:01:01.446780+00:00"
     },
     {
       "name": "Paymob",
@@ -66749,7 +66785,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.243369+00:00"
+      "checked_at": "2026-12-29T23:01:01.446808+00:00"
     },
     {
       "name": "Breadfast",
@@ -66763,7 +66799,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 13
       },
-      "checked_at": "2026-12-29T22:51:53.244471+00:00"
+      "checked_at": "2026-12-29T23:01:01.447755+00:00"
     },
     {
       "name": "ITWorx",
@@ -66778,7 +66814,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.244848+00:00"
+      "checked_at": "2026-12-29T23:01:01.448448+00:00"
     },
     {
       "name": "Sumerge",
@@ -66793,7 +66829,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 13,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.246621+00:00"
+      "checked_at": "2026-12-29T23:01:01.451511+00:00"
     },
     {
       "name": "Luciq (formerly Instabug)",
@@ -66808,7 +66844,7 @@
         "Excluded: job location is not explicitly in Egypt": 2,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-29T22:51:53.248342+00:00"
+      "checked_at": "2026-12-29T23:01:01.454492+00:00"
     },
     {
       "name": "Breadfast Technology",
@@ -66820,7 +66856,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.248414+00:00"
+      "checked_at": "2026-12-29T23:01:01.454620+00:00"
     },
     {
       "name": "Link Development",
@@ -66836,7 +66872,7 @@
         "Excluded: explicit senior title": 1,
         "Uncertain: early-career level not confirmed by source": 1
       },
-      "checked_at": "2026-12-29T22:51:53.248920+00:00"
+      "checked_at": "2026-12-29T23:01:01.455575+00:00"
     },
     {
       "name": "Fawry",
@@ -66850,7 +66886,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 12
       },
-      "checked_at": "2026-12-29T22:51:53.249824+00:00"
+      "checked_at": "2026-12-29T23:01:01.457240+00:00"
     },
     {
       "name": "Siemens",
@@ -66866,7 +66902,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-29T22:51:53.259004+00:00"
+      "checked_at": "2026-12-29T23:01:01.475453+00:00"
     },
     {
       "name": "Deloitte",
@@ -66881,7 +66917,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 34,
         "Excluded: explicit senior title": 5
       },
-      "checked_at": "2026-12-29T22:51:53.269478+00:00"
+      "checked_at": "2026-12-29T23:01:01.495939+00:00"
     },
     {
       "name": "BlackStone eIT",
@@ -66897,7 +66933,7 @@
         "Excluded: ATS explicitly labels career level as senior": 1,
         "Excluded: explicit senior title": 3
       },
-      "checked_at": "2026-12-29T22:51:53.271600+00:00"
+      "checked_at": "2026-12-29T23:01:01.499565+00:00"
     },
     {
       "name": "Lamdax",
@@ -66912,7 +66948,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.278811+00:00"
+      "checked_at": "2026-12-29T23:01:01.512237+00:00"
     },
     {
       "name": "Yassir",
@@ -66929,7 +66965,7 @@
         "Uncertain: early-career level not confirmed by source": 2,
         "Excluded: explicit senior title": 18
       },
-      "checked_at": "2026-12-29T22:51:53.290063+00:00"
+      "checked_at": "2026-12-29T23:01:01.531938+00:00"
     },
     {
       "name": "Integrant",
@@ -66944,7 +66980,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 19,
         "Excluded: explicit senior title": 7
       },
-      "checked_at": "2026-12-29T22:51:53.295260+00:00"
+      "checked_at": "2026-12-29T23:01:01.540432+00:00"
     },
     {
       "name": "inDrive",
@@ -66959,7 +66995,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-29T22:51:53.296032+00:00"
+      "checked_at": "2026-12-29T23:01:01.541624+00:00"
     },
     {
       "name": "robusta / RTG",
@@ -66971,7 +67007,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.296159+00:00"
+      "checked_at": "2026-12-29T23:01:01.541846+00:00"
     },
     {
       "name": "Incorta",
@@ -66985,7 +67021,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 3
       },
-      "checked_at": "2026-12-29T22:51:53.297182+00:00"
+      "checked_at": "2026-12-29T23:01:01.542702+00:00"
     },
     {
       "name": "SOUM",
@@ -66999,7 +67035,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 14
       },
-      "checked_at": "2026-12-29T22:51:53.297815+00:00"
+      "checked_at": "2026-12-29T23:01:01.543773+00:00"
     },
     {
       "name": "econstruct",
@@ -67014,7 +67050,7 @@
         "Excluded: job location is not explicitly in Egypt": 8,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 2
       },
-      "checked_at": "2026-12-29T22:51:53.298639+00:00"
+      "checked_at": "2026-12-29T23:01:01.545172+00:00"
     },
     {
       "name": "PetroApp",
@@ -67029,7 +67065,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 22,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.299525+00:00"
+      "checked_at": "2026-12-29T23:01:01.546677+00:00"
     },
     {
       "name": "SSC HR Solutions",
@@ -67047,7 +67083,7 @@
         "Excluded: explicit minimum experience exceeds 2 years": 1,
         "Excluded: explicit senior title": 12
       },
-      "checked_at": "2026-12-29T22:51:53.306336+00:00"
+      "checked_at": "2026-12-29T23:01:01.630281+00:00"
     },
     {
       "name": "Mondia Group",
@@ -67062,7 +67098,7 @@
         "Uncertain: early-career level not confirmed by source": 1,
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 1
       },
-      "checked_at": "2026-12-29T22:51:53.312773+00:00"
+      "checked_at": "2026-12-29T23:01:01.641253+00:00"
     },
     {
       "name": "mylo by B.TECH",
@@ -67077,7 +67113,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 9,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-29T22:51:53.313283+00:00"
+      "checked_at": "2026-12-29T23:01:01.642165+00:00"
     },
     {
       "name": "Infomineo",
@@ -67092,7 +67128,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 2,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.313621+00:00"
+      "checked_at": "2026-12-29T23:01:01.642734+00:00"
     },
     {
       "name": "ArpuPlus",
@@ -67107,7 +67143,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 11,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-29T22:51:53.314026+00:00"
+      "checked_at": "2026-12-29T23:01:01.643446+00:00"
     },
     {
       "name": "Madar",
@@ -67119,7 +67155,7 @@
       "public_jobs": 1,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.318010+00:00"
+      "checked_at": "2026-12-29T23:01:01.650261+00:00"
     },
     {
       "name": "EY Egypt",
@@ -67134,7 +67170,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 10,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.322169+00:00"
+      "checked_at": "2026-12-29T23:01:01.657455+00:00"
     },
     {
       "name": "PwC Egypt",
@@ -67146,7 +67182,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.322579+00:00"
+      "checked_at": "2026-12-29T23:01:01.658132+00:00"
     },
     {
       "name": "Blink22",
@@ -67160,7 +67196,7 @@
       "exclusion_reasons": {
         "Excluded: job location is not explicitly in Egypt": 16
       },
-      "checked_at": "2026-12-29T22:51:53.323553+00:00"
+      "checked_at": "2026-12-29T23:01:01.659010+00:00"
     },
     {
       "name": "Amazon Egypt",
@@ -67175,7 +67211,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 67,
         "Excluded: explicit senior title": 2
       },
-      "checked_at": "2026-12-29T22:51:53.332592+00:00"
+      "checked_at": "2026-12-29T23:01:01.674621+00:00"
     },
     {
       "name": "AWS Egypt",
@@ -67187,7 +67223,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.341827+00:00"
+      "checked_at": "2026-12-29T23:01:01.689755+00:00"
     },
     {
       "name": "Talabat Egypt",
@@ -67202,7 +67238,7 @@
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 39,
         "Excluded: explicit senior title": 1
       },
-      "checked_at": "2026-12-29T22:51:53.342775+00:00"
+      "checked_at": "2026-12-29T23:01:01.691416+00:00"
     },
     {
       "name": "Uber Egypt",
@@ -67216,7 +67252,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-29T22:51:53.343685+00:00"
+      "checked_at": "2026-12-29T23:01:01.692983+00:00"
     },
     {
       "name": "Teleperformance Egypt",
@@ -67230,7 +67266,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 4
       },
-      "checked_at": "2026-12-29T22:51:53.343830+00:00"
+      "checked_at": "2026-12-29T23:01:01.693264+00:00"
     },
     {
       "name": "Finaira",
@@ -67242,7 +67278,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.343897+00:00"
+      "checked_at": "2026-12-29T23:01:01.693386+00:00"
     },
     {
       "name": "CIB Egypt",
@@ -67256,7 +67292,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 46
       },
-      "checked_at": "2026-12-29T22:51:53.346005+00:00"
+      "checked_at": "2026-12-29T23:01:01.696148+00:00"
     },
     {
       "name": "Konecta Egypt",
@@ -67268,7 +67304,7 @@
       "public_jobs": 0,
       "excluded_jobs": 0,
       "exclusion_reasons": {},
-      "checked_at": "2026-12-29T22:51:53.347191+00:00"
+      "checked_at": "2026-12-29T23:01:01.698071+00:00"
     },
     {
       "name": "ADCB Egypt",
@@ -67282,7 +67318,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 7
       },
-      "checked_at": "2026-12-29T22:51:53.348037+00:00"
+      "checked_at": "2026-12-29T23:01:01.698783+00:00"
     },
     {
       "name": "Fab Minds Egypt",
@@ -67296,7 +67332,7 @@
       "exclusion_reasons": {
         "Excluded: title is outside Software/AI/ML/CV/MLOps roles": 3
       },
-      "checked_at": "2026-12-29T22:51:53.348251+00:00"
+      "checked_at": "2026-12-29T23:01:01.699173+00:00"
     }
   ]
 }
