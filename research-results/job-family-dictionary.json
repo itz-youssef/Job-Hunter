@@ -1,6 +1,6 @@
 {
   "mode": "shadow",
-  "version": "2027-01-01",
+  "version": "2027-01-02",
   "rules": [
     {
       "key": "056a97fc5e2a3d8feca579b555917a98acb86b1ce1e961e88944d16ae8df8612",
@@ -534,9 +534,10 @@
         "checked_at": "2026-12-20"
       },
       "models": [
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
       ],
-      "status": "candidate"
+      "status": "cross-checked"
     },
     {
       "key": "65d839491d19f023bfa582c7101121f95c6964f7113af5715f39bb3b174cedf9",
